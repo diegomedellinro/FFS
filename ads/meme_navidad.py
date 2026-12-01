@@ -80,7 +80,7 @@ def build():
     snow(c, 140, top=0, bottom=top - 60)
     snow(c, 60, seed=9, top=top, bottom=H)
     lights(c, 26)
-    put(c, caption("-AMOR, MIRA LO QUE TE TRAJO SANTA", 50), W / 2, top + 95)
+    put(c, caption("-AMOR, MIRA TU REGALO ESTA NAVIDAD", 50), W / 2, top + 95)
     put(c, text("Man United 07/08 manga larga · Final de Moscú", "MontB.ttf", 28, (200, 200, 205), 0.03), W / 2, top + 185)
     put(c, pill("REGALA JERSEYS ESTA NAVIDAD · FOOTBALLFRENZYSHOP.STORE", 34, (255, 255, 255), GREEN), W / 2, top + 270)
     put(c, text("ENVÍO GRATIS A TODO MÉXICO", "MontB.ttf", 24, (200, 200, 205), 0.12), W / 2, top + 350)
