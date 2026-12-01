@@ -5,7 +5,7 @@ import math
 import os
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import generar_ads as g
 from generar_ads import put, text
 from hf_ads import badge
@@ -66,25 +66,27 @@ def snow(c, n=260, seed=4, top=0, bottom=None):
 
 
 def build():
-    c = Image.new("RGBA", (W, H), (10, 10, 12, 255))
+    """Full-bleed art (wall extended upwards), only the caption in plain yellow and falling snow."""
     im = clean()
-    c.alpha_composite(im, (0, 0))
-    top = im.height
-    y = np.linspace(0, 1, 140)[:, None]
-    fade = Image.fromarray(np.repeat((y * 255).astype(np.uint8), W, 1))
-    c.alpha_composite(Image.composite(Image.new("RGBA", (W, 140), (10, 10, 12, 255)), Image.new("RGBA", (W, 140), (0, 0, 0, 0)), fade), (0, top - 140))
-    # red/green band with candy stripe edge
-    d = ImageDraw.Draw(c)
-    for i, x in enumerate(range(-40, W + 40, 40)):
-        d.polygon([(x, top + 8), (x + 20, top + 8), (x + 40, top + 22), (x + 20, top + 22)], fill=RED if i % 2 else (255, 255, 255))
-    snow(c, 140, top=0, bottom=top - 60)
-    snow(c, 60, seed=9, top=top, bottom=H)
-    lights(c, 26)
-    put(c, caption("-AMOR, MIRA TU REGALO ESTA NAVIDAD", 50), W / 2, top + 95)
-    put(c, text("Man United 07/08 manga larga · Final de Moscú", "MontB.ttf", 28, (200, 200, 205), 0.03), W / 2, top + 185)
-    put(c, pill("REGALA JERSEYS ESTA NAVIDAD · FOOTBALLFRENZYSHOP.STORE", 34, (255, 255, 255), GREEN), W / 2, top + 270)
-    put(c, text("ENVÍO GRATIS A TODO MÉXICO", "MontB.ttf", 24, (200, 200, 205), 0.12), W / 2, top + 350)
-    put(c, badge(110), 90, 130)
+    ext = H - im.height
+    top_rows = np.asarray(im.convert("RGB"))[:6].mean(axis=0, keepdims=True).astype(np.uint8)
+    top_rows[:, :40] = top_rows[:, 40:41]                  # no ceiling sliver on the left edge
+    pad = Image.fromarray(np.repeat(top_rows, ext, 0)).convert("RGBA")
+    c = Image.new("RGBA", (W, H))
+    c.alpha_composite(pad, (0, 0))
+    c.alpha_composite(im, (0, ext))
+    arr = np.asarray(c).copy()                             # paint the leftover ceiling corner green
+    reg = arr[ext:ext + 60, :120]
+    purple = (reg[..., 2].astype(int) > reg[..., 1].astype(int) + 20) | (reg[..., :3].max(axis=2) < 60)
+    reg[purple] = arr[ext - 2, 60]
+    c = Image.fromarray(arr)
+    snow(c, 230, top=0, bottom=H)
+    f = ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Black.otf", 72)
+    for i, line in enumerate(("AMOR, MIRA TU REGALO", "ESTA NAVIDAD")):
+        bb = f.getbbox(line)
+        t = Image.new("RGBA", (bb[2] + 20, bb[3] + 20), (0, 0, 0, 0))
+        ImageDraw.Draw(t).text((10 - bb[0], 10 - bb[1]), line, font=f, fill=(247, 200, 46))
+        put(c, shadow(t, 0.35, 10), W / 2, 150 + i * 92)
     return c
 
 
