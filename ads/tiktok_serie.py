@@ -179,14 +179,100 @@ EPS = {
         back=("ffs-p2-02.jpg", ["atrás", "Messi 10"]),
         story=["el último baile", "del 10"],
         front="ffs-p2-01.jpg", title=["ARGENTINA MESSI LAST DANCE", "MUNDIAL 2026"]),
+    "dia4": dict(
+        n=4, hero="encargo/chivas.png", nxt="cl_rm_0910.png",
+        hook=["si eres del Rebaño", "esta", "es tuya"],
+        reveal=["Chivas", "local 26/27"],
+        details=[("chivas/3.jpg", (0.68, 0.30, 0.55), ["el escudo", "del Rebaño"]),
+                 ("chivas/3.jpg", (0.50, 0.12, 0.50), ["el cuello", "azul marino"])],
+        back=("chivas/2.jpg", ["atrás", "rayas rojiblancas"]),
+        story=["la nueva", "del Guadalajara"],
+        front="chivas/1.jpg", title=["CHIVAS GUADALAJARA", "LOCAL 26/27"]),
+    "dia5": dict(
+        n=5, hero="cl_rm_0910.png", nxt="america110.png",
+        hook=["si eres de Cristiano", "te falta", "esta"],
+        reveal=["la 09/10", "manga larga"],
+        details=[("rm0910/1.jpg", (0.50, 0.42, 0.70), ["bwin", "en el pecho"]),
+                 ("rm0910/1.jpg", (0.62, 0.28, 0.45), ["y el escudo", "del Madrid"])],
+        back=("rm0910/2.jpg", ["atrás", "Ronaldo 9"]),
+        story=["su primera temporada", "en el Madrid"],
+        front="rm0910/1.jpg", title=["REAL MADRID 09/10 LOCAL", "MANGA LARGA · RONALDO 9"]),
+    "dia6": dict(
+        n=6, hero="america110.png", nxt="kaka.png",
+        hook=["si eres americanista", "esta", "es tuya"],
+        reveal=["América", "110 aniversario"],
+        details=[("america/3.jpg", (0.50, 0.50, 1.0), ["el trébol", "de adidas"]),
+                 ("america/4.jpg", (0.50, 0.55, 1.0), ["Club América", "110 años"])],
+        back=("america/2.jpg", ["edición", "aniversario"]),
+        story=["110 años", "de grandeza"],
+        front="america/1.jpg", title=["CLUB AMÉRICA LOCAL", "110 ANIVERSARIO"]),
+    "dia7": dict(
+        n=7, hero="kaka.png", nxt="rm1415_third_ls.png",
+        hook=["si eres del Milan", "te falta", "esta"],
+        reveal=["Milan 06/07", "la de Kaká"],
+        details=[("kaka_home/3.jpg", (0.50, 0.55, 1.0), ["Kaká", "en dorado"]),
+                 ("kaka_home/5.jpg", (0.78, 0.60, 1.0), ["el escudo", "rossonero"])],
+        back=("kaka_home/2.jpg", ["atrás", "Kaká 22"]),
+        story=["el año", "del Balón de Oro"],
+        front="kaka_home/1.jpg", title=["AC MILAN 06/07 LOCAL", "RETRO · KAKÁ 22"]),
+    "dia8": dict(
+        n=8, hero="rm1415_third_ls.png", nxt="barca_away.png",
+        hook=["la jersey", "más ruda", "del Madrid"],
+        reveal=["la del dragón", "14/15"],
+        details=[("rm1415/3.jpg", (0.58, 0.62, 0.78), ["negra", "con franjas blancas"]),
+                 ("rm1415/1.jpg", (0.56, 0.70, 0.34), ["el dragón", "en la tela"])],
+        back=("rm1415/2.jpg", ["atrás", "Ronaldo 7"]),
+        story=["la tercera", "de Cristiano"],
+        front="rm1415/1.jpg", title=["REAL MADRID 14/15 TERCERA", "MANGA LARGA · RONALDO 7"]),
+    "dia9": dict(
+        n=9, hero="barca_away.png", nxt="encargo/cruzazul.png",
+        hook=["si eres culé", "te falta", "esta"],
+        reveal=["Barça", "visitante 26/27"],
+        details=[("barca/1.jpg", (0.50, 0.55, 0.75), ["de negro", "a morado"]),
+                 ("barca/3.jpg", (0.50, 0.45, 1.0), ["el cuello", "en morado"])],
+        back=("barca/2.jpg", ["atrás", "el logo de ACNUR"]),
+        story=["la nueva", "visitante del Barça"],
+        front="barca/1.jpg", title=["FC BARCELONA", "VISITANTE 26/27"]),
+    "dia10": dict(
+        n=10, hero="encargo/cruzazul.png", nxt="encargo/tigres.png",
+        hook=["si eres de La Máquina", "esta", "es tuya"],
+        reveal=["Cruz Azul", "local 26/27"],
+        details=[("cruzazul/3.jpg", (0.64, 0.32, 0.50), ["el escudo", "de La Máquina"]),
+                 ("cruzazul/3.jpg", (0.50, 0.12, 0.45), ["el cuello", "estilo polo"])],
+        back=("cruzazul/2.jpg", ["atrás", "azul total"]),
+        story=["la nueva", "de La Máquina"],
+        front="cruzazul/1.jpg", title=["CRUZ AZUL", "LOCAL 26/27"]),
+    "dia11": dict(
+        n=11, hero="encargo/tigres.png", nxt="rm_home26_v2.png",
+        hook=["si eres tigre", "esta", "es tuya"],
+        reveal=["Tigres", "local 26/27"],
+        details=[("tigres/3.jpg", (0.82, 0.35, 1.0), ["el escudo", "de Tigres"]),
+                 ("tigres/1.jpg", (0.50, 0.48, 0.70), ["amarillo", "y azul"])],
+        back=("tigres/2.jpg", ["atrás", "amarillo total"]),
+        story=["la nueva", "de los felinos"],
+        front="tigres/1.jpg", title=["TIGRES UANL", "LOCAL 26/27"]),
+    "dia12": dict(
+        n=12, hero="rm_home26_v2.png", nxt=None,
+        hook=["el gran final", "la más pedida", "de la tienda"],
+        reveal=["Real Madrid", "local 26/27"],
+        details=[("rm26/4.jpg", (0.50, 0.50, 1.0), ["el escudo", "bordado"]),
+                 ("rm26/3.jpg", (0.45, 0.50, 1.0), ["detalles", "en verde"]),
+                 ("rm26/5.jpg", (0.50, 0.50, 1.0), ["y hp", "en la manga"])],
+        back=("rm26/front.jpg", ["la nueva", "del Madrid"]),
+        story=["la más pedida", "de la tienda"],
+        front="rm26/front.jpg", title=["REAL MADRID", "LOCAL 26/27"]),
 }
+
+ALL12 = ["cl_rm_1718ls.png", "encargo/toluca99.png", "arg_last.png", "encargo/chivas.png", "cl_rm_0910.png",
+         "america110.png", "kaka.png", "rm1415_third_ls.png", "barca_away.png", "encargo/cruzazul.png",
+         "encargo/tigres.png", "rm_home26_v2.png"]
 
 
 def build(ep):
     B = bg()
     hero = jersey(ep["hero"], 900, 0)
-    nxt = jersey(ep["nxt"], 760, 0)
-    nxt_px = pixelate(nxt, 22)
+    nxt_px = pixelate(jersey(ep["nxt"], 760, 0), 22) if ep["nxt"] else None
+    grid = [jersey(f, 250, 0) for f in ALL12] if not ep["nxt"] else None
     n = ep["n"]
     scenes = []  # (dur, draw(c, lt, dur) -> canvas, captions)
 
@@ -277,7 +363,19 @@ def build(ep):
     scenes.append((2.4, s_story, ep["story"]))
     scenes.append((3.2, s_phone, ["$800", "envío gratis", "link en el perfil"]))
     scenes.append((2.2, s_ask, ["¿te la pondrías?"]))
-    scenes.append((2.8, s_next, ["mañana"]))
+    def s_final(lt, dur):
+        c = B.copy()
+        for i, j in enumerate(grid):
+            x = W / 2 + (i % 3 - 1) * 330
+            y = 600 + (i // 3) * 280
+            put(c, j, x, y, alpha=ease(lt, 0.06 * i, 0.2))
+        put(c, pill("COMENTA TU FAVORITA", 60), W / 2, 1700, alpha=ease(lt, 0.9, 0.2))
+        return c
+
+    if ep["nxt"]:
+        scenes.append((2.8, s_next, ["mañana"]))
+    else:
+        scenes.append((3.6, s_final, ["12 jerseys legendarios", "¿cuál fue tu favorita?"]))
     caps = {s: cap(s) for _, _, cl in scenes for s in cl}
     starts, t = [], 0.0
     for d, _, _ in scenes:

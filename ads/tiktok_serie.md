@@ -24,4 +24,52 @@ Lo que más funciona en el original es la **voz narrando**. Graba tu voz en TikT
 
 Comentario fijado: "Pide en footballfrenzyshop.store (link en el perfil). $800 MXN / US$41, envío gratis 🇲🇽🇺🇸"
 
-El Día 3 adelanta Chivas para el Día 4. Pídeme los días 4 a 12 cuando quieras.
+
+## Días 4 a 12
+
+**Día 4 · Chivas Local 26/27**
+> Si eres del Rebaño, esta, es tuya, Día 4 de 12, jerseys legendarios, Chivas, local 26/27, el escudo, del Rebaño, el cuello, azul marino, atrás, rayas rojiblancas, la nueva, del Guadalajara, $800, envío gratis, link en el perfil, ¿Te la pondrías?, Mañana...
+
+Publicar: DÍA 4 de 12 · jerseys legendarios. Chivas Local 26/27. ¿Te la pondrías? #chivas #rebaño #ligamx #guadalajara
+
+**Día 5 · Real Madrid 09/10 manga larga**
+> Si eres de Cristiano, te falta, esta, Día 5 de 12, jerseys legendarios, la 09/10, manga larga, bwin, en el pecho, y el escudo, del Madrid, atrás, Ronaldo 9, su primera temporada, en el Madrid, $800, envío gratis, link en el perfil, ¿Te la pondrías?, Mañana...
+
+Publicar: DÍA 5 de 12 · jerseys legendarios. Real Madrid 09/10 manga larga. ¿Te la pondrías? #cr7 #realmadrid #jerseyretro #cristiano
+
+**Día 6 · América 110 aniversario**
+> Si eres americanista, esta, es tuya, Día 6 de 12, jerseys legendarios, América, 110 aniversario, el trébol, de adidas, Club América, 110 años, edición, aniversario, 110 años, de grandeza, $800, envío gratis, link en el perfil, ¿Te la pondrías?, Mañana...
+
+Publicar: DÍA 6 de 12 · jerseys legendarios. América 110 aniversario. ¿Te la pondrías? #america #americanista #ligamx #110años
+
+**Día 7 · AC Milan 06/07 Kaká**
+> Si eres del Milan, te falta, esta, Día 7 de 12, jerseys legendarios, Milan 06/07, la de Kaká, Kaká, en dorado, el escudo, rossonero, atrás, Kaká 22, el año, del Balón de Oro, $800, envío gratis, link en el perfil, ¿Te la pondrías?, Mañana...
+
+Publicar: DÍA 7 de 12 · jerseys legendarios. AC Milan 06/07 Kaká. ¿Te la pondrías? #kaka #acmilan #jerseyretro #milan
+
+**Día 8 · Real Madrid 14/15 tercera (dragón)**
+> La jersey, más ruda, del Madrid, Día 8 de 12, jerseys legendarios, la del dragón, 14/15, negra, con franjas blancas, el dragón, en la tela, atrás, Ronaldo 7, la tercera, de Cristiano, $800, envío gratis, link en el perfil, ¿Te la pondrías?, Mañana...
+
+Publicar: DÍA 8 de 12 · jerseys legendarios. Real Madrid 14/15 tercera (dragón). ¿Te la pondrías? #realmadrid #cr7 #jerseyretro #dragon
+
+**Día 9 · Barça visitante 26/27**
+> Si eres culé, te falta, esta, Día 9 de 12, jerseys legendarios, Barça, visitante 26/27, de negro, a morado, el cuello, en morado, atrás, el logo de ACNUR, la nueva, visitante del Barça, $800, envío gratis, link en el perfil, ¿Te la pondrías?, Mañana...
+
+Publicar: DÍA 9 de 12 · jerseys legendarios. Barça visitante 26/27. ¿Te la pondrías? #barcelona #barça #culers #jerseys
+
+**Día 10 · Cruz Azul Local 26/27**
+> Si eres de La Máquina, esta, es tuya, Día 10 de 12, jerseys legendarios, Cruz Azul, local 26/27, el escudo, de La Máquina, el cuello, estilo polo, atrás, azul total, la nueva, de La Máquina, $800, envío gratis, link en el perfil, ¿Te la pondrías?, Mañana...
+
+Publicar: DÍA 10 de 12 · jerseys legendarios. Cruz Azul Local 26/27. ¿Te la pondrías? #cruzazul #lamaquina #ligamx
+
+**Día 11 · Tigres Local 26/27**
+> Si eres tigre, esta, es tuya, Día 11 de 12, jerseys legendarios, Tigres, local 26/27, el escudo, de Tigres, amarillo, y azul, atrás, amarillo total, la nueva, de los felinos, $800, envío gratis, link en el perfil, ¿Te la pondrías?, Mañana...
+
+Publicar: DÍA 11 de 12 · jerseys legendarios. Tigres Local 26/27. ¿Te la pondrías? #tigres #tigresuanl #ligamx #felinos
+
+**Día 12 · Real Madrid Local 26/27 (final)**
+> El gran final, la más pedida, de la tienda, Día 12 de 12, jerseys legendarios, Real Madrid, local 26/27, el escudo, bordado, detalles, en verde, y hp, en la manga, la nueva, del Madrid, la más pedida, de la tienda, $800, envío gratis, link en el perfil, ¿Te la pondrías?, 12 jerseys legendarios. ¿Cuál fue tu favorita?
+
+Publicar: DÍA 12 de 12 · jerseys legendarios. Real Madrid Local 26/27 (final). ¿Te la pondrías? #realmadrid #halamadrid #jerseys #futbol
+
+El Día 12 cierra la serie con los 12 jerseys juntos y "comenta tu favorita".
