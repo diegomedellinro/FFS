@@ -402,10 +402,136 @@ def cena1():
     return sc
 
 
+def heart(r, col=RED):
+    im = Image.new("RGBA", (4 * r, 4 * r), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([0, 0, 2 * r, 2 * r], fill=col + (255,))
+    d.ellipse([2 * r, 0, 4 * r, 2 * r], fill=col + (255,))
+    d.polygon([(int(0.15 * r), int(1.5 * r)), (int(3.85 * r), int(1.5 * r)), (2 * r, 4 * r)], fill=col + (255,))
+    return im
+
+
+def cena2():
+    B = room()
+    BD = door_bg(B)
+    parte = outlined("PARTE", 70, WHITE, INK, 6)
+    dos = outlined("2", 210, BLUE, WHITE, 10)
+    titulo = [outlined("LA CENA DE", 92, WHITE, INK, 8), outlined("FIN DE AÑO", 120, RED, WHITE, 8)]
+    CAPY = 1700
+    TU2 = dict(TU, jersey="nuevas_dic/chivas4.png")
+
+    def header(c, a=1.0):
+        place(c, parte, W / 2, 110, a)
+        place(c, dos, W / 2, 250, a)
+
+    sc = []
+
+    def s0(lt, dur):
+        c = BD.copy()
+        header(c)
+        place(c, person(TU, "nervous", lt, "stand", -0.6, 860), 860, 1500 - 430)
+        place(c, titulo[0], W / 2, 1530, ease(lt, 0, 0.2))
+        place(c, titulo[1], W / 2, 1650, ease(lt, 0.15, 0.2))
+        return c
+    sc.append((2.6, s0, [], "La cena de fin de año. Parte dos."))
+
+    cap1 = caption("Tu abuela no te deja entrar…", "abuela")
+
+    def s1(lt, dur):
+        c = BD.copy()
+        header(c)
+        place(c, person(ABUELA, "angry", lt, "point", 1.0, 760), 330, 1500 - 370)
+        place(c, person(TU, "nervous", lt, "stand", -0.8, 860), 860, 1500 - 430)
+        place(c, cap1, W / 2, CAPY, ease(lt, 0, 0.12))
+        return c
+    sc.append((2.8, s1, [], "Tu abuela no te deja entrar…"))
+
+    cap2 = caption("pero tú vienes preparado", "preparado")
+    wink = outlined("JE JE", 90, WHITE, INK, 6)
+
+    def s2(lt, dur):
+        c = B.copy()
+        header(c)
+        hh = 1250
+        place(c, person(TU, "happy", lt, "hips", 0.0, hh), W / 2, 1560 - hh / 2 + 140)
+        place(c, wink, 820, 560 + 8 * math.sin(lt * 8), ease(lt, 0.5, 0.15))
+        place(c, cap2, W / 2, CAPY, ease(lt, 0, 0.12))
+        return c
+    sc.append((2.6, s2, [], "Pero tú vienes preparado."))
+
+    cap3 = caption("Te quitas la del América…", "América")
+    cap4 = caption("¡y abajo traías la de Chivas!", "Chivas")
+    HH = 1250
+    top = 1560 - HH + 140            # y de la parte superior del lienzo del personaje
+    am = cutout("america110.png", round(330 * HH / BH))
+    jy = top + (330 + 165) * HH / BH  # centro del jersey en pantalla
+
+    def s3(lt, dur):
+        c = B.copy()
+        header(c)
+        place(c, person(TU2, "happy", lt, "stand", 0.0, HH), W / 2, top + HH / 2)
+        k = ease(lt, 0.9, 0.9)
+        place(c, am, W / 2, jy - 900 * k, 1.0 - 0.6 * k)
+        place(c, cap3, W / 2, CAPY, ease(lt, 0, 0.12))
+        return c
+    sc.append((2.8, s3, [], "Te quitas la del América…"))
+
+    def s4(lt, dur):
+        c = B.copy()
+        header(c)
+        place(c, person(TU2, "happy", lt, "wave", 0.0, HH), W / 2, top + HH / 2)
+        k = (lt) / 0.4
+        if k <= 1:
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            r = 120 + 380 * k
+            ImageDraw.Draw(lay).ellipse([W / 2 - r, jy - r, W / 2 + r, jy + r], fill=(255, 255, 255, int(220 * (1 - k))))
+            c.alpha_composite(lay.filter(ImageFilter.GaussianBlur(40)))
+        place(c, cap4, W / 2, CAPY, ease(lt, 0, 0.12))
+        return c
+    sc.append((2.6, s4, [], "¡Y abajo traías la de Chivas!"))
+
+    cap5 = caption("y tu abuela te sirve doble pozole", "pozole")
+    hts = [heart(r) for r in (16, 22, 28)]
+
+    def s5(lt, dur):
+        c = B.copy()
+        header(c)
+        for i, (p, x, hh, pose) in enumerate(((TIA, 170, 800, "stand"), (TIO, 410, 860, "hips"),
+                                             (ABUELA, 640, 720, "wave"), (TU2, 880, 860, "wave"))):
+            place(c, person(p, "happy", lt + i, pose, 0.0, hh), x, 1500 - hh / 2 + 10)
+        for i in range(9):
+            ph = (lt * 0.6 + i / 9) % 1.0
+            x = 120 + (i * 113) % 860 + 20 * math.sin(lt * 3 + i)
+            place(c, hts[i % 3], x, 640 - ph * 300, math.sin(ph * math.pi))
+        place(c, cap5, W / 2, CAPY, ease(lt, 0, 0.12))
+        return c
+    sc.append((3.0, s5, [], "Y tu abuela te sirve doble pozole."))
+
+    cap6 = caption("Moraleja: siempre trae una de repuesto", "repuesto")
+    tag = pill("3X2 HASTA EL 31 DIC · LINK EN EL PERFIL", 44)
+    trio = [cutout(f, 300) for f in ("america110.png", "nuevas_dic/chivas4.png", "chivas_away26.png")]
+
+    def s6(lt, dur):
+        c = B.copy()
+        header(c)
+        for i, (im, rot) in enumerate(zip(trio, (10, 0, -10))):
+            place(c, im.rotate(rot, Image.BICUBIC, expand=True), W / 2 + (i - 1) * 290, 900 + abs(i - 1) * 40,
+                  ease(lt, 0.1 * i, 0.2))
+        place(c, cap6, W / 2, 1380, ease(lt, 0, 0.12))
+        place(c, outlined("COMPRA 2, LLÉVATE 3", 96, WHITE, INK, 8), W / 2, 1600, ease(lt, 0.6, 0.2))
+        place(c, tag, W / 2, 1760, ease(lt, 1.0, 0.2))
+        return c
+    sc.append((3.8, s6, [], "Moraleja: siempre trae una de repuesto. Compra dos, llévate tres."))
+    return sc
+
+
 ri.REELS["cena1"] = cena1
+ri.REELS["cena2"] = cena2
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["--voz"]:
-        ri.voz(["cena1"])
+    args = sys.argv[1:]
+    if args[:1] == ["--voz"]:
+        ri.voz(args[1:] or ["cena1"])
     else:
-        ri.render("cena1")
+        for n in args or ["cena1"]:
+            ri.render(n)
