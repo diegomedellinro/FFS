@@ -69,22 +69,34 @@ def main(names):
         sc = lines(ep)
         total = sum(d for d, _ in sc)
         track = torch.zeros(1, int((total + 0.5) * sr))
-        t0 = 0.0
+        t0, end = 0.0, 0.0
         for i, (d, txt) in enumerate(sc):
-            w = trim(m.generate(txt, language_id="es", audio_prompt_path=REF,
-                                exaggeration=0.6, cfg_weight=0.5, temperature=0.7), sr)
-            dur = w.shape[1] / sr
             fit = d - 0.12
-            if dur > fit:  # acelera hasta 1.3x para que quepa en su escena
-                p = f"{TMP}{name}_{i}.wav"
-                ta.save(p, w, sr)
-                q = p.replace(".wav", "_f.wav")
+            w = None
+            for _ in range(3):  # hasta 3 tomas: se queda la más corta (las largas traen pausas raras)
+                t = trim(m.generate(txt, language_id="es", audio_prompt_path=REF,
+                                    exaggeration=0.6, cfg_weight=0.5, temperature=0.7), sr)
+                if w is None or t.shape[1] < w.shape[1]:
+                    w = t
+                if w.shape[1] / sr <= fit * 1.1:
+                    break
+            # recorta pausas internas largas (>0.25 s) y, si aún no cabe, acelera hasta 1.3x
+            p = f"{TMP}{name}_{i}.wav"
+            ta.save(p, w, sr)
+            q = p.replace(".wav", "_f.wav")
+            sil = "silenceremove=stop_periods=-1:stop_duration=0.25:stop_threshold=-42dB"
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", p, "-af", sil, q], check=True)
+            w, _ = ta.load(q)
+            dur = w.shape[1] / sr
+            if dur > fit:
                 tempo = min(1.3, dur / fit)
-                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", p, "-af", f"atempo={tempo:.3f}", q], check=True)
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", p, "-af", f"{sil},atempo={tempo:.3f}", q], check=True)
                 w, _ = ta.load(q)
                 dur = w.shape[1] / sr
             print(f"{name} {i:2d} {d:.1f}s voz {dur:.2f}s  {txt}")
-            s = int((t0 + 0.06) * sr)
+            start = max(t0 + 0.06, end + 0.08)  # nunca se enciman dos frases
+            end = start + dur
+            s = int(start * sr)
             e = min(track.shape[1], s + w.shape[1])
             track[:, s:e] += w[:, : e - s]
             t0 += d
