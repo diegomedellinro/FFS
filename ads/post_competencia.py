@@ -57,3 +57,43 @@ if __name__ == "__main__":
     post_3x2().convert("RGB").save(OUT + "post-3x2.jpg", quality=94, subsampling=0)
     post_match().convert("RGB").save(OUT + "post-matcheando.jpg", quality=94, subsampling=0)
     print("ok")
+
+
+def story_3x2():
+    W2, H2 = 1080, 1920
+    c = bg(W2, H2)
+    put(c, badge(170), W2 / 2, 210)
+    put(c, pill("HASTA EL 31 DE DICIEMBRE", 40), W2 / 2, 390)
+    put(c, white("PROMO DE FIN DE AÑO", 60, 0.12, "MontB.ttf"), W2 / 2, 500)
+    put(c, red("3X2", 330, 0.02), W2 / 2, 720)
+    put(c, jersey("fcb_1415_home.png", 420, 9), W2 / 2 - 300, 1130)
+    put(c, jersey("psg_home26.png", 420, -9), W2 / 2 + 300, 1130)
+    put(c, jersey("rm1415_third_ls.png", 490, 0), W2 / 2, 1120)
+    put(c, white("COMPRA 2 Y LA 3RA ES", 74, 0.03), W2 / 2, 1430)
+    put(c, red("GRATIS", 190, 0.04), W2 / 2, 1560)
+    put(c, white("ENVÍO GRATIS · APLICA EN TODAS LAS JERSEYS", 30, 0.1, "MontB.ttf", GREY), W2 / 2, 1700)
+    put(c, white("FOOTBALLFRENZY.STORE · PIDE POR DM", 30, 0.12, "MontB.ttf"), W2 / 2, 1770)
+    return c
+
+
+def story_match():
+    W2, H2 = 1080, 1920
+    c = bg(W2, H2)
+    put(c, badge(150), W2 / 2, 200)
+    put(c, white("Tú y yo matcheando", 92, 0.0, "PlayfairDisplay-MediumItalic.ttf"), W2 / 2, 400)
+    put(c, red("ESTA NAVIDAD", 140, 0.04), W2 / 2, 530)
+    put(c, jersey("rm1718.png", 560, 4), W2 / 2 - 255, 990)
+    put(c, jersey("cl_rm_1718ls.png", 560, -4), W2 / 2 + 255, 990)
+    ImageDraw.Draw(c).line([(W2 / 2, 680), (W2 / 2, 1300)], fill=RED + (160,), width=3)
+    put(c, white("ÉL", 50, 0.2, "MontB.ttf", GREY), W2 / 2 - 255, 1350)
+    put(c, white("ELLA", 50, 0.2, "MontB.ttf", GREY), W2 / 2 + 255, 1350)
+    put(c, white("Mándaselo a ya sabes quién", 60, 0.0, "PlayfairDisplay-MediumItalic.ttf"), W2 / 2, 1490)
+    put(c, pill("3X2 HASTA EL 31 DIC", 46), W2 / 2, 1620)
+    put(c, white("REAL MADRID 17/18 · LA DE KIEV · FOOTBALLFRENZY.STORE", 28, 0.08, "MontB.ttf", GREY), W2 / 2, 1760)
+    return c
+
+
+if __name__ == "__main__":
+    story_3x2().convert("RGB").save(OUT + "story-3x2.jpg", quality=94, subsampling=0)
+    story_match().convert("RGB").save(OUT + "story-matcheando.jpg", quality=94, subsampling=0)
+    print("stories ok")
