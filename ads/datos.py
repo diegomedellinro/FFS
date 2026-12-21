@@ -29,7 +29,7 @@ EPIS = {
         ("pip", "sorpresa", "Pero no paró ahí: también ganó las dos Supercopas y el Mundial de Clubes.",
          "y no paró ahí…", "six"),
         ("pip", "guino", "Seis de seis. Ningún equipo lo había hecho antes.", "6 de 6", "sixofsix"),
-        ("full", "guino", "¿La tendrías? Link en el perfil.", "", "cta"),
+        ("full", "guino", "¿La tendrías? El link está en mi perfil.", "", "cta"),
     ],
 }
 
