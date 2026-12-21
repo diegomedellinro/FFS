@@ -107,3 +107,25 @@ if __name__ == "__main__":
                   ("25-post-navidad", post_navidad), ("25-historia-pregunta", story_pregunta)]:
         fn().convert("RGB").save(OUT + n + ".jpg", quality=94, subsampling=0)
     print("ok")
+
+
+def story_clasico():
+    """26 dic: historia '¿Chivas o América?' (encuesta: el sticker se agrega en la app, o responden por DM)."""
+    W, H = 1080, 1920
+    c = bg(W, H)
+    put(c, badge(140), W / 2, 200)
+    put(c, white("EL CLÁSICO", 90, 0.08, "MontB.ttf"), W / 2, 400)
+    put(c, white("¿CHIVAS", 170, 0.03), W / 2, 580)
+    put(c, red("O AMÉRICA?", 170, 0.03), W / 2, 760)
+    put(c, jersey("nuevas_dic/chivas4.png", 420, 5), W / 2 - 250, 1150)
+    put(c, jersey("america110.png", 420, -5), W / 2 + 250, 1150)
+    put(c, white("VS", 110, 0.0, "Anton.ttf", RED), W / 2, 1150)
+    put(c, pill("CHIVAS CUARTA 26/27", 34), W / 2 - 250, 1430)
+    put(c, pill("AMÉRICA 110 AÑOS", 34), W / 2 + 250, 1430)
+    put(c, white("Respóndenos con tu equipo", 60, 0.0, "PlayfairDisplay-MediumItalic.ttf"), W / 2, 1600)
+    return c
+
+
+if __name__ == "__main__":
+    story_clasico().convert("RGB").save(OUT + "26-historia-clasico.jpg", quality=94, subsampling=0)
+    print("clasico ok")
