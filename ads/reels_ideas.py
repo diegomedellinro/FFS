@@ -2,6 +2,7 @@
 
   raras  - "5 jerseys que casi nadie tiene" (top 5 retros de la tienda, cuenta regresiva)
   papa   - "¿Cuál le regalarías a tu papá?" (por tipo de papá + tarjeta de regalo al final)
+  novio  - "¿Cuál le regalarías a tu novio?" (mismo formato; el más visto de la competencia)
 
 Sin promesas de fecha de entrega. Precios reales: jerseys $800 MXN, tarjeta $500 / $800 / $1,500.
 Uso: python3 reels_ideas.py [raras papa]        (voz: python reels_ideas.py --voz raras papa)
@@ -142,21 +143,21 @@ PAPAS = [  # (recorte, subtítulos, pastilla, voz)
 ]
 
 
-def papa():
+def regalo(ITEMS, quien, label):
     B = bg()
-    js = {f: jersey(f, 860, 0) for f, *_ in PAPAS}
-    sm = {f: jersey(f, 380, 0) for f, *_ in PAPAS}
+    js = {f: jersey(f, 860, 0) for f, *_ in ITEMS}
+    sm = {f: jersey(f, 380, 0) for f, *_ in ITEMS}
     sc = []
 
     def s_hook(lt, dur):
         c = B.copy()
         glow_under(c, W / 2, 1100, 520)
         xs = [W / 2 - 300, W / 2 - 100, W / 2 + 100, W / 2 + 300]
-        for i, (f, *_) in enumerate(PAPAS):
+        for i, (f, *_) in enumerate(ITEMS):
             put(c, sm[f], xs[i], 1080 + (i % 2) * 90, alpha=ease(lt, 0.1 * i, 0.2), scale=1.0 + 0.04 * lt / dur)
-        put(c, white("PARA PAPÁ", 110, 0.04, "Anton.ttf", RED), W / 2, 1620, alpha=ease(lt, 0.7, 0.2))
+        put(c, white(label, 110, 0.04, "Anton.ttf", RED), W / 2, 1620, alpha=ease(lt, 0.7, 0.2))
         return c
-    sc.append((2.6, s_hook, ["¿cuál le regalarías", "a tu papá?"], "¿Cuál le regalarías a tu papá?"))
+    sc.append((2.6, s_hook, ["¿cuál le regalarías", f"a tu {quien}?"], f"¿Cuál le regalarías a tu {quien}?"))
 
     def item(f, name):
         pl = pill(name, 56)
@@ -170,7 +171,7 @@ def papa():
             return c
         return fn
 
-    for f, cl, name, voz in PAPAS:
+    for f, cl, name, voz in ITEMS:
         sc.append((3.0, item(f, name), cl, voz))
 
     gc = gift_card(900)
@@ -187,7 +188,7 @@ def papa():
     sc.append((3.6, s_gift, ["¿no sabes su talla?", "mejor la tarjeta de regalo"],
                "¿No sabes su talla? Mejor la tarjeta de regalo."))
 
-    row = [sm[f] for f, *_ in PAPAS]
+    row = [sm[f] for f, *_ in ITEMS]
     pr = pill("$800 · ENVÍO GRATIS", 52)
 
     def s_cta(lt, dur):
@@ -202,7 +203,20 @@ def papa():
     return sc
 
 
-REELS = {"raras": raras, "papa": papa}
+NOVIO = [
+    ("cl_rm_1718ls.png", ["si es de Cristiano", "la 17/18 de Kiev"], "REAL MADRID 17/18",
+     "Si es de Cristiano: la 17/18 de Kiev."),
+    ("arg_last.png", ["si es de Messi", "la Last Dance"], "ARGENTINA LAST DANCE",
+     "Si es de Messi: la Last Dance."),
+    ("encargo/chivas.png", ["si es del Rebaño", "la nueva de Chivas"], "CHIVAS 26/27",
+     "Si es del Rebaño: la nueva de Chivas."),
+    ("america110.png", ["si es americanista", "la del 110 aniversario"], "AMÉRICA 110 AÑOS",
+     "Si es americanista: la del 110 aniversario."),
+]
+
+REELS = {"raras": raras,
+         "papa": lambda: regalo(PAPAS, "papá", "PARA PAPÁ"),
+         "novio": lambda: regalo(NOVIO, "novio", "PARA TU NOVIO")}
 
 
 def render(name):
