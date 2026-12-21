@@ -28,3 +28,39 @@ Fuente: búsqueda de reels públicos del último mes ("jerseys de futbol retro" 
 5. **La serie "DÍA X de 12"**, también en Instagram como reels.
 
 Grabas tú: 1 y 4. Hago yo sin grabación: 2, 3 y 5.
+
+---
+
+## Parte 2 · Las 3 cuentas que pediste (datos del 21 dic 2026)
+
+| Cuenta | Seguidores | Su reel más visto | Vistas | Lo que tiene |
+|---|---|---|---|---|
+| @amxjerseyss | 13.3k | "Regalos para pareja fifas" | **128,802** (13k likes) | Regalo para tu pareja, 12 s |
+| @amxjerseyss | | "Disponibles en nuestro sitio" | 74,673 (11k likes) | Video de 7.5 s, sin explicación |
+| @bartjerseysmx | 84k | "¿Tú conoces más? … 4x2" (Chivas) | **37,937** (1,006 likes) | Lista + pregunta para comentar |
+| @bartjerseysmx | | "Cómo hacer feliz a tu novio en 3 pasos" (CR7) | 36,235 | Regalo para tu pareja, 17 s |
+| @bartjerseysmx | | sus reels recientes de 60 s | 6,800–8,600 | Largos, rinden 5x menos |
+| @jerseydreamsmx | 9.2k | Concurso "ya somos 9,000" | 5,702 (28 comentarios) | Regalan 3 jerseys |
+| @jerseydreamsmx | | Historias (Yayo de la Torre, PSG) | 1,100–1,400 | Textos largos, poco alcance |
+
+### Lo que se repite
+1. **"Regalo para tu novio o novia"** es el formato ganador en 2 de las 3 cuentas (128k y 36k vistas). Es el ángulo con más alcance de todo el estudio.
+2. **Cortos ganan:** los reels de 7 a 17 s tienen 5 a 15 veces más vistas que los de 60 s, incluso en la cuenta con 84k seguidores.
+3. **Listas con pregunta** ("¿tú conoces más?", "¿cuál tienes?") generan comentarios, y eso le dice al algoritmo que lo muestre más.
+4. **Promos por volumen:** Bart da 4x2 y JerseyDreams da 3x2 a $799. Tu precio de $800 está igual; lo que no tienes es una promo por llevar varias.
+5. Los concursos dan comentarios pero no alcance, y las historias largas casi no se ven.
+
+### Qué hice con esto
+- **Idea 2 · "5 jerseys que casi nadie tiene"** (lista + pregunta) → `out/reels_ideas/reel-raras-voz.mp4`
+- **Idea 3 · "¿Cuál le regalarías a tu papá?"** (regalo + tarjeta de regalo al final) → `out/reels_ideas/reel-papa-voz.mp4`
+- **Siguiente recomendado:** la misma plantilla de la idea 3 en versión **"¿cuál le regalarías a tu novio?"**, que es el formato con 128k vistas. Se hace en minutos.
+
+### Idea 1 · "Así enviamos tus jerseys" (necesita que grabes tú)
+Graba con el celular **en vertical** de 30 a 60 s, en tomas cortas de 3 a 5 s:
+1. La jersey doblada sobre la mesa (de cerca).
+2. Tus manos metiéndola en la bolsa o la caja.
+3. Cerrando el paquete y pegando la guía. **Tapa el nombre y la dirección del cliente**, o grábala de lado.
+4. Varios paquetes juntos listos para salir.
+5. (Opcional) Tú diciendo a cámara: "Otro pedido más para…" (solo la ciudad o el país).
+
+Mándame los clips; yo los corto, les pongo subtítulos y tu voz, y los dejo en el mismo estilo.
