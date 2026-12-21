@@ -214,9 +214,78 @@ NOVIO = [
      "Si es americanista: la del 110 aniversario."),
 ]
 
+# ------------------------------------------------------------------ tarjeta de regalo (regalo de último momento)
+VARIAS = ["arsenal.png", "chivas_away26.png", "arg06.png", "bayern.png", "america110.png", "psg4.png", "mu0708.png", "zidane98.png"]
+
+
+def tarjeta():
+    B = bg()
+    gc = gift_card(900)
+    gcs = gift_card(620)
+    js = {f: jersey(f, 760, 0) for f in VARIAS}
+    sm = {f: jersey(f, 300, 0) for f in VARIAS[:5]}
+    sc = []
+
+    def s_hook(lt, dur):
+        c = B.copy()
+        glow_under(c, W / 2, 1100, 520)
+        for i, f in enumerate(VARIAS[:5]):
+            x = W / 2 + (i - 2) * 190
+            put(c, pixelate(sm[f], 14), x, 1050 + (i % 2) * 70, alpha=ease(lt, 0.08 * i, 0.2), scale=0.9)
+        put(c, white("¿NO LLEGA?", 150, 0.03, "Anton.ttf", RED), W / 2, 1520, alpha=ease(lt, 0.6, 0.2),
+            scale=1.15 - 0.15 * ease(lt, 0.6, 0.25))
+        return c
+    sc.append((2.6, s_hook, ["¿tu regalo", "no llega a tiempo?"], "¿Tu regalo no llega a tiempo?"))
+
+    sub = white("LLEGA A TU CORREO AL INSTANTE", 58, 0.03, "Anton.ttf")
+
+    def s_card(lt, dur):
+        c = B.copy()
+        glow_under(c, W / 2, 1050)
+        k = ease(lt, 0, 0.35)
+        put(c, gc, W / 2, 1050 + 300 * (1 - k), alpha=k, scale=0.97 + 0.05 * lt / dur)
+        put(c, sub, W / 2, 1560, alpha=ease(lt, 0.7, 0.2))
+        return c
+    sc.append((3.4, s_card, ["regala la tarjeta", "llega al instante"], "Regala la tarjeta de regalo: llega al instante."))
+
+    pills = [pill(p, 110) for p in ("$500", "$800", "$1,500")]
+
+    def s_prices(lt, dur):
+        c = B.copy()
+        glow_under(c, W / 2, 1050)
+        put(c, gcs, W / 2, 760, alpha=0.9)
+        for i, p in enumerate(pills):
+            put(c, p, W / 2, 1180 + i * 190, alpha=ease(lt, 0.15 + 0.45 * i, 0.15),
+                scale=1.2 - 0.2 * ease(lt, 0.15 + 0.45 * i, 0.2))
+        return c
+    sc.append((3.0, s_prices, ["de $500, $800", "o $1,500"], "De quinientos, ochocientos o mil quinientos pesos."))
+
+    pl = pill("ELIGE SU JERSEY Y SU TALLA", 54)
+
+    def s_elige(lt, dur):
+        c = B.copy()
+        glow_under(c, W / 2, 1100)
+        f = VARIAS[min(len(VARIAS) - 1, int(lt / (dur / len(VARIAS))))]
+        put(c, js[f], W / 2, 1100, scale=1.0 + 0.03 * ((lt * 2.5) % 1))
+        put(c, pl, W / 2, 1690, alpha=ease(lt, 0.2, 0.2))
+        return c
+    sc.append((3.4, s_elige, ["elige su jersey", "y su talla"], "Que elija su jersey y su talla."))
+
+    def s_cta(lt, dur):
+        c = B.copy()
+        glow_under(c, W / 2, 900, 520)
+        put(c, gcs, W / 2, 900, alpha=ease(lt, 0, 0.2))
+        put(c, white("TARJETA DE REGALO", 96, 0.03, "Anton.ttf", RED), W / 2, 1300, alpha=ease(lt, 0.3, 0.2))
+        put(c, white("LINK EN EL PERFIL", 64, 0.05, "Anton.ttf"), W / 2, 1450, alpha=ease(lt, 0.6, 0.2))
+        return c
+    sc.append((3.0, s_cta, ["link en el perfil"], "Link en el perfil."))
+    return sc
+
+
 REELS = {"raras": raras,
          "papa": lambda: regalo(PAPAS, "papá", "PARA PAPÁ"),
-         "novio": lambda: regalo(NOVIO, "novio", "PARA TU NOVIO")}
+         "novio": lambda: regalo(NOVIO, "novio", "PARA TU NOVIO"),
+         "tarjeta": tarjeta}
 
 
 def render(name):
