@@ -40,6 +40,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 6. **Posts de foto**: funcionan mejor la "evolución de la jersey" y las comparaciones de un equipo grande.
 7. Las cuentas chicas también pegan: importa más el formato que los seguidores.
 8. No hacer animaciones de 6 a 11 minutos ni polémicas como "las jerseys ya no duran".
+9. **Técnica de retención "abrir y cerrar loops"** (reel de @seo.bros, 2.2 M vistas): cada frase responde la duda
+   anterior y abre una nueva ("¿qué?", "¿por qué?"), así nadie se va. Usarla en los guiones de voz de los reels.
 
 Ideas pendientes de esa investigación: reel de Kaká "La jersey del Balón de Oro", serie "Datos de jerseys", monitos
 "Tipos de aficionados", Parte 3 de la caricatura, carrusel "Evolución de la jersey" y "¿Cuál es la mejor jersey de 2026?".
