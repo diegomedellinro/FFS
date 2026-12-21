@@ -26,6 +26,11 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   `vc/bin/python reels_ideas.py --voz <nombre>`.
 - `monitos.py`: reels de monitos en pantalla dividida ("1 jersey vs 3x2").
 - `caricatura.py`: serie animada con personajes propios ("La cena de fin de año", Partes 1 y 2).
+- `frenzy.py`: **Frenzy**, el personaje de la marca (renders 3D del dueño en `ads/src/frenzy/`: saluda, sorpresa,
+  guiño, piensa). Desde el 21 dic 2026 sale en **todos los videos menos los de monitos**. Mueve los labios con la voz
+  (sincronía por volumen) y cambia de pose en cada frase. Su voz es **Chatterbox sin referencia, exaggeration 1.3,
+  cfg 0.3**: no es la voz del dueño. `frenzy.talk_video([(pose, wav, subtítulo)], salida)`.
+- `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
 - Para publicar: subir el archivo a Hermoso con la URL raw de GitHub fijada a un commit, verificar que los bytes
