@@ -132,8 +132,8 @@ def raras():
 
 # ------------------------------------------------------------------ idea 3: regalo para papá
 PAPAS = [  # (recorte, subtítulos, pastilla, voz)
-    ("cl_rm_1718ls.png", ["si es madridista", "la 17/18 de Cristiano"], "REAL MADRID 17/18",
-     "Si es madridista: la 17/18 de Cristiano."),
+    ("cl_rm_1718ls.png", ["si es madridista", "la de Cristiano"], "REAL MADRID 17/18",
+     "Si es madridista: la de Cristiano."),
     ("encargo/chivas.png", ["si es del Rebaño", "la nueva de Chivas"], "CHIVAS 26/27",
      "Si es del Rebaño: la nueva de Chivas."),
     ("america110.png", ["si es americanista", "la del 110 aniversario"], "AMÉRICA 110 AÑOS",
