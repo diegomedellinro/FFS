@@ -74,7 +74,7 @@ def narrate(m, name, sc, vid, out):
     for i, (d, txt) in enumerate(sc):
         fit = d - 0.12
         w = None
-        for _ in range(3):  # hasta 3 tomas: se queda la más corta (las largas traen pausas raras)
+        for _ in range(5):  # hasta 5 tomas: se queda la más corta (las largas traen pausas raras)
             t = trim(m.generate(txt, language_id="es", audio_prompt_path=REF,
                                 exaggeration=0.6, cfg_weight=0.5, temperature=0.7), sr)
             if w is None or t.shape[1] < w.shape[1]:

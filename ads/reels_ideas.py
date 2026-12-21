@@ -138,8 +138,8 @@ PAPAS = [  # (recorte, subtítulos, pastilla, voz)
      "Si es del Rebaño: la nueva de Chivas."),
     ("america110.png", ["si es americanista", "la del 110 aniversario"], "AMÉRICA 110 AÑOS",
      "Si es americanista: la del 110 aniversario."),
-    ("kaka.png", ["si es de la vieja escuela", "la Milan de Kaká"], "AC MILAN 06/07",
-     "Si es de la vieja escuela: la Milan de Kaká."),
+    ("kaka.png", ["de la vieja escuela", "la Milan de Kaká"], "AC MILAN 06/07",
+     "Vieja escuela: la Milan de Kaká."),
 ]
 
 
