@@ -343,9 +343,9 @@ def cena1():
         place(c, person(TU, "happy", lt, "hips", 0, hh), W / 2, 1560 - hh / 2 + 140)
         place(c, cap2, W / 2, CAPY, ease(lt, 0, 0.12))
         return c
-    sc.append((2.6, s2, [], "con tu jersey del América."))
+    sc.append((2.6, s2, [], "con tu jersey, del América."))
 
-    cap3 = caption("y toda tu familia es de Chivas", "Chivas")
+    cap3 = caption("y todos en tu familia son de Chivas", "Chivas")
     bang = outlined("!", 120, RED, WHITE, 6)
 
     def s3(lt, dur):
@@ -360,9 +360,9 @@ def cena1():
                 place(c, bang, x + 90, 1500 - hh - 10 + 10 * math.sin(lt * 12 + i), ease(lt, 0.7 + 0.08 * i, 0.1))
         place(c, cap3, W / 2, CAPY, ease(lt, 0, 0.12))
         return c
-    sc.append((3.0, s3, [], "y toda tu familia es de Chivas."))
+    sc.append((3.0, s3, [], "Y todos en tu familia, son de las Chivas."))
 
-    cap4 = caption("Tu tío te mira así…", "así")
+    cap4 = caption("Tu tío te mira feo…", "feo")
 
     def s4(lt, dur):
         c = B.copy()
@@ -371,7 +371,7 @@ def cena1():
         place(c, person(TIO, e, lt, "stand", 0, hh), W / 2, 760 + head_y(hh) - 60 * ease(lt, 0, 2.0))
         place(c, cap4, W / 2, CAPY, ease(lt, 0, 0.12))
         return c
-    sc.append((2.4, s4, [], "Tu tío te mira así…"))
+    sc.append((2.4, s4, [], "Tu tío, te mira feo."))
 
     cap5 = caption("y tu abuela te dice:", "abuela")
     bub = bubble("¡Aquí no entras así!")
