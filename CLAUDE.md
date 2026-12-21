@@ -1,0 +1,45 @@
+# Football Frenzy Shop: memoria del proyecto
+
+Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y Facebook se publican desde Hermoso
+(página de Facebook 1182518898280581), con zona horaria America/Mexico_City.
+
+## Cómo trabajar con el dueño
+- Responder **siempre en español**.
+- Prioridades: **costo bajo y mejor ROAS**, revisar todo dos veces y contenido **gratis**. No gastar créditos de
+  Higgsfield o Hermoso sin aprobación; decir el costo antes. Las búsquedas de Hermoso cuestan ~1 crédito real aunque
+  estimen 6.
+- Mandar las piezas para aprobación antes de programar. Cuando dice "7:20" en un reel, se refiere a las **19:20**.
+- Horarios habituales: posts a las 13:30, reels a las 19:20, historias a las 12:00, 13:35 o 18:00.
+- Estilo de marca: fondo negro con brillo rojo, fuentes Anton, MontB y Playfair, logo FF.
+- Variar equipos y temporadas en cada pieza: "usar más jerseys y diferentes para crear diversidad".
+
+## Reglas que no se rompen
+- Solo usar fotos de productos de la propia tienda. No inventar datos, fechas de pedidos ni reseñas.
+- No prometer entrega para Navidad o Reyes. México tarda de 7 a 13 días hábiles; no dar días para EE. UU.
+- De la competencia se toma **el formato**, nunca el video, la música ni los personajes.
+- No subir al repo (es **público**) datos de clientes, capturas de DMs ni la muestra de voz del dueño.
+- Shopify: antes de sobrescribir varios registros, decir cuáles y cuántos, y esperar un sí.
+- Las historias destacadas y los stickers (encuesta, link) los pone el dueño en la app; la API no puede.
+
+## Herramientas propias (carpeta ads/)
+- `reels_ideas.py`: reels de jerseys (raras, papá, novio, tarjeta, regalaron, top5). Voz:
+  `vc/bin/python reels_ideas.py --voz <nombre>`.
+- `monitos.py`: reels de monitos en pantalla dividida ("1 jersey vs 3x2").
+- `caricatura.py`: serie animada con personajes propios ("La cena de fin de año", Partes 1 y 2).
+- La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
+  se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
+- Para publicar: subir el archivo a Hermoso con la URL raw de GitHub fijada a un commit, verificar que los bytes
+  coincidan y luego `schedule_post`.
+
+## Qué se hace viral (investigación del 21 dic 2026, detalle en ads/virales_investigacion.md)
+1. **Una jersey icónica en 10 a 20 s**: Kaká Milan 06/07 aparece 3 veces en el top (4.1 M vistas).
+2. **Dato histórico como gancho**: "Arsenal 2004: 38 partidos, 0 derrotas" (866 mil).
+3. **Series animadas por partes**: "Parte 1" (3.2 M). La Parte 1 siempre tiene más vistas que la 2.
+4. **Humor de aficionado mexicano y Liga MX**: es lo que más se comparte (24 mil compartidos).
+5. **Ángulo regalo**: "el regalo perfecto sí existe" (6 mil compartidos).
+6. **Posts de foto**: funcionan mejor la "evolución de la jersey" y las comparaciones de un equipo grande.
+7. Las cuentas chicas también pegan: importa más el formato que los seguidores.
+8. No hacer animaciones de 6 a 11 minutos ni polémicas como "las jerseys ya no duran".
+
+Ideas pendientes de esa investigación: reel de Kaká "La jersey del Balón de Oro", serie "Datos de jerseys", monitos
+"Tipos de aficionados", Parte 3 de la caricatura, carrusel "Evolución de la jersey" y "¿Cuál es la mejor jersey de 2026?".
