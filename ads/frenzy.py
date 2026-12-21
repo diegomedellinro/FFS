@@ -19,9 +19,9 @@ D = HERE + "src/frenzy/"
 W, H = 1080, 1920
 POSES = ["saluda", "sorpresa", "guino", "piensa"]
 # Caja de la boca original (coordenadas de la imagen 941x1672), centro y escala de la boca animada, giro
-BOX = {"saluda": (415, 655, 590, 765), "sorpresa": (462, 668, 560, 780), "guino": (415, 615, 625, 700),
+BOX = {"saluda": (412, 650, 594, 768), "sorpresa": (462, 668, 560, 780), "guino": (430, 620, 630, 705),
        "piensa": (500, 660, 600, 710)}
-MOUTH = {"saluda": (502, 712, 1.0, 0), "sorpresa": (511, 728, 1.0, 0), "guino": (522, 660, 0.92, 4),
+MOUTH = {"saluda": (502, 712, 1.0, 0), "sorpresa": (511, 728, 1.0, 0), "guino": (524, 670, 0.9, 4),
          "piensa": (548, 686, 0.55, 8)}
 
 
@@ -30,18 +30,32 @@ def _load(n):
 
 
 def _erase(im, box):
+    """Borra la boca: marca los pixeles de la caja que no parecen piel (labios, dientes, sombra de la sonrisa) y los
+    rellena con la piel de alrededor. No toca la nariz porque queda fuera de la caja."""
     x0, y0, x1, y1 = box
+    reg = im[y0:y1, x0:x1].astype(int)
+    ring = np.concatenate([im[y0 - 6:y0, x0:x1].reshape(-1, 3), im[y1:y1 + 6, x0:x1].reshape(-1, 3),
+                           im[y0:y1, x0 - 6:x0].reshape(-1, 3), im[y0:y1, x1:x1 + 6].reshape(-1, 3)])
+    skin = np.median(ring, 0)
+    far = np.abs(reg - skin).sum(2) > 40
     m = np.zeros(im.shape[:2], np.uint8)
-    cv2.ellipse(m, ((x0 + x1) // 2, (y0 + y1) // 2), ((x1 - x0) // 2 + 8, (y1 - y0) // 2 + 8), 0, 0, 360, 255, -1)
-    return cv2.inpaint(im, m, 12, cv2.INPAINT_TELEA)
+    m[y0:y1, x0:x1] = far.astype(np.uint8) * 255
+    m = cv2.dilate(m, np.ones((11, 11), np.uint8))
+    m[:y0 - 2] = 0
+    return cv2.inpaint(im, m, 9, cv2.INPAINT_TELEA)
 
 
-def _sprite(im, clean, box, pad=6):
-    """Recorta la boca con transparencia: lo que cambió entre la pose y la pose sin boca."""
+def _sprite(im, clean, box, ell, pad=6):
+    """Recorta solo la boca con transparencia: lo que cambió entre la pose y la pose sin boca, dentro de una elipse
+    ajustada a los labios (así no arrastra piel ni la punta de la nariz)."""
     x0, y0, x1, y1 = box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad
     a, b = im[y0:y1, x0:x1].astype(int), clean[y0:y1, x0:x1].astype(int)
     d = np.abs(a - b).sum(2)
-    al = np.clip((d - 18) * 6, 0, 255).astype(np.uint8)
+    al = np.clip((d - 35) * 5, 0, 255).astype(np.uint8)
+    e = np.zeros_like(al)
+    cx, cy, rx, ry = ell
+    cv2.ellipse(e, (cx - x0, cy - y0), (rx, ry), 0, 0, 360, 255, -1)
+    al = np.minimum(al, cv2.GaussianBlur(e, (9, 9), 0))
     al = cv2.GaussianBlur(cv2.dilate(al, np.ones((3, 3), np.uint8)), (5, 5), 0)
     rgba = np.dstack([im[y0:y1, x0:x1], al])
     ys, xs = np.nonzero(al > 40)
@@ -49,14 +63,32 @@ def _sprite(im, clean, box, pad=6):
     return Image.fromarray(rgba, "RGBA")
 
 
+def _smile(w=120, h=26, ss=4):
+    """Boca cerrada dibujada: una sonrisa delgada que se adelgaza en las puntas (sin recortar nada de la cara)."""
+    from PIL import ImageDraw
+    im = Image.new("RGBA", (w * ss, h * ss), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    n = 40
+    for i in range(n):
+        u0, u1 = i / n, (i + 1) / n
+        pts = []
+        for u in (u0, u1):
+            x = (0.04 + 0.92 * u) * w * ss
+            y = (0.25 + 0.5 * (1 - (2 * u - 1) ** 2)) * h * ss
+            pts.append((x, y))
+        th = (1.5 + 3.5 * (1 - abs(2 * ((u0 + u1) / 2) - 1) ** 2)) * ss
+        dr.line(pts, fill=(48, 28, 22, 255), width=int(th))
+    return im.resize((w, h), Image.LANCZOS)
+
+
 class Frenzy:
     def __init__(self):
         raw = {p: _load(p) for p in POSES}
         self.clean = {p: Image.fromarray(_erase(raw[p], BOX[p])) for p in POSES}
-        self.open = _sprite(raw["saluda"], np.array(self.clean["saluda"]), BOX["saluda"])
-        self.oh = _sprite(raw["sorpresa"], np.array(self.clean["sorpresa"]), BOX["sorpresa"])
-        line = _sprite(raw["guino"], np.array(self.clean["guino"]), BOX["guino"])
-        self.closed = line.resize((int(line.width * 0.62), max(8, int(line.height * 0.55))), Image.LANCZOS)
+        self.open = _sprite(raw["saluda"], np.array(self.clean["saluda"]), BOX["saluda"], (502, 713, 80, 46))
+        self.oh = _sprite(raw["sorpresa"], np.array(self.clean["sorpresa"]), BOX["sorpresa"], (511, 728, 40, 52))
+        self.raw = {p: Image.fromarray(raw[p]) for p in POSES}
+        self.closed = _smile()
 
     def mouth(self, pose, o, k):
         """o: apertura 0..1; k: número de cuadro (alterna formas en vocales largas)."""
@@ -67,7 +99,7 @@ class Frenzy:
         elif o < 0.14:
             sp = self.closed
             w, h = int(sp.width * s), int(sp.height * s)
-            cy += 12 * s
+            cy += 8 * s
         elif o > 0.75 and (k // 5) % 3 == 2:
             sp = self.oh
             w, h = int(sp.width * s * 0.9), int(sp.height * s * (0.55 + 0.45 * o))
@@ -81,9 +113,12 @@ class Frenzy:
 
     def frame(self, pose, o=0.0, t=0.0, k=0, pop=1.0, talk=0.0):
         """Lienzo 1080x1920 con Frenzy en `pose`. pop: 0..1 del rebote al cambiar de pose; talk: 0..1 nivel de voz."""
-        im = self.clean[pose].copy()
-        m, cx, cy = self.mouth(pose, o, k)
-        im.paste(m, (int(cx - m.width / 2), int(cy - m.height / 2)), m)
+        if o < 0.14 and pose in ("guino", "piensa"):
+            im = self.raw[pose].copy()          # su boca original ya es cerrada
+        else:
+            im = self.clean[pose].copy()
+            m, cx, cy = self.mouth(pose, o, k)
+            im.paste(m, (int(cx - m.width / 2), int(cy - m.height / 2)), m)
         # escala a pantalla completa + rebote y vaivén
         sc = W / im.width * (1.0 + 0.035 * (1 - pop) + 0.006 * talk)
         bob = 7 * np.sin(t * 5.2) * (0.4 + talk)
