@@ -64,3 +64,13 @@ Graba con el celular **en vertical** de 30 a 60 s, en tomas cortas de 3 a 5 s:
 5. (Opcional) Tú diciendo a cámara: "Otro pedido más para…" (solo la ciudad o el país).
 
 Mándame los clips; yo los corto, les pongo subtítulos y tu voz, y los dejo en el mismo estilo.
+
+## Parte 3 — Posts de foto con más likes (21 dic)
+| Cuenta | Post | Likes | Comentarios |
+|---|---|---|---|
+| @bartjerseysmx | Gráfico promo "3X2 · compra 2 y te llevas una GRATIS" (3 jerseys en abanico, envío incluido) | 329 | 27 |
+| @bartjerseysmx | "Opiniones de nuestros clientes" (post para que dejen reseña) | 151 | 75 |
+| @amxjerseyss | Carrusel "Tú y yo matcheando outfits esta Navidad · mándaselo a ya sabes quién" | 64 | 0 |
+
+Lectura: la foto que más gana es la promo 3x2 clara y grande (3 jerseys + "GRATIS" + envío incluido). El ángulo pareja/"mándaselo" vuelve a aparecer.
+Nuestras versiones (estilo FFS, fotos propias): `out/post_competencia/post-3x2.jpg` y `post-matcheando.jpg` (script `post_competencia.py`).
