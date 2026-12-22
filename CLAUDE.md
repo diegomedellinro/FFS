@@ -30,6 +30,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   guiño, piensa). Desde el 21 dic 2026 sale en **todos los videos menos los de monitos**. Mueve los labios con la voz
   (sincronía por volumen) y cambia de pose en cada frase. Su voz es **Chatterbox sin referencia, exaggeration 1.3,
   cfg 0.3**: no es la voz del dueño. `frenzy.talk_video([(pose, wav, subtítulo)], salida)`.
+- `kinetic.py`: estilo "tipografía en movimiento" (prueba del 21 dic 2026, pendiente de aprobación): cada palabra entra
+  al decirse, las clave van gigantes detrás de Frenzy (siluetas de `frenzy_mate.py`), texto curvo y cámara que se mueve.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
