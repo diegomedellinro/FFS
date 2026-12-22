@@ -45,6 +45,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - **Envío**: es gratis a México y a otros 33 países, no a todo el mundo. Decir siempre "a México y más de 30 países".
 - `messi.py`: desglose de un **unboxing real** con Frenzy en chico sobre el video (`clip()` = toma, zoom y foco; en `kinetic.py`
   cada toma acepta `bg=`). Las tomas del dueño van sin su audio y el video original no se sube al repo.
+- `kobe.py`: detalles de la Barcelona visitante 26/27 x Kobe con las fotos de la tienda en movimiento (`foto()`). Si el video
+  que mande el dueño es de otra tienda, no usarlo de fondo: hacerlo así. La voz dice "mamá" en vez de "mamba": evitar esa palabra.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.

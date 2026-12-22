@@ -58,6 +58,19 @@ EPIS = {
         ("full", "guino", "Y es la versión jugador: corte ajustado, como en la cancha.", "", ""),
         ("full", "saluda", "¿La quieres? El link está en mi perfil.", "", ""),
     ],
+    # Barcelona visitante 26/27 x Kobe (video en kobe.py). Logo de Kobe en lugar del de Nike, textura de piel de serpiente
+    # por la mamba negra, escudo tornasol, degradado a morado y la frase "Leave the game better than you found it" dentro
+    # del cuello: fcbarcelona.com/en/news/4542918, about.nike.com (24 jul 2026), si.com.
+    "kobe": [
+        ("full", "sorpresa", "¡Hay un mensaje de Kobe Bryant escondido en mi jersey!", "", ""),
+        ("full", "piensa", "¿Dónde? Espérate, primero mira el pecho.", "", ""),
+        ("full", "guino", "El logo de Kobe está en lugar del de Nike.", "", ""),
+        ("full", "saluda", "¿Y la tela? Parece piel de serpiente, como el apodo de Kobe.", "", ""),
+        ("full", "sorpresa", "¡Y el escudo cambia de color con la luz!", "", ""),
+        ("full", "piensa", "¿Y el mensaje? Está escondido adentro del cuello.", "", ""),
+        ("full", "saluda", "Dice: deja el juego mejor de como lo encontraste.", "", ""),
+        ("full", "guino", "¿La quieres? El link está en mi perfil.", "", ""),
+    ],
     "barca0809": [
         ("full", "sorpresa", "Este equipo ganó todo lo que jugó en un año.", "ganó TODO en un año", "hook"),
         ("pip", "piensa", "¿Quién? El Barcelona de dos mil nueve, con esta jersey.", "el Barça 08/09", "reveal"),
