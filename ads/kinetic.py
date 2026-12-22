@@ -179,18 +179,43 @@ def plate():
     return _P["pl"]
 
 
-def frenzy_sprite(pose, o, k):
-    if "fr" not in _P:
-        _P["fr"] = fz.Frenzy()
-        _P["ma"] = {p: cv2.imread(fz.carpeta() + f"mate_{p}.png", 0) for p in fz.POSES}
-    fr = _P["fr"]
+def frenzy_sprite(pose, o, k, ver=None, gorro=False):
+    """ver = versión de Frenzy (jersey) para esta toma; gorro = gorro de Santa (navidad_props.py)."""
+    ver = ver or os.environ.get("FRENZY_VERSION") or "barcelona"
+    if ver not in _P:
+        _P[ver] = fz.Frenzy(ver), {p: cv2.imread(fz.carpeta(ver) + f"mate_{p}.png", 0) for p in fz.POSES}
+    fr, ma = _P[ver]
     if o < 0.14 and pose in ("guino", "piensa"):
         im = fr.raw[pose]
     else:
         im = fr.clean[pose].copy()
         m, cx, cy = fr.mouth(pose, o, k)
         im.paste(m, (int(cx - m.width / 2), int(cy - m.height / 2)), m)
-    return np.dstack([np.array(im), _P["ma"][pose]])
+    im, al = np.array(im), ma[pose]
+    if gorro:
+        if ("gorro", pose) not in _P:
+            g = Image.open(fz.D + "gorro.png")
+            if pose == "piensa":             # la cabeza está ladeada
+                g = g.rotate(5.5, Image.BICUBIC, center=(500, 440), translate=(-30, 10))
+            _P["gorro", pose] = np.array(g)
+        g = _P["gorro", pose]
+        a = g[..., 3:4] / 255.0
+        im, al = (im * (1 - a) + g[..., :3] * a).astype(np.uint8), np.maximum(al, g[..., 3])
+    return np.dstack([im, al])
+
+
+def snow(c, t, n=70, seed=5, front=False):
+    """Nieve que cae y se mece. front = copos grandes y borrosos cerca de la cámara."""
+    rng = np.random.default_rng(seed + front)
+    m = np.zeros((H // 2, W // 2), np.float32)
+    for x, y, r_, v, ph in rng.random((n // 7 if front else n, 5)):
+        r_ = (9 + 13 * r_) if front else (2 + 4 * r_)
+        yy = ((y + t * (0.10 + 0.10 * v) * (2.2 if front else 1)) % 1.08 - 0.04) * H
+        xx = x * W + 45 * np.sin(t * (0.7 + v) + ph * 6.3)
+        cv2.circle(m, (int(xx / 2 * 8), int(yy / 2 * 8)), int(r_ / 2 * 8), 0.45 if front else 0.85, -1, cv2.LINE_AA, 3)
+    m = cv2.GaussianBlur(m, (0, 0), 4 if front else 0.8)
+    m = cv2.resize(m, (W, H))[..., None]
+    return c * (1 - m) + 255 * m
 
 
 FX, FY, FS = W / 2, 1190, 1.0     # Frenzy en el mundo: centro del sprite y escala
@@ -226,6 +251,8 @@ def render(shots, t, k, env):
     c = np.zeros((H, W, 3), np.float32)
     px, py, pz = proj(W / 2, H / 2, 0.45)
     blit(c, plate(), px, py, pz * 1.38)
+    if s.get("nieve"):
+        c[:] = snow(c, t)
 
     def draw(e):
         a = (t - e.t0) / e.dur
@@ -242,7 +269,7 @@ def render(shots, t, k, env):
             draw(e)
     o = float(env[k]) if k < len(env) else 0.0
     x, y, zz = proj(FX, FY + s.get("dy", 0) + 7 * np.sin(t * 5.2) * (0.3 + o), 1.0)
-    blit(c, frenzy_sprite(s["pose"], o, k), x, y, zz * s.get("fs", FS))
+    blit(c, frenzy_sprite(s["pose"], o, k, s.get("ver"), s.get("gorro")), x, y, zz * s.get("fs", FS))
     if s.get("blur"):
         b = s["blur"] * ease((t - s.get("bt", s["t0"])) / 0.25)
         if b > 0.05:
@@ -251,6 +278,8 @@ def render(shots, t, k, env):
     for e in s["els"]:
         if e.layer == "front":
             draw(e)
+    if s.get("nieve"):
+        c = snow(c, t, front=True)
     if whip > 0.05:                          # barrido radial del cambio de toma
         acc = c.copy()
         for i in range(1, 5):
@@ -328,7 +357,7 @@ def music(total, sr=24000, bpm=112, seed=1):
     return out / np.abs(out).max()
 
 
-def mix(lines, cues, total, out, sr=24000, vol=0.30):
+def mix(lines, cues, total, out, sr=24000, vol=0.30, mus=None):
     """vol = volumen de la música sola; mientras habla Frenzy baja sola casi a la mitad."""
     a = np.zeros(int(total * sr) + sr)
     for t0, w in lines:
@@ -345,7 +374,7 @@ def mix(lines, cues, total, out, sr=24000, vol=0.30):
     for t0, w in lines:
         v[int(t0 * sr):int((t0 + len(fz.envelope(w, 30)) / 30) * sr)] = 1
     v = np.convolve(v, np.ones(int(0.25 * sr)) / int(0.25 * sr), "same")
-    mu = music(total, sr)[:len(a)]
+    mu = (mus or music)(total, sr)[:len(a)]
     if len(mu) < len(a):
         mu = np.pad(mu, (0, len(a) - len(mu)))
     tt = np.arange(len(a)) / sr
@@ -371,7 +400,7 @@ def _chunk(args):
     return out
 
 
-def make(fn, out, jobs=4):
+def make(fn, out, jobs=4, mus=None):
     from concurrent.futures import ProcessPoolExecutor
     import tempfile
     _, lines, cues, total, _ = fn()
@@ -382,7 +411,7 @@ def make(fn, out, jobs=4):
     with ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context("spawn")) as ex:
         fs = list(ex.map(_chunk, [(fn, a, b, f"{tmp}/{i}.mp4") for i, (a, b) in enumerate(zip(cut, cut[1:]))]))
     open(f"{tmp}/l.txt", "w").write("".join(f"file '{f}'\n" for f in fs))
-    mix(lines, cues, total, f"{tmp}/a.wav")
+    mix(lines, cues, total, f"{tmp}/a.wav", mus=mus)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{tmp}/l.txt", "-i",
                     f"{tmp}/a.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out],
                    check=True)

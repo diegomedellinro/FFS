@@ -34,6 +34,17 @@ GOLD = (233, 190, 72)
 
 # (modo, pose, voz, subtítulo, gráfico)   modo: "full" = Frenzy completo, "pip" = gráfico + Frenzy en recuadro
 EPIS = {
+    # Video de Navidad (no es Dato): 3x2 y 5x3 activos en Shopify hasta el 31 dic 2026; envio gratis a Mexico y 33 paises
+    "navidad": [
+        ("full", "sorpresa", "¿Otra vez te regalaron calcetines en Navidad?", "", ""),
+        ("full", "saluda", "¡Tranquilo! Feliz Navidad, futbolero.", "", ""),
+        ("full", "piensa", "¿Y la jersey? Esa te la regalas tú.", "", ""),
+        ("full", "guino", "Porque llevas tres, y pagas dos.", "", ""),
+        ("full", "sorpresa", "¿Quieres más? ¡Llevas cinco, y pagas tres!", "", ""),
+        ("full", "saluda", "Y el envío es gratis, a México y a más de treinta países.", "", ""),
+        ("full", "guino", "Mándale este video al que siempre regala calcetines.", "", ""),
+        ("full", "saluda", "¡Feliz Navidad! El link está en mi perfil.", "", ""),
+    ],
     "barca0809": [
         ("full", "sorpresa", "Este equipo ganó todo lo que jugó en un año.", "ganó TODO en un año", "hook"),
         ("pip", "piensa", "¿Quién? El Barcelona de dos mil nueve, con esta jersey.", "el Barça 08/09", "reveal"),
@@ -106,7 +117,8 @@ def gen_voz(name, only=None):
         x = unicodedata.normalize("NFD", x.lower()).encode("ascii", "ignore").decode()
         for a, b in (("cuarenta y dos", "42"), ("dos mil ocho", "2008"), ("cien", "100")):
             x = x.replace(a, b)
-        return re.sub(r"[^a-z0-9 ]", "", x).split()
+        num = {"dos": "2", "tres": "3", "cinco": "5", "treinta": "30"}
+        return [num.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", x).split()]
 
     os.makedirs(VOZ + name, exist_ok=True)
     for i, sc in enumerate(EPIS[name]):
