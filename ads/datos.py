@@ -61,9 +61,9 @@ EPIS = {
     "napoli100": [
         ("full", "sorpresa", "¡Esta jersey esconde dos secretos en el escudo!", "", "hook"),
         ("full", "piensa", "¿El primero? Mira el cien: los ceros forman un infinito.", "", "cien"),
-        ("full", "saluda", "Es que el Napoli cumplió cien años.", "", "anios"),
+        ("full", "saluda", "¿Por qué? Porque el Napoli cumplió cien años.", "", "anios"),
         ("full", "piensa", "¿Y el segundo? Arriba hay un caballo escondido.", "", "caballo"),
-        ("full", "sorpresa", "Era su primer símbolo. Pero cuentan que perdían tanto, que la gente lo cambió por un burro.",
+        ("full", "sorpresa", "Era su primer símbolo. Pero cuentan que perdían tanto, que la gente les puso un burro.",
          "", "burro"),
         ("full", "guino", "¡Y cien años después, el caballo regresó!", "", "regreso"),
         ("full", "guino", "¿La tendrías? El link está en mi perfil.", "", "cta"),

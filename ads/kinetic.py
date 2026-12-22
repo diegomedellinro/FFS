@@ -390,10 +390,13 @@ def make(fn, out, jobs=4):
 
 
 # ------------------------------------------------------------ Datos de jerseys #3
-def cutout(path, w, glow=RED2):
+def cutout(path, w, glow=RED2, sharp=0.0):
     """Jersey recortada con un halo rojo."""
     im = Image.open(HERE + "src/" + path)
     jp = np.pad(np.array(im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)), ((50, 50), (50, 50), (0, 0)))
+    if sharp:
+        q = jp[..., :3].astype(np.float32)
+        jp[..., :3] = np.clip(q + sharp * (q - cv2.GaussianBlur(q, (0, 0), 3)), 0, 255)
     gl = cv2.GaussianBlur(jp[..., 3], (0, 0), 24)
     al = jp[..., 3:4] / 255
     jp[..., :3] = jp[..., :3] * al + np.array(glow) * (1 - al)
@@ -501,8 +504,133 @@ def mu0708():
     return shots, list(zip(st, wavs)), cues, total, env
 
 
+# ------------------------------------------------------------ Datos de jerseys #4
+def ring(w, h, th=9):
+    """Óvalo rojo encendido para señalar un detalle del escudo."""
+    m = np.zeros((h + 120, w + 120), np.uint8)
+    cv2.ellipse(m, ((w + 120) // 2, (h + 120) // 2), (w // 2, h // 2), 0, 0, 360, 255, th, cv2.LINE_AA)
+    gl = cv2.GaussianBlur(m, (0, 0), 12).astype(np.float32) * 2.2
+    return np.dstack([np.full(m.shape, c, np.uint8) for c in RED] + [np.clip(np.maximum(m, gl), 0, 255).astype(np.uint8)])
+
+
+def shade(h, a=0.8):
+    """Sombra que se desvanece hacia abajo (rot=180: hacia arriba), para que las letras se lean sobre el escudo."""
+    s = np.zeros((h, W + 200, 4), np.uint8)
+    s[..., 3] = (np.clip(np.linspace(1.9, 0, h), 0, 1) ** 1.2 * 255 * a)[:, None].astype(np.uint8)
+    return s
+
+
+def napoli100():
+    os.environ["FRENZY_VERSION"] = "napoli"
+    V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + "napoli100/"
+    A, B, C, D, E, G, I = st = NAP["st"]
+    n, b = NAP["n"], NAP["b"]                # segundos de cada palabra en las frases 3 y 5
+    wavs = [V + f"l{i}.wav" for i in range(7)]
+    total = I + 4.0
+    env = np.zeros(int(total * FPS) + 2, np.float32)
+    for t0, w in zip(st, wavs):
+        e = fz.envelope(w, FPS)
+        i = int(t0 * FPS)
+        env[i:i + len(e)] = np.maximum(env[i:i + len(e)], e[:len(env) - i])
+    hx, hy = 567, 705
+    L, R, U, Dn = (-500, 0), (500, 0), (0, -400), (0, 400)
+    jp, js = cutout("napoli100.png", 900), cutout("napoli100.png", 520)
+    esc, es = cutout("napoli100_escudo.png", 760, GOLD2, 0.7), cutout("napoli100_escudo.png", 400, GOLD2)
+    ex, ey = 540, 1000                       # escudo en el mundo: el 100 queda en (530, 782) y el caballo en (517, 564)
+    a1 = arc([("en ", "w"), ("el escudo", "g")], 104, 520, 90, up=False)
+    a2 = arc([("¿el ", "w"), ("primero?", "r")], 112, 410, -90)
+    a3 = arc([("¿por ", "w"), ("qué?", "r")], 124, 410, -90)
+    a4 = arc([("¿y el ", "w"), ("segundo?", "r")], 108, 410, -90)
+    a8 = arc([("¿la ", "w"), ("tendrías?", "g")], 116, 410, -90)
+    H = B + 0.60
+    K = D + 0.92
+    shots = [
+        dict(t0=0, t1=1.34, pose="sorpresa", blur=1, bt=0.1, cam=[(0, 1.4, 540, 900), (0.35, 1.0, 540, 960)], els=[
+            El(badge("DATOS DE JERSEYS #4", 560, 104, 58), 540, 300, 0.04, frm=U),
+            El(word("esta jersey", 150), 540, 465, 0.06, frm=L, depth=1.2),
+            El(jp, 540, 1000, 0.22, frm=(0, 900), s0=0.4, rot0=-40, rot=-3, spin=2.2, depth=1.15, dur=0.32, float_=8),
+            El(BIG("ESCONDE", 300, sy=1.1), 540, 1480, 0.80, frm=(0, 420), s0=1.3, depth=1.2)]),
+        dict(t0=1.34, t1=B, pose="sorpresa", cam=[(1.34, 1.35, 560, 780), (1.75, 1.0, 540, 940), (B, 1.03, 540, 950)],
+             els=[
+            El(BIG("DOS", 470, sy=1.12), 540, 450, 1.36, frm=(0, 260), s0=0.7, layer="back", depth=0.85, dur=0.24),
+            El(BIG("SECRETOS", 270, gold=True, sy=1.2), 540, 1360, 1.56, frm=R, depth=1.15),
+            El(a1[0], 540, 1110, 2.02, frm=(-120, 160), depth=1.15, rot0=25),
+            El(a1[1], 540, 1110, 2.16, frm=(120, 160), depth=1.15, rot0=25)]),
+        dict(t0=B, t1=H, pose="piensa", cam=[(B, 1.1, 560, 810), (H, 1.18, 560, 800)], els=[
+            El(a2[0], hx, hy + 5, B, rot0=40), El(a2[1], hx, hy + 5, B + 0.16, rot0=40)]),
+        dict(t0=H, t1=C, pose="piensa", blur=1, bt=H - 0.3,
+             cam=[(H, 1.0, 540, 960), (B + 1.22, 1.03, 540, 960), (B + 1.75, 2.0, 530, 830), (C, 2.1, 530, 830)], els=[
+            El(esc, ex, ey, H + 0.02, frm=(0, 1000), s0=0.4, rot0=-50, dur=0.34),
+            El(shade(620), 540, 300, B + 1.0, depth=0), El(shade(900)[::-1].copy(), 540, 1500, B + 2.0, depth=0),
+            El(word("mira el", 130), 330, 330, H + 0.06, B + 1.74, frm=L, depth=0),
+            El(BIG("100", 230, gold=True, sy=1.0), 760, 320, B + 1.30, B + 1.74, frm=R, depth=0),
+            El(ring(300, 170, 7), 575, 780, B + 1.86, s0=1.6),
+            El(word("los ceros", 140), 540, 300, B + 1.78, frm=U, depth=0),
+            El(word("forman un", 130), 540, 1290, B + 2.16, frm=L, depth=0),
+            El(BIG("INFINITO", 330, sy=1.1), 540, 1510, B + 2.70, frm=(0, 420), s0=1.3, depth=0)]),
+        dict(t0=C, t1=C + n[1], pose="piensa", cam=[(C, 1.08, 560, 820), (C + n[1], 1.16, 560, 805)], els=[
+            El(a3[0], hx, hy + 5, C, rot0=40), El(a3[1], hx, hy + 5, C + n[0], rot0=40)]),
+        dict(t0=C + n[1], t1=D, pose="saluda", fs=1.16, dy=85,
+             cam=[(C + n[1], 1.4, 560, 760), (C + n[2] + 0.1, 1.0, 540, 940), (D, 1.02, 540, 950)], els=[
+            El(word("porque el", 110), 325, 175, C + n[1], frm=U),
+            El(BIG("NAPOLI", 370, sy=1.35), 540, 470, C + n[2], frm=(0, 260), s0=0.7, layer="back", depth=0.85, dur=0.26),
+            El(word("cumplió", 150), 375, 1260, C + n[3], frm=L, depth=1.15),
+            El(BIG("100 AÑOS", 272, gold=True, sy=1.2), 540, 1480, C + n[4], frm=(0, 420), s0=1.3, depth=1.2)]),
+        dict(t0=D, t1=K, pose="piensa", cam=[(D, 1.05, 560, 830), (K, 1.18, 560, 800)], els=[
+            El(a4[0], hx, hy + 5, D, rot0=40), El(a4[1], hx, hy + 5, D + 0.28, rot0=40)]),
+        dict(t0=K, t1=E, pose="piensa", blur=1, bt=K - 0.3,
+             cam=[(K, 1.9, 530, 1000), (K + 0.5, 2.5, 519, 640), (E, 2.65, 519, 640)], els=[
+            El(esc, ex, ey, K - 0.2, dur=0.1),
+            El(shade(980)[::-1].copy(), 540, 1450, D + 1.3, depth=0),
+            El(word("arriba hay", 140), 540, 260, K + 0.04, frm=U, depth=0),
+            El(word("un", 140), 540, 1180, D + 1.44, frm=L, depth=0),
+            El(ring(150, 190, 5), 518, 566, D + 1.50, s0=1.7),
+            El(BIG("CABALLO", 300, gold=True, sy=1.2), 540, 1390, D + 1.54, frm=(0, 420), s0=1.3, depth=0),
+            El(word("escondido", 170), 540, 1620, D + 1.86, frm=R, depth=0)]),
+        dict(t0=E, t1=E + b[0], pose="saluda", fs=1.16, dy=85, cam=[(E, 1.3, 560, 790), (E + 0.4, 1.0, 540, 940)], els=[
+            El(word("era su", 120), 240, 175, E, frm=U),
+            El(BIG("PRIMER", 345, sy=1.42), 540, 470, E + 0.36, frm=(0, 260), s0=0.7, layer="back", depth=0.85, dur=0.26),
+            El(BIG("SÍMBOLO", 285, gold=True, sy=1.1), 540, 1470, E + 0.66, frm=(0, 420), s0=1.3, depth=1.2)]),
+        dict(t0=E + b[0], t1=E + b[3], pose="piensa", cam=[(E + b[0], 1.3, 560, 790), (E + b[1], 1.0, 540, 940)], els=[
+            El(word("pero cuentan", 116), 430, 175, E + b[0], frm=U),
+            El(word("que perdían", 140), 540, 1300, E + b[1], frm=L, depth=1.15),
+            El(BIG("¡TANTO!", 345, sy=1.42), 540, 465, E + b[2], frm=(-1300, 0), layer="back", depth=0.85, dur=0.3)]),
+        dict(t0=E + b[3], t1=G, pose="sorpresa", cam=[(E + b[3], 1.35, 560, 770), (E + b[5], 1.0, 540, 940)], els=[
+            El(word("que la gente", 116), 430, 175, E + b[3], frm=U),
+            El(word("les puso un", 140), 540, 1230, E + b[4], frm=L, depth=1.15),
+            El(BIG("BURRO", 420, sy=1.22), 540, 470, E + b[5], frm=(0, 260), s0=0.7, layer="back", depth=0.85, dur=0.24)]),
+        dict(t0=G, t1=G + 1.14, pose="saluda", fs=1.16, dy=85, cam=[(G, 1.3, 560, 790), (G + 0.45, 1.0, 540, 940)], els=[
+            El(BIG("100 AÑOS", 280, gold=True, sy=1.7), 540, 460, G + 0.18, frm=(0, 260), s0=0.7, layer="back", depth=0.85,
+               dur=0.26),
+            El(word("después", 200), 540, 1420, G + 0.60, frm=R, depth=1.2)]),
+        dict(t0=G + 1.14, t1=I, pose="guino", cam=[(G + 1.14, 1.3, 560, 790), (G + 1.6, 1.0, 540, 940)], els=[
+            El(word("el caballo", 120), 365, 175, G + 1.16, frm=U),
+            El(BIG("¡REGRESÓ!", 262, sy=1.75), 540, 470, G + 1.62, frm=(0, 260), s0=0.7, layer="back", depth=0.85, dur=0.24),
+            El(es, 255, 1330, G + 1.24, frm=(-700, 300), s0=0.5, rot0=60, rot=-7, spin=1.0, depth=1.15, dur=0.35,
+               float_=8)]),
+        dict(t0=I, t1=total, pose="guino", cam=[(I, 1.2, 560, 820), (I + 1.0, 1.0, 540, 940), (total, 1.02, 540, 960)],
+             els=[
+            El(a8[0], hx, hy + 5, I, I + 1.04, rot0=40), El(a8[1], hx, hy + 5, I + 0.2, I + 1.04, rot0=40),
+            El(js, 285, 1350, I + 0.30, frm=(-700, 300), s0=0.5, rot0=60, rot=-6, spin=0.8, depth=1.15, dur=0.35, float_=8),
+            El(word("el link está en mi", 104), 540, 185, I + 1.06, frm=U),
+            El(BIG("PERFIL", 380, sy=1.25), 540, 450, I + 1.78, frm=(0, 260), s0=0.7, layer="back", depth=0.85, dur=0.28),
+            El(badge("$800 · ENVÍO GRATIS", 700, 130, 74), 540, 1640, I + 2.25, frm=Dn)]),
+    ]
+    cues = [(x["t0"] - 0.12, "whoosh") for x in shots[1:]] + \
+           [(x, "pop") for x in (0.08, 1.56, B + 0.16, B + 1.86, C + n[0], C + n[3], D + 0.28, D + 1.52, D + 1.86, E + b[1],
+                                 G + 0.6, I + 0.3, I + 2.25)] + \
+           [(x, "hit") for x in (0.3, 0.82, 1.38, B + 2.72, C + n[2], C + n[4], D + 1.56, E + 0.38, E + 0.68, E + b[2],
+                                 E + b[5], G + 0.2, G + 1.64, I + 1.8)]
+    return shots, list(zip(st, wavs)), cues, total, env
+
+
+# frase 3: qué, porque, Napoli, cumplió, cien · frase 5: pero, perdían, tanto, que la gente, les puso, burro
+NAP = {"st": (0.0, 2.92, 6.50, 9.40, 12.15, 16.90, 19.30), "n": (0.2, 0.6, 1.0, 1.5, 1.9),
+       "b": (1.34, 1.76, 2.20, 2.86, 3.24, 4.0)}
+
+
 if __name__ == "__main__":
-    fn = {"mu0708": mu0708}[sys.argv[1]]
+    fn = {"mu0708": mu0708, "napoli100": napoli100}[sys.argv[1]]
     if "--hoja" in sys.argv:
         sh, _, _, _, env = fn()
         ts = [float(x) for x in sys.argv[-1].split(",")]
