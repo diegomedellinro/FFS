@@ -5,7 +5,7 @@ otras van curvas alrededor de su cabeza, y la cámara se acerca y se aleja en ca
 en un reel de referencia del dueño (21 dic 2026): se toma la técnica, no el video, ni la música, ni las personas.
 
 Una toma (shot) = dict(t0, t1, pose, cam=[(t, zoom, x, y)], blur=0/1, els=[El...]). Tiempos en segundos absolutos.
-Uso: python3 kinetic.py prueba [--hoja t1,t2,...]
+Uso: python3 kinetic.py mu0708 [--hoja t1,t2,...]
 """
 import multiprocessing
 import os
@@ -278,7 +278,58 @@ def sfx(kind, sr=24000):
             + rng.standard_normal(n) * np.exp(-tt * 45) * 0.12)
 
 
-def mix(lines, cues, total, out, sr=24000):
+def music(total, sr=24000, bpm=112, seed=1):
+    """Base instrumental propia (sin letra ni derechos): bombo, palmas, shaker, bajo y un punteo alegre en La menor."""
+    rng = np.random.default_rng(seed)
+    b = 60 / bpm
+    n = int(total * sr) + 2 * sr
+    out = np.zeros(n)
+
+    def add(t0, x, g):
+        i = int(t0 * sr)
+        if i < n:
+            out[i:i + len(x)] += x[:n - i] * g
+
+    def tone(midi, d, kind):
+        f = 440 * 2 ** ((midi - 69) / 12)
+        tt = np.arange(int(d * sr)) / sr
+        if kind == "bass":
+            x = np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(4 * np.pi * f * tt) + 0.12 * np.sin(6 * np.pi * f * tt)
+            return x * np.minimum(1, tt * 200) * np.exp(-tt * 5) * np.minimum(1, (d - tt) * 60)
+        x = sum(np.sin(2 * np.pi * f * h * tt) * a * np.exp(-tt * (7 + 5 * h)) for h, a in
+                ((1, 1), (2, 0.45), (3, 0.25), (4, 0.16), (6, 0.07)))      # tipo marimba / punteo
+        return x * np.minimum(1, tt * 600)
+    tt = np.arange(int(0.28 * sr)) / sr
+    kick = np.sin(2 * np.pi * (48 * tt + 5.5 * (1 - np.exp(-tt * 32)))) * np.exp(-tt * 13)
+    nz = rng.standard_normal(int(0.2 * sr))
+    hp = nz - np.convolve(nz, np.ones(5) / 5, "same")
+    tn = np.arange(len(nz)) / sr
+    clap = (nz - np.convolve(nz, np.ones(24) / 24, "same")) * np.exp(-tn * 26)
+    hat = hp * np.exp(-tn * 75)
+    chords = [(45, (69, 72, 76)), (41, (69, 72, 77)), (48, (67, 72, 76)), (43, (67, 71, 74))]   # Am F C G
+    riff = [(0, 0), (0.75, 1), (1.5, 2), (2, 1), (2.75, 2), (3.5, 0)]
+    for bar in range(int(total / (4 * b)) + 1):
+        t0 = bar * 4 * b
+        root, ch = chords[bar % 4]
+        for q in range(4):
+            add(t0 + q * b, kick, 0.85)
+            if q % 2:
+                add(t0 + q * b, clap, 0.22)
+            add(t0 + (q + 0.5) * b, hat, 0.20)
+            add(t0 + (q + 0.25) * b, hat, 0.07)
+            add(t0 + (q + 0.75) * b, hat, 0.09)
+        for q, up in ((0, 0), (0.75, 0), (1.5, 12), (2.5, 0), (3.25, 7)):
+            add(t0 + q * b, tone(root + up, 0.5 * b, "bass"), 0.42)
+        for q, i in riff:
+            add(t0 + q * b, tone(ch[i] + 12, 0.55, "pluck"), 0.26)
+        for q in (0.5, 1.5, 2.5, 3.5):       # acordes cortos a contratiempo
+            for m in ch:
+                add(t0 + q * b, tone(m, 0.22, "pluck"), 0.09)
+    return out / np.abs(out).max()
+
+
+def mix(lines, cues, total, out, sr=24000, vol=0.30):
+    """vol = volumen de la música sola; mientras habla Frenzy baja sola casi a la mitad."""
     a = np.zeros(int(total * sr) + sr)
     for t0, w in lines:
         raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", w, "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
@@ -290,6 +341,16 @@ def mix(lines, cues, total, out, sr=24000):
         x = sfx(kd)
         i = max(0, int(t0 * sr))
         a[i:i + len(x)] += x[:len(a) - i]
+    v = np.zeros_like(a)
+    for t0, w in lines:
+        v[int(t0 * sr):int((t0 + len(fz.envelope(w, 30)) / 30) * sr)] = 1
+    v = np.convolve(v, np.ones(int(0.25 * sr)) / int(0.25 * sr), "same")
+    mu = music(total, sr)[:len(a)]
+    if len(mu) < len(a):
+        mu = np.pad(mu, (0, len(a) - len(mu)))
+    tt = np.arange(len(a)) / sr
+    fade = np.clip(tt / 0.15, 0, 1) * np.clip((total - tt) / 0.8, 0, 1)
+    a += mu * vol * (1 - 0.45 * v) * fade
     a = np.tanh(a[:int(total * sr)] * 1.05)
     p = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-",
                         "-ar", "44100", out], input=(a * 32000).astype(np.int16).tobytes())
@@ -328,14 +389,25 @@ def make(fn, out, jobs=4):
     print("ok", out, round(total, 1))
 
 
-# ------------------------------------------------------------ prueba: primeras 3 frases del #3
-def prueba():
+# ------------------------------------------------------------ Datos de jerseys #3
+def cutout(path, w, glow=RED2):
+    """Jersey recortada con un halo rojo."""
+    im = Image.open(HERE + "src/" + path)
+    jp = np.pad(np.array(im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)), ((50, 50), (50, 50), (0, 0)))
+    gl = cv2.GaussianBlur(jp[..., 3], (0, 0), 24)
+    al = jp[..., 3:4] / 255
+    jp[..., :3] = jp[..., :3] * al + np.array(glow) * (1 - al)
+    jp[..., 3] = np.maximum(jp[..., 3], (gl * 0.8).astype(np.uint8))
+    return jp
+
+
+def mu0708():
     V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + "mu0708/"
-    wavs = [V + f"l{i}.wav" for i in range(3)]
-    A, B, C = 0.0, 3.22, 6.05                # inicio de cada frase
-    total = 10.6
+    A, B, C, D, E, G, I = st = (0.0, 3.22, 6.05, 9.95, 13.75, 16.85, 20.35)      # inicio de cada frase
+    wavs = [V + f"l{i}.wav" for i in range(7)]
+    total = 24.4
     env = np.zeros(int(total * FPS) + 2, np.float32)
-    for t0, w in zip((A, B, C), wavs):
+    for t0, w in zip(st, wavs):
         e = fz.envelope(w, FPS)
         i = int(t0 * FPS)
         env[i:i + len(e)] = np.maximum(env[i:i + len(e)], e[:len(env) - i])
@@ -343,18 +415,14 @@ def prueba():
     L, R, U, Dn = (-500, 0), (500, 0), (0, -400), (0, 400)
     a1 = arc([("de la ", "w"), ("historia", "g")], 100, 520, 90, up=False)
     a2 = arc([("¿quién ", "w"), ("ganó?", "r")], 104, 400, -90)
-    a3 = arc([("quedó en", "w")], 78, 400, -90)
-    a4 = arc([("el ", "w"), ("de", "w")], 84, 400, -128)
     a5 = arc([("MANCHESTER UNITED ", "w"), ("07/08", "g")], 76, 640, -90, font="Anton.ttf")
-    jer = Image.open(HERE + "src/mu0708_moscu.png")
-    jer = np.array(jer.resize((830, int(jer.height * 830 / jer.width)), Image.LANCZOS))
-    jp = np.pad(jer, ((50, 50), (50, 50), (0, 0)))
-    gl = cv2.GaussianBlur(jp[..., 3], (0, 0), 24)
-    al = jp[..., 3:4] / 255
-    jp[..., :3] = jp[..., :3] * al + np.array(RED2) * (1 - al)
-    jp[..., 3] = np.maximum(jp[..., 3], (gl * 0.8).astype(np.uint8))
+    a6 = arc([("¿qué hizo ", "w"), ("ese año?", "g")], 98, 410, -90)
+    a7 = arc([("de todos ", "w"), ("los tiempos", "w")], 92, 560, 90, up=False)
+    a8 = arc([("¿la ", "w"), ("tendrías?", "g")], 116, 410, -90)
+    jp, js = cutout("mu0708_moscu.png", 830), cutout("mu0708_moscu.png", 500)
     shots = [
         dict(t0=0, t1=1.44, pose="sorpresa", blur=1, bt=0.12, cam=[(0, 1.55, 560, 760), (0.3, 1.0, 540, 960)], els=[
+            El(badge("DATOS DE JERSEYS #3", 560, 104, 58), 540, 380, 0.05, frm=U),
             El(word("los", 150), 300, 620, 0.10, frm=U, depth=1.3),
             El(word("aficionados", 176), 540, 780, 0.20, frm=L, depth=1.3),
             El(word("ya", 190), 330, 960, 0.76, frm=L, depth=1.3),
@@ -376,30 +444,65 @@ def prueba():
             El(badge("2º", 300, 250, 170), 800, 1400, B + 2.12, frm=(300, 300), rot0=-120, rot=-8, depth=1.25),
             El(word("lugar", 130), 800, 1600, B + 2.40, frm=Dn, depth=1.25)]),
         dict(t0=C, t1=C + 1.90, pose="saluda", fs=1.16, dy=85,   # más grande: el brazo sale de cuadro
-              cam=[(C, 1.45, 560, 740), (C + 0.42, 1.0, 540, 930),
-                                                    (C + 1.3, 1.0, 540, 940), (C + 1.6, 1.02, 540, 960)], els=[
+             cam=[(C, 1.45, 560, 740), (C + 0.42, 1.0, 540, 930), (C + 1.3, 1.0, 540, 940), (C + 1.6, 1.02, 540, 960)],
+             els=[
             El(word("ganó", 150), 800, 1230, C, frm=R, t1=C + 1.15),
             El(BIG("CRISTIANO", 258, sy=1.85), 540, 465, C + 0.42, frm=(0, 300), s0=0.7, layer="back", depth=0.85,
                dur=0.28),
             El(word("el de", 125), 230, 1260, C + 0.96, frm=L, depth=1.15),
             El(BIG("2008", 380, gold=True, sy=1.0), 540, 1500, C + 1.26, frm=(0, 420), s0=1.3, depth=1.2)]),
-        dict(t0=C + 1.90, t1=total, pose="sorpresa", blur=1, cam=[(C + 1.9, 1.0, 540, 960), (C + 2.6, 1.0, 540, 960),
-                                                                 (total, 1.05, 540, 960)], els=[
+        dict(t0=C + 1.90, t1=D, pose="sorpresa", blur=1, cam=[(C + 1.9, 1.0, 540, 960), (D, 1.05, 540, 960)], els=[
             El(word("y fue", 150), 330, 640, C + 1.92, frm=L, t1=C + 2.72),
             El(word("con", 180), 640, 800, C + 2.26, frm=R, t1=C + 2.72),
             El(word("esta", 270), 540, 1010, C + 2.46, frm=Dn, t1=C + 2.72),
-            El(jp, 540, 980, C + 2.64, frm=(0, 900), s0=0.4, rot0=-50, rot=-3, spin=2.2, depth=1.2, dur=0.34, float_=8),
-            El(a5[0], 540, 1020, C + 3.15, rot0=-60, dur=0.4), El(a5[1], 540, 1020, C + 3.45, rot0=-60, dur=0.4),
-            El(badge("$800 · ENVÍO GRATIS", 640, 120, 66), 540, 1545, C + 3.75, frm=Dn)]),
+            El(jp, 540, 1010, C + 2.64, frm=(0, 900), s0=0.4, rot0=-50, rot=-3, spin=2.2, depth=1.2, dur=0.34, float_=8),
+            El(a5[0], 540, 1050, C + 2.98, rot0=-60, dur=0.35), El(a5[1], 540, 1050, C + 3.15, rot0=-60, dur=0.35)]),
+        dict(t0=D, t1=D + 1.12, pose="piensa", cam=[(D, 1.05, 560, 830), (D + 1.1, 1.18, 560, 800)], els=[
+            El(a6[0], hx, hy + 5, D, rot0=40, dur=0.25), El(a6[1], hx, hy + 5, D + 0.4, rot0=40, dur=0.25)]),
+        dict(t0=D + 1.12, t1=D + 2.50, pose="sorpresa", cam=[(D + 1.12, 1.4, 560, 760), (D + 1.5, 1.0, 540, 940)], els=[
+            El(word("metió", 120), 235, 175, D + 1.16, frm=L)]
+            + [El(BIG(str(v), 520, gold=True, sy=0.92), 540, 470, D + 1.40 + q * 0.05, D + 1.45 + q * 0.05 if v < 42
+                  else 99, layer="back", depth=0.85, dur=0.02) for q, v in enumerate((9, 17, 25, 33, 38, 42))]
+            + [El(BIG("GOLES", 330, sy=1.0), 540, 1450, D + 1.88, frm=(0, 420), s0=1.3, depth=1.2)]),
+        dict(t0=D + 2.50, t1=E, pose="guino", cam=[(D + 2.5, 1.3, 560, 780), (D + 2.95, 1.0, 540, 940)], els=[
+            El(word("y jugaba", 130), 330, 1330, D + 2.52, frm=L, depth=1.15),
+            El(word("de", 130), 250, 1460, D + 2.96, frm=L, depth=1.15),
+            El(BIG("¡EXTREMO!", 262, sy=1.75), 540, 470, D + 3.08, frm=(-1300, 0), layer="back", depth=0.85, dur=0.4)]),
+        dict(t0=E, t1=G, pose="sorpresa", blur=1, cam=[(E, 1.25, 540, 900), (E + 0.4, 1.0, 540, 960)], els=[
+            El(word("y además", 150), 400, 470, E + 0.02, frm=L, depth=1.2),
+            El(word("ganó", 210, c1=GOLD, c2=GOLD2), 690, 640, E + 0.40, frm=R, depth=1.2),
+            El(badge("PREMIER", 780, 200, 150), 540, 880, E + 0.92, frm=(-900, 0), rot0=-30, rot=3, depth=1.1),
+            El(badge("CHAMPIONS", 780, 200, 150), 540, 1130, E + 1.58, frm=(900, 0), rot0=30, rot=-3, depth=1.1),
+            El(badge("BOTA DE ORO", 780, 200, 150), 540, 1380, E + 2.34, frm=(-900, 0), rot0=-30, rot=3, depth=1.1)]),
+        dict(t0=G, t1=G + 1.26, pose="saluda", fs=1.16, dy=85, cam=[(G, 1.4, 560, 760), (G + 0.45, 1.0, 540, 940)], els=[
+            El(word("por eso", 110), 250, 190, G, frm=U),
+            El(word("la", 110), 520, 190, G + 0.34, frm=U),
+            El(BIG("AFICIÓN", 325, sy=1.35), 540, 480, G + 0.50, frm=(0, 260), s0=0.7, layer="back", depth=0.85, dur=0.28),
+            El(word("lo eligió", 200), 560, 1430, G + 0.92, frm=R, depth=1.2)]),
+        dict(t0=G + 1.26, t1=I, pose="guino", cam=[(G + 1.26, 1.25, 560, 800), (G + 1.7, 1.0, 540, 950)], els=[
+            El(word("como el", 100), 260, 175, G + 1.28, frm=U),
+            El(BIG("BOAT", 420, sy=1.25), 540, 460, G + 1.52, frm=(0, 260), s0=0.7, layer="back", depth=0.85, dur=0.28),
+            El(BIG("BALÓN DE ORO", 182, gold=True, sy=1.25), 540, 1290, G + 1.58, frm=R, depth=1.15),
+            El(a7[0], 540, 1075, G + 2.24, frm=(-120, 160), depth=1.15, rot0=25),
+            El(a7[1], 540, 1075, G + 2.56, frm=(120, 160), depth=1.15, rot0=25)]),
+        dict(t0=I, t1=total, pose="guino", cam=[(I, 1.2, 560, 820), (I + 1.0, 1.0, 540, 940), (total, 1.02, 540, 960)],
+             els=[
+            El(a8[0], hx, hy + 5, I, I + 1.16, rot0=40, dur=0.25), El(a8[1], hx, hy + 5, I + 0.2, I + 1.16, rot0=40),
+            El(js, 285, 1350, I + 0.30, frm=(-700, 300), s0=0.5, rot0=60, rot=-6, spin=0.8, depth=1.15, dur=0.35, float_=8),
+            El(word("el link está en mi", 104), 540, 185, I + 1.16, frm=U),
+            El(BIG("PERFIL", 380, sy=1.25), 540, 450, I + 1.70, frm=(0, 260), s0=0.7, layer="back", depth=0.85, dur=0.28),
+            El(badge("$800 · ENVÍO GRATIS", 700, 130, 74), 540, 1640, I + 2.25, frm=Dn)]),
     ]
-    cues = [(s["t0"] - 0.12, "whoosh") for s in shots[1:]] + \
-           [(x, "pop") for x in (0.2, 1.0, 1.96, B + 0.22, B + 2.12, C + 1.26, C + 3.75)] + \
-           [(x, "hit") for x in (1.72, B + 1.36, C + 0.44, C + 2.72)]
-    return shots, list(zip((A, B, C), wavs)), cues, total, env
+    cues = [(x["t0"] - 0.12, "whoosh") for x in shots[1:]] + \
+           [(x, "pop") for x in (0.2, 1.0, 1.96, B + 0.22, B + 2.12, C + 1.26, D + 0.4, D + 1.88, E + 0.4, G + 0.92,
+                                 G + 1.58, I + 0.3, I + 2.25)] + \
+           [(x, "hit") for x in (1.72, B + 1.36, C + 0.44, C + 2.72, D + 1.66, D + 3.1, E + 0.95, E + 1.6, E + 2.36,
+                                 G + 0.52, G + 1.54, I + 1.72)]
+    return shots, list(zip(st, wavs)), cues, total, env
 
 
 if __name__ == "__main__":
-    fn = {"prueba": prueba}[sys.argv[1]]
+    fn = {"mu0708": mu0708}[sys.argv[1]]
     if "--hoja" in sys.argv:
         sh, _, _, _, env = fn()
         ts = [float(x) for x in sys.argv[-1].split(",")]
@@ -408,4 +511,4 @@ if __name__ == "__main__":
         Image.fromarray(np.vstack(rows)).save("/tmp/claude-0/s/663685939626/scratchpad/ref_hyper/hoja.jpg")
     else:
         os.makedirs(HERE + "out/kinetic", exist_ok=True)
-        make(fn, HERE + "out/kinetic/prueba-estilo.mp4")
+        make(fn, HERE + f"out/kinetic/datos-{sys.argv[1]}.mp4")
