@@ -4,6 +4,11 @@
               iba 0-2 y el Barça ganó 4-3 con Travis en el estadio; edición limitada de 1,899 playeras (el Barça
               nació en 1899). Jersey: Retro FC Barcelona 2000/01 x Travis Scott Esqueleto, $800 (Shopify).
               Fuentes: newsroom.spotify.com 2025-05-02, fcbarcelona.com (noticias 4257581 y 4263015), ESPN.
+  napoli100 - #4: el escudo del centenario del Napoli (local 26/27) junta el Corsiero del Sole (caballo, primer emblema
+              del club, 1926), el 100 con los ceros en forma de infinito y el logo actual (armani.com/en/ea7/experience/
+              ea7-for-napoli, footyheadlines.com). Lo del burro ("ciuccio") por perder tanto es la version popular, por
+              eso se dice "cuentan que" (avvenire.it, eroicafenice.com). Jersey Napoli Local 26/27, $800 (Shopify).
+              Solo voz: el video se arma en kinetic.py.
   mu0708    - #3: Cristiano 2008 ganó el B.O.A.T. (Ballon d'Or Of All Time), votación de aficionados organizada por
               France Football en 2026 por los 70 años del premio (no es un trofeo oficial); Messi 2012 quedó segundo.
               42 goles en 2007/08, Premier, Champions y Bota de Oro. Jersey: Retro Man Utd 07/08 Local Champions
@@ -53,6 +58,16 @@ EPIS = {
          "reveal"),
         ("full", "guino", "¿La tendrías? El link está en mi perfil.", "", "cta"),
     ],
+    "napoli100": [
+        ("full", "sorpresa", "¡Esta jersey esconde dos secretos en el escudo!", "", "hook"),
+        ("full", "piensa", "¿El primero? Mira el cien: los ceros forman un infinito.", "", "cien"),
+        ("full", "saluda", "Es que el Napoli cumplió cien años.", "", "anios"),
+        ("full", "piensa", "¿Y el segundo? Arriba hay un caballo escondido.", "", "caballo"),
+        ("full", "sorpresa", "Era su primer símbolo. Pero cuentan que perdían tanto, que la gente lo cambió por un burro.",
+         "", "burro"),
+        ("full", "guino", "¡Y cien años después, el caballo regresó!", "", "regreso"),
+        ("full", "guino", "¿La tendrías? El link está en mi perfil.", "", "cta"),
+    ],
     "mu0708": [
         ("full", "sorpresa", "Los aficionados ya votaron por el mejor Balón de Oro de la historia.",
          "¿el mejor Balón de Oro?", "hook"),
@@ -89,7 +104,7 @@ def gen_voz(name, only=None):
 
     def norm(x):
         x = unicodedata.normalize("NFD", x.lower()).encode("ascii", "ignore").decode()
-        for a, b in (("cuarenta y dos", "42"), ("dos mil ocho", "2008")):
+        for a, b in (("cuarenta y dos", "42"), ("dos mil ocho", "2008"), ("cien", "100")):
             x = x.replace(a, b)
         return re.sub(r"[^a-z0-9 ]", "", x).split()
 
