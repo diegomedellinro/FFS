@@ -6,7 +6,7 @@
   al hablar.
 - Voz: la de Frenzy (Chatterbox sin voz de referencia, con más entusiasmo). NO es la voz del dueño.
 
-Versiones: "barcelona" (original) y "napoli". Se elige con Frenzy("napoli") o FRENZY_VERSION=napoli.
+Versiones: "barcelona" (original), "napoli" y "madrid". Se elige con Frenzy("napoli") o FRENZY_VERSION=napoli.
 
 Uso como módulo:  fr = Frenzy(); fr.frame(pose, openness, t) -> lienzo 1080x1920
 """
@@ -28,7 +28,7 @@ MOUTH = {"saluda": (502, 712, 1.0, 0), "sorpresa": (511, 728, 1.0, 0), "guino": 
 
 
 # Versiones de Frenzy segun la jersey que trae puesta (mismas 4 poses, misma medida y encuadre)
-VERSIONES = {"barcelona": D, "napoli": D + "napoli/"}
+VERSIONES = {"barcelona": D, "napoli": D + "napoli/", "madrid": D + "madrid/"}
 
 
 def carpeta(version=None):

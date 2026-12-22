@@ -1,7 +1,7 @@
 """Silueta (mate) de Frenzy en cada pose, para poner texto o jerseys DETRÁS de él. Guarda src/frenzy/mate_<pose>.png.
 
 El contorno se trazó a mano (coordenadas a media escala, 470x836) y GrabCut afina solo la orilla.
-Uso: [FRENZY_VERSION=napoli] python3 frenzy_mate.py [hoja_de_revision.jpg]
+Uso: [FRENZY_VERSION=napoli|madrid] python3 frenzy_mate.py [hoja_de_revision.jpg]
 """
 import os
 import sys
@@ -71,6 +71,64 @@ def limpia_azul(im, out, p):
     return np.where(l == 1 + np.argmax(st[1:, 4]), 255, 0).astype(np.uint8)
 
 
+# Retoques a mano de la version Madrid (coordenadas completas, 941x1672): (agrega, quita)
+RETOQUES = {
+    "saluda": ([[(0, 1000), (0, 1066), (15, 1087), (40, 1104), (70, 1110), (100, 1107), (122, 1102), (140, 1106),
+                 (165, 1099), (195, 1082), (200, 1000)],
+                [(716, 1120), (727, 1151), (878, 1103), (870, 1075), (760, 1090)],
+                [(736, 1148), (753, 1205), (763, 1290), (800, 1300), (830, 1140)],
+                [(228, 1076), (239, 1120), (248, 1180), (253, 1260), (300, 1260), (300, 1076)],
+                [(870, 1104), (878, 1165), (893, 1240), (906, 1320), (903, 1400), (850, 1400), (850, 1104)]],
+               [[(606, 787), (640, 790), (705, 825), (705, 847), (660, 826), (615, 809)],
+                [(879, 1108), (915, 1108), (915, 1235), (902, 1235), (889, 1165)]]),
+    "sorpresa": ([[(190, 1000), (192, 1113), (215, 1107), (237, 1094), (245, 1040)],
+                  [(722, 1085), (745, 1111), (766, 1124), (775, 1118), (790, 1040)],
+                  [(239, 1092), (248, 1130), (255, 1190), (257, 1250), (300, 1250), (300, 1092)]],
+                 [[(326, 779), (323, 798), (304, 812), (285, 838), (277, 860), (330, 842), (384, 822), (396, 799),
+                   (360, 787), (330, 779)],
+                  [(600, 795), (640, 786), (672, 780), (676, 796), (690, 812), (705, 835), (712, 865), (660, 843),
+                   (610, 822), (601, 802)]]),
+    "guino": ([[(205, 868), (177, 895), (152, 940), (130, 1000), (114, 1045), (107, 1090), (118, 1098), (250, 1140),
+                (260, 900)],
+               [(110, 1098), (94, 1170), (79, 1245), (71, 1320), (67, 1402), (61, 1430), (53, 1470), (100, 1470),
+                (120, 1400), (160, 1100)],
+               [(715, 1075), (728, 1097), (752, 1116), (775, 1122), (805, 1131), (840, 1135), (860, 1060), (790, 1030)]],
+              [[(250, 1145), (258, 1140), (262, 1200), (262, 1290), (245, 1330), (190, 1395), (183, 1395), (205, 1310),
+                (222, 1240), (238, 1180)],
+               [(645, 800), (700, 815), (700, 842), (660, 826), (645, 818)]]),
+    "piensa": ([[(150, 960), (135, 990), (129, 1020), (129, 1050), (138, 1078), (160, 1080), (200, 980)],
+                [(246, 1150), (256, 1190), (261, 1260), (259, 1310), (249, 1350), (241, 1400), (237, 1450), (233, 1490),
+                 (300, 1490), (300, 1150)],
+                [(236, 1480), (223, 1540), (213, 1580), (260, 1580), (260, 1480)],
+                [(712, 1128), (727, 1160), (882, 1111), (872, 1070), (760, 1100)],
+                [(734, 1158), (749, 1205), (758, 1290), (830, 1290), (830, 1120)]],
+               [[(645, 800), (700, 815), (700, 838), (660, 824), (645, 816)]])}
+
+
+def limpia_blanco(im, out, p):
+    """Lo mismo para una jersey blanca con verde y rojo (Madrid): fuera de la cabeza solo puede haber tela blanca o gris,
+    verde oscuro, rojo o piel; la madera oscura y la ropa morada que toquen la orilla se quitan."""
+    b, g, r = [im[..., i].astype(int) for i in range(3)]
+    piel = (r > 165) & (g > 100) & (r > b + 25) & (r - g < 95)
+    tela = (im.min(2) > 105) & (im.max(2).astype(int) - im.min(2) < 42)
+    verde = (g > r + 8) & (g >= b - 4)
+    rojo = (r > 150) & (g < 90) & (b < 110)
+    ok = cv2.morphologyEx(((piel | tela | verde | rojo) * 255).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    malo = (out > 0) & (ok == 0)
+    malo[:600] = malo[1572:] = False
+    malo[:712, 228:765] = malo[:850, 318:690] = False   # pelo, cara y sombra del cuello
+    malo &= cv2.distanceTransform(out, cv2.DIST_L2, 5) < 60
+    for a, b0, c, d in BRAZOS[p]:
+        malo[b0:d, a:c] = False
+    n, l = cv2.connectedComponents((malo | (out == 0)).astype(np.uint8), connectivity=4)
+    fuera = np.unique(l[out == 0])
+    out = np.where(np.isin(l, fuera[fuera > 0]) & malo, 0, out).astype(np.uint8)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+    out[712:1572] = cv2.morphologyEx(cv2.morphologyEx(out, cv2.MORPH_CLOSE, k), cv2.MORPH_OPEN, k)[712:1572]
+    n, l, st, _ = cv2.connectedComponentsWithStats(out)
+    return np.where(l == 1 + np.argmax(st[1:, 4]), 255, 0).astype(np.uint8)
+
+
 def mate(p):
     im = cv2.imread(D + p + ".png")
     h, w = im.shape[:2]
@@ -95,6 +153,11 @@ def mate(p):
     out = np.where(l == 1 + np.argmax(st[1:, 4]), 255, 0).astype(np.uint8)
     if os.environ.get("FRENZY_VERSION") == "napoli":
         out = limpia_azul(im, out, p)
+    elif os.environ.get("FRENZY_VERSION") == "madrid":
+        out = limpia_blanco(im, out, p)
+        for v, polis in zip((255, 0), RETOQUES[p]):
+            for q in polis:
+                cv2.fillPoly(out, [np.array(q, np.int32)], v)
     out = cv2.GaussianBlur(cv2.erode(out, el(3)), (5, 5), 0)
     cv2.imwrite(D + f"mate_{p}.png", out)
     g = out[..., None] / 255
