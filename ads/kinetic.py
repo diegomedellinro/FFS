@@ -250,7 +250,10 @@ def render(shots, t, k, env):
 
     c = np.zeros((H, W, 3), np.float32)
     px, py, pz = proj(W / 2, H / 2, 0.45)
-    blit(c, plate(), px, py, pz * 1.38)
+    if s.get("bg"):                          # toma de video real de fondo (messi.py)
+        c[:] = s["bg"](t)
+    else:
+        blit(c, plate(), px, py, pz * 1.38)
     if s.get("nieve"):
         c[:] = snow(c, t)
 
@@ -268,7 +271,7 @@ def render(shots, t, k, env):
         if e.layer == "back":
             draw(e)
     o = float(env[k]) if k < len(env) else 0.0
-    x, y, zz = proj(FX, FY + s.get("dy", 0) + 7 * np.sin(t * 5.2) * (0.3 + o), 1.0)
+    x, y, zz = proj(FX + s.get("dx", 0), FY + s.get("dy", 0) + 7 * np.sin(t * 5.2) * (0.3 + o), 1.0)
     blit(c, frenzy_sprite(s["pose"], o, k, s.get("ver"), s.get("gorro")), x, y, zz * s.get("fs", FS))
     if s.get("blur"):
         b = s["blur"] * ease((t - s.get("bt", s["t0"])) / 0.25)

@@ -43,6 +43,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   Santa y los calcetines. En cualquier toma de `kinetic.py` se puede poner `gorro=True`, `nieve=True` y `ver="napoli"`.
 - **Promos 3x2 y 5x3**: activas en Shopify hasta el **25 de enero de 2027** (el dueño lo decidió el 22 dic 2026). No se combinan.
 - **Envío**: es gratis a México y a otros 33 países, no a todo el mundo. Decir siempre "a México y más de 30 países".
+- `messi.py`: desglose de un **unboxing real** con Frenzy en chico sobre el video (`clip()` = toma, zoom y foco; en `kinetic.py`
+  cada toma acepta `bg=`). Las tomas del dueño van sin su audio y el video original no se sube al repo.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.

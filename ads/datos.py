@@ -45,6 +45,19 @@ EPIS = {
         ("full", "guino", "Mándale este video al que siempre regala calcetines.", "", ""),
         ("full", "saluda", "¡Feliz Navidad! El link está en mi perfil.", "", ""),
     ],
+    # Unboxing de la despedida de Messi (video en messi.py). Argentina 3-0 Benín, 6 oct 2026, su último partido con la
+    # selección; su logo reemplaza al de Adidas en el pecho y el Sol de Mayo va por delante y por detrás
+    # (footyheadlines.com/0528099452, soccerbible.com 25 sep 2026). Nuca y corte ajustado: foto y ficha de la tienda.
+    "messi": [
+        ("full", "sorpresa", "¡Adidas quitó su logo del pecho, por un solo jugador!", "", ""),
+        ("full", "piensa", "¿Quién? Messi. Es la última jersey que usó con Argentina.", "", ""),
+        ("full", "guino", "¿Y qué pusieron ahí? ¡El logo de Leo!", "", ""),
+        ("full", "saluda", "El sol de mayo la cubre, por delante y por detrás.", "", ""),
+        ("full", "sorpresa", "¿Y atrás? Messi y el diez, con su tipografía oficial.", "", ""),
+        ("full", "piensa", "Pero casi nadie ve esto. Atrás del cuello dice: Argentina, diez, Messi.", "", ""),
+        ("full", "guino", "Y es la versión jugador: corte ajustado, como en la cancha.", "", ""),
+        ("full", "saluda", "¿La quieres? El link está en mi perfil.", "", ""),
+    ],
     "barca0809": [
         ("full", "sorpresa", "Este equipo ganó todo lo que jugó en un año.", "ganó TODO en un año", "hook"),
         ("pip", "piensa", "¿Quién? El Barcelona de dos mil nueve, con esta jersey.", "el Barça 08/09", "reveal"),
@@ -117,7 +130,7 @@ def gen_voz(name, only=None):
         x = unicodedata.normalize("NFD", x.lower()).encode("ascii", "ignore").decode()
         for a, b in (("cuarenta y dos", "42"), ("dos mil ocho", "2008"), ("cien", "100")):
             x = x.replace(a, b)
-        num = {"dos": "2", "tres": "3", "cinco": "5", "treinta": "30"}
+        num = {"dos": "2", "tres": "3", "cinco": "5", "diez": "10", "treinta": "30"}
         return [num.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", x).split()]
 
     os.makedirs(VOZ + name, exist_ok=True)
