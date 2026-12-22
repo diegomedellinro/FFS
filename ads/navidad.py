@@ -1,6 +1,6 @@
 """Video de Navidad de Frenzy (estilo kinetic): el chiste de los calcetines + 3x2, 5x3 y envío gratis.
 
-Datos verificados en Shopify el 22 dic 2026: 3x2 y 5x3 automáticos activos hasta el 31 dic 2026; envío gratis a México y
+Datos verificados en Shopify el 22 dic 2026: 3x2 y 5x3 automáticos activos hasta el 25 ene 2027; envío gratis a México y
 otros 33 países (NO a todo el mundo). No promete fechas de entrega. Música: arreglo propio de "Jingle Bells" (J. Pierpont,
 1857, dominio público). Voz: datos.py --voz navidad.
 Uso: python3 navidad.py [--hoja 1,2,3]
@@ -168,7 +168,7 @@ def escenas():
             El(word("el link está en mi", 104), 540, 170, J + p[7][1], frm=U),
             El(BIG("PERFIL", 380, sy=1.15), 540, 420, J + p[7][2], **back),
             El(BIG("3X2 Y 5X3", 228, gold=True, sy=1.25), 540, 1440, J + p[7][1] + 0.3, frm=L, depth=1.1),
-            El(badge("HASTA EL 31 DE DICIEMBRE · ENVÍO GRATIS", 940, 110, 50), 540, 1640, J + p[7][1] + 0.5, frm=Dn)], **sal, **bar),
+            El(badge("HASTA EL 25 DE ENERO · ENVÍO GRATIS", 940, 110, 50), 540, 1640, J + p[7][1] + 0.5, frm=Dn)], **sal, **bar),
     ]
     cues = [(x["t0"] - 0.12, "whoosh") for x in shots[1:]] + [(x, "pop") for x in (
         p[0][1], p[0][3], B + p[1][2], C + 0.3, D + 0.15, D + 0.36, D + 0.58, E + 0.24, G + p[5][3] - 0.4, I + 0.45, I + p[6][1],

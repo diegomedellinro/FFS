@@ -34,7 +34,7 @@ GOLD = (233, 190, 72)
 
 # (modo, pose, voz, subtítulo, gráfico)   modo: "full" = Frenzy completo, "pip" = gráfico + Frenzy en recuadro
 EPIS = {
-    # Video de Navidad (no es Dato): 3x2 y 5x3 activos en Shopify hasta el 31 dic 2026; envio gratis a Mexico y 33 paises
+    # Video de Navidad (no es Dato): 3x2 y 5x3 activos en Shopify hasta el 25 ene 2027; envio gratis a Mexico y 33 paises
     "navidad": [
         ("full", "sorpresa", "¿Otra vez te regalaron calcetines en Navidad?", "", ""),
         ("full", "saluda", "¡Tranquilo! Feliz Navidad, futbolero.", "", ""),
