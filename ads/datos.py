@@ -4,9 +4,10 @@
               iba 0-2 y el Barça ganó 4-3 con Travis en el estadio; edición limitada de 1,899 playeras (el Barça
               nació en 1899). Jersey: Retro FC Barcelona 2000/01 x Travis Scott Esqueleto, $800 (Shopify).
               Fuentes: newsroom.spotify.com 2025-05-02, fcbarcelona.com (noticias 4257581 y 4263015), ESPN.
-  mu0708    - #3: final de Moscú 2008 (Man Utd vs Chelsea, primera final inglesa de Champions): 1-1 y penales;
-              Cristiano falló, Terry se resbaló en el penal que daba el título, ganó el United 6-5 y Cristiano ganó
-              el Balón de Oro 2008. Jersey: Retro Man Utd 07/08 Local Champions Manga Larga, $800 (Shopify).
+  mu0708    - #3: Cristiano 2008 ganó el B.O.A.T. (Ballon d'Or Of All Time), votación de aficionados organizada por
+              France Football en 2026 por los 70 años del premio (no es un trofeo oficial); Messi 2012 quedó segundo.
+              42 goles en 2007/08, Premier, Champions y Bota de Oro. Jersey: Retro Man Utd 07/08 Local Champions
+              Manga Larga, $800 (Shopify). Fuentes: ballondor.com/news/posts/boat-..., worldsoccertalk.com.
   barca0809 - #1: el Barça 08/09 ganó Liga, Copa y Champions (primer triplete de un equipo español) y en 2009 ganó
               los 6 títulos que jugó (Liga, Copa, Champions, Supercopa de España, Supercopa de Europa y Mundial de
               Clubes): el primer equipo en lograrlo. Jersey: Retro FC Barcelona 08/09 Local, $800 (Shopify).
@@ -53,14 +54,15 @@ EPIS = {
         ("full", "guino", "¿La tendrías? El link está en mi perfil.", "", "cta"),
     ],
     "mu0708": [
-        ("full", "sorpresa", "Esta final de Champions se decidió por un resbalón.", "decidida por un resbalón", "hook"),
-        ("pip", "piensa", "¿Cuál? Moscú, dos mil ocho. Manchester United contra Chelsea.", "Moscú 2008", "reveal"),
-        ("pip", "saluda", "La primera final de Champions entre dos equipos ingleses. Y se fue a penales.",
-         "final 100% inglesa", "final"),
-        ("pip", "sorpresa", "Cristiano falló el suyo. Y Terry tenía el penal para ganarla...",
-         "Terry tenía el penal…", "pens"),
-        ("pip", "guino", "Pero se resbaló. Ganó el United, y Cristiano se llevó su primer Balón de Oro.",
-         "…y se resbaló", "pens2"),
+        ("full", "sorpresa", "Los aficionados ya votaron por el mejor Balón de Oro de la historia.",
+         "¿el mejor Balón de Oro?", "hook"),
+        ("pip", "piensa", "¿Quién ganó? Una pista: Messi quedó en segundo lugar.", "¿quién ganó?", "rank"),
+        ("pip", "sorpresa", "Ganó Cristiano, el de dos mil ocho. Y fue con esta jersey.", "Cristiano 2008", "reveal"),
+        ("pip", "piensa", "¿Qué hizo ese año? Metió cuarenta y dos goles, ¡y jugaba de extremo!", "¿qué hizo ese año?",
+         "goals"),
+        ("pip", "saluda", "Y además ganó la Premier, la Champions y la Bota de Oro.", "y además…", "titles"),
+        ("pip", "guino", "Por eso la afición lo eligió como el Balón de Oro de todos los tiempos.",
+         "el B.O.A.T.", "boat"),
         ("full", "guino", "¿La tendrías? El link está en mi perfil.", "", "cta"),
     ],
 }
@@ -69,38 +71,60 @@ EPIS = {
 META = {
     "barca0809": ("fcb_0809_home.png", 1, "FC BARCELONA 08/09", 800),
     "travis": ("travis_skel_v2.png", 2, "BARÇA 2000/01 × TRAVIS SCOTT", 800),
-    "mu0708": ("mu0708.png", 3, "MAN UTD 07/08 · FINAL DE MOSCÚ", 800),
+    "mu0708": ("mu0708_moscu.png", 3, "MAN UTD 07/08 · FINAL DE MOSCÚ", 800),
 }
-# Tanda de penales de Moscú 2008 en orden de tiro (United tiró primero): True = gol
-PENS = [("U", True), ("C", True), ("U", True), ("C", True), ("U", False), ("C", True), ("U", True), ("C", True),
-        ("U", True), ("C", False), ("U", True), ("C", True), ("U", True), ("C", False)]
 
 
 def gen_voz(name, only=None):
+    """Genera varias tomas por frase, se queda con la que Whisper entiende mejor y corta el ruido del final."""
+    import difflib
+    import re
+    import unicodedata
     import torch
     import torchaudio as ta
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    from faster_whisper import WhisperModel
     m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    wh = WhisperModel("small", device="cpu", compute_type="int8")
+
+    def norm(x):
+        x = unicodedata.normalize("NFD", x.lower()).encode("ascii", "ignore").decode()
+        for a, b in (("cuarenta y dos", "42"), ("dos mil ocho", "2008")):
+            x = x.replace(a, b)
+        return re.sub(r"[^a-z0-9 ]", "", x).split()
+
     os.makedirs(VOZ + name, exist_ok=True)
     for i, sc in enumerate(EPIS[name]):
         if only and i not in only:
             continue
-        best = None
-        for seed in (7, 3, 11, 21):  # descarta tomas con cola larga (la voz se "traba" al final)
+        want, best = norm(sc[2]), None
+        for seed in (7, 3, 11, 21):
             torch.manual_seed(seed)
             w = m.generate(sc[2], language_id="es", exaggeration=1.3, cfg_weight=0.3)
-            d = w.shape[1] / m.sr
-            limit = 0.11 * len(sc[2]) + 1.0
-            if best is None or d < best[1]:
-                best = (w, d)
-            if d <= limit:
+            a = ta.functional.resample(w, m.sr, 16000).squeeze(0).numpy()
+            ws = [x for s in wh.transcribe(a, language="es", word_timestamps=True)[0] for x in s.words]
+            got = [(norm(x.word) or [""])[0] for x in ws]
+            last = [k for k, g in enumerate(got) if difflib.SequenceMatcher(None, g, want[-1]).ratio() > 0.7]
+            if not last:
+                continue
+            k = last[-1]
+            r = difflib.SequenceMatcher(None, " ".join(got[:k + 1]), " ".join(want)).ratio()
+            if best is None or r > best[0]:
+                n = int((ws[k].end + 0.18) * m.sr)
+                cutw = w[:, :n].clone()
+                f = min(int(0.08 * m.sr), cutw.shape[1])
+                cutw[:, -f:] *= torch.linspace(1, 0, f)
+                best = (r, cutw, " ".join(x.word.strip() for x in ws[:k + 1]))
+            if r > 0.97:
                 break
-        ta.save(f"{VOZ}{name}/l{i}.wav", best[0], m.sr)
-        print("ok", i, round(best[1], 2), flush=True)
+        assert best, f"ninguna toma se entendió: {sc[2]}"
+        ta.save(f"{VOZ}{name}/l{i}.wav", best[1], m.sr)
+        print("ok", i, round(best[0], 2), round(best[1].shape[1] / m.sr, 2), best[2], flush=True)
 
 
 # ------------------------------------------------------------------ video
-def build(name):
+def build(name, hoja=None):
+    """hoja: ruta de una imagen; en vez del video saca un cuadro del final de cada escena (revisión rápida)."""
     import numpy as np
     import frenzy as fz
     from generar_ads import put, ease
@@ -142,41 +166,16 @@ def build(name):
     u1899 = white("1,899", 250, 0.03, "Anton.ttf", GOLD)
     upl = white("PLAYERAS EDICIÓN LIMITADA", 64, 0.02, "Anton.ttf")
     fund = pill("1899 · AÑO EN QUE NACIÓ EL BARÇA", 50)
-    mos = white("MOSCÚ 2008", 190, 0.03, "Anton.ttf", GOLD)
-    vs = white("MAN UTD  VS  CHELSEA", 80, 0.03, "Anton.ttf")
-    pen = pill("1-1 · PENALES", 60)
-    res = white("6-5", 230, 0.03, "Anton.ttf", GOLD)
-    bdo = pill("BALÓN DE ORO 2008 · CRISTIANO", 50, bg_=GOLD, fg=(20, 20, 20))
-    lbl = {"U": white("MAN UTD", 54, 0.03, "Anton.ttf"), "C": white("CHELSEA", 54, 0.03, "Anton.ttf")}
-
-    def dot(state, d=78):
-        im = Image.new("RGBA", (d * 3, d * 3), (0, 0, 0, 0))
-        dr = ImageDraw.Draw(im)
-        col = {True: (40, 170, 80), False: RED, None: (60, 60, 68), "?": GOLD}[state]
-        dr.ellipse([6, 6, d * 3 - 7, d * 3 - 7], fill=col + (255,))
-        w = d * 3
-        if state is True:
-            dr.line([(w * .27, w * .52), (w * .44, w * .68), (w * .74, w * .34)], fill="white", width=int(w * .1))
-        elif state is False:
-            dr.line([(w * .3, w * .3), (w * .7, w * .7)], fill="white", width=int(w * .1))
-            dr.line([(w * .7, w * .3), (w * .3, w * .7)], fill="white", width=int(w * .1))
-        elif state == "?":
-            put(im, white("?", int(w * .7), 0, "Anton.ttf", (20, 20, 20)), w / 2, w / 2)
-        return im.resize((d, d), Image.LANCZOS)
-    DOTS = {k: dot(k) for k in (True, False, None, "?")}
-
-    def shootout(c, shown, pending=False, lt=0.0):
-        """Fila del United arriba, Chelsea abajo; `shown` tiros revelados; pending = siguiente tiro con '?'."""
-        for r, team in enumerate("UC"):
-            y = 640 + r * 150
-            put(c, lbl[team], 200, y)
-            kicks = [(i, g) for i, (t, g) in enumerate(PENS) if t == team]
-            for j, (i, g) in enumerate(kicks):
-                st = g if i < shown else ("?" if pending and i == shown else None)
-                sc_ = 1.0 + (0.15 * abs(np.sin(lt * 6)) if st == "?" else 0)
-                put(c, DOTS[st], 360 + j * 96, y, scale=sc_)
     q = white("¿LA TENDRÍAS?", 120, 0.03, "Anton.ttf")
     lk = cap("link en el perfil")
+    boat = white("B.O.A.T.", 250, 0.03, "Anton.ttf", GOLD)
+    bsub = white("BALLON D'OR OF ALL TIME", 70, 0.02, "Anton.ttf")
+    bvote = pill("VOTACIÓN DE AFICIONADOS · 2026", 50)
+    r1, r2 = chip("1.  ¿?", 760, 130), chip("2.  MESSI 2012", 760, 130, on=False)
+    gol = white("GOLES", 110, 0.04, "Anton.ttf")
+    gsub = pill("TEMPORADA 2007/08", 52)
+    NUM = {i: white(str(i), 420, 0.0, "Anton.ttf", GOLD) for i in range(43)}
+    TIT = [chip("PREMIER LEAGUE", 700, 112), chip("CHAMPIONS LEAGUE", 700, 112), chip("BOTA DE ORO", 700, 112)]
 
     def graphic(kind, c, lt):
         if kind == "reveal":
@@ -218,21 +217,25 @@ def build(name):
             put(c, upl, W / 2, 900, alpha=ease(lt, 0.5, 0.2))
             put(c, fund, W / 2, 1060, alpha=ease(lt, 3.0, 0.2))
             put(c, Js, W / 2 - 180, 1330, scale=0.45)
-        elif kind == "final":
-            glow_under(c, W / 2, 760, 520, GOLD, 70)
-            put(c, mos, W / 2, 620, scale=1.2 - 0.2 * ease(lt, 0, 0.3))
-            put(c, vs, W / 2, 800, alpha=ease(lt, 0.5, 0.2))
-            put(c, pen, W / 2, 960, alpha=ease(lt, 2.4, 0.2))
-            put(c, Js, W / 2, 1270, scale=0.55)
-        elif kind == "pens":
-            n = min(9, int(lt / 0.36))
-            shootout(c, n, pending=n >= 9, lt=lt)
-            put(c, Js, W / 2 - 180, 1250, scale=0.5)
-        elif kind == "pens2":
-            n = min(len(PENS), 10 + int(max(0, lt - 0.6) / 0.4)) if lt > 0.25 else 9
-            shootout(c, n, pending=n == 9, lt=lt)
-            put(c, res, W / 2 - 180, 1070, alpha=ease(lt, 2.3, 0.2), scale=1.2 - 0.2 * ease(lt, 2.3, 0.3))
-            put(c, bdo, W / 2, 1300, alpha=ease(lt, 3.0, 0.2))
+        elif kind == "rank":
+            glow_under(c, W / 2, 780, 520, GOLD, 70)
+            put(c, r2, W / 2, 900, alpha=ease(lt, 1.6, 0.2))
+            put(c, r1, W / 2, 720, scale=1.0 + 0.03 * np.sin(lt * 6))
+        elif kind == "goals":
+            glow_under(c, W / 2, 780, 520, GOLD, 70)
+            put(c, NUM[int(round(42 * ease(lt, 1.2, 1.2)))], W / 2, 700)
+            put(c, gol, W / 2, 1010)
+            put(c, gsub, W / 2, 1160, alpha=ease(lt, 0.4, 0.2))
+        elif kind == "titles":
+            for i, ch in enumerate(TIT):
+                put(c, ch, W / 2, 600 + i * 150, alpha=ease(lt, 0.9 + 0.65 * i, 0.15))
+            put(c, Js, W / 2 - 220, 1360, scale=0.75)
+        elif kind == "boat":
+            glow_under(c, W / 2, 760, 560, GOLD, 90)
+            put(c, boat, W / 2, 660, scale=1.25 - 0.25 * ease(lt, 0, 0.3))
+            put(c, bsub, W / 2, 860, alpha=ease(lt, 0.5, 0.2))
+            put(c, bvote, W / 2, 1000, alpha=ease(lt, 1.0, 0.2))
+            put(c, Js, W / 2 - 220, 1360, scale=0.75)
         elif kind == "sixofsix":
             glow_under(c, W / 2, 800, 520, GOLD, 80)
             put(c, t66, W / 2, 760, scale=1.25 - 0.25 * ease(lt, 0, 0.3))
@@ -271,12 +274,14 @@ def build(name):
 
     os.makedirs(OUT, exist_ok=True)
     path = f"{OUT}datos-{name}.mp4"
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+    ff = None if hoja else subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(fps), "-i", "-", "-i", audio, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19",
                            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", path],
                           stdin=subprocess.PIPE)
     cover = None
-    for k in range(int(total * fps)):
+    sheet = []
+    ks = [int((st + d - gap - 0.3) * fps) for st, d, *_ in segs] if hoja else range(int(total * fps))
+    for k in ks:
         t = k / fps
         st, d, s, env, cp = max((x for x in segs if x[0] <= t), key=lambda x: x[0])
         mode, pose, _, _, kind = s
@@ -303,7 +308,16 @@ def build(name):
                 put(c, cp, W / 2, 360, alpha=ease(lt, 0, 0.1))
         if kind == "reveal" and lt > 1.6 and cover is None:
             cover = c.convert("RGB")
+        if hoja:
+            sheet.append(c.convert("RGB").resize((360, 640)))
+            continue
         ff.stdin.write(c.convert("RGB").tobytes())
+    if hoja:
+        im = Image.new("RGB", (360 * len(sheet), 640))
+        for i, x in enumerate(sheet):
+            im.paste(x, (360 * i, 0))
+        im.save(hoja)
+        return
     ff.stdin.close()
     ff.wait()
     if cover:
