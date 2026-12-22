@@ -16,10 +16,10 @@ import frenzy as fz
 
 V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + "navidad/"
 # inicio de cada frase y segundo en que se dice cada palabra clave dentro de ella
-ST = (0.0, 2.6, 5.4, 8.3, 10.9, 13.4, 17.4, 20.8)
-P = {0: (0.0, 0.5, 1.0, 1.6), 1: (0.0, 0.9, 1.7), 2: (0.0, 1.1, 1.7), 3: (0.0, 0.6, 1.2), 4: (0.0, 0.9, 1.6),
-     5: (0.0, 0.8, 1.4, 2.2), 6: (0.0, 1.0, 1.9), 7: (0.0, 1.2, 2.0)}
-FIN = 25.2
+ST = (0.0, 2.5, 4.9, 7.25, 9.3, 12.0, 15.7, 18.75)
+P = {0: (0, .50, 1.10, 1.68), 1: (0, .92, 1.68), 2: (0, .98, 1.58), 3: (0, .44, .88), 4: (0, .90, 1.70),
+     5: (0, .90, 1.70, 2.64), 6: (0, .94, 2.08), 7: (0, 1.0, 1.74)}
+FIN = 23.0
 
 
 def musica(total, sr=24000):
@@ -167,7 +167,7 @@ def escenas():
             El(BIG("NAVIDAD!", 275, gold=True, sy=1.15), 540, 1455, J + 0.36, J + p[7][1], frm=Dn, s0=1.3, depth=1.2),
             El(word("el link está en mi", 104), 540, 170, J + p[7][1], frm=U),
             El(BIG("PERFIL", 380, sy=1.15), 540, 420, J + p[7][2], **back),
-            El(BIG("3X2 Y 5X3", 260, gold=True, sy=1.15), 540, 1440, J + p[7][1] + 0.3, frm=L, depth=1.1),
+            El(BIG("3X2 Y 5X3", 228, gold=True, sy=1.25), 540, 1440, J + p[7][1] + 0.3, frm=L, depth=1.1),
             El(badge("HASTA EL 31 DE DICIEMBRE · ENVÍO GRATIS", 940, 110, 50), 540, 1640, J + p[7][1] + 0.5, frm=Dn)], **sal, **bar),
     ]
     cues = [(x["t0"] - 0.12, "whoosh") for x in shots[1:]] + [(x, "pop") for x in (
