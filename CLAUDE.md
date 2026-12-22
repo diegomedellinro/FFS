@@ -48,6 +48,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   cada toma acepta `bg=`). Las tomas del dueño van sin su audio y el video original no se sube al repo.
 - `kobe.py`: detalles de la Barcelona visitante 26/27 x Kobe con las fotos de la tienda en movimiento (`foto()`). Si el video
   que mande el dueño es de otra tienda, no usarlo de fondo: hacerlo así. La voz dice "mamá" en vez de "mamba": evitar esa palabra.
+- `madrid.py`: "diamantes escondidos" en la Real Madrid local 26/27 (Frenzy Madrid). Con jersey blanca: fotos más oscuras
+  (`luz`) y letras chicas sobre cinta negra (`cinta()`), porque el blanco no se lee.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.

@@ -71,6 +71,18 @@ EPIS = {
         ("full", "saluda", "Dice: deja el juego mejor de como lo encontraste.", "", ""),
         ("full", "guino", "¿La quieres? El link está en mi perfil.", "", ""),
     ],
+    # Real Madrid local 26/27 (video en madrid.py). Dibujos inspirados en los diamantes y perlas de la corona del escudo y lema
+    # "Nuestra identidad es la elegancia": adidas citado por eldebate.com (3 jun 2026), si.com, footyheadlines.com.
+    "madrid": [
+        ("full", "sorpresa", "¡Hay diamantes escondidos en la jersey del Madrid!", "", ""),
+        ("full", "piensa", "¿Dónde? Espérate, primero mira el escudo.", "", ""),
+        ("full", "guino", "¿Ves la corona? Tiene diamantes y perlas.", "", ""),
+        ("full", "sorpresa", "¡Y de ahí sacaron los dibujos de la tela!", "", ""),
+        ("full", "piensa", "¿No los ves? Acércate al cuello verde.", "", ""),
+        ("full", "saluda", "Y también están en las mangas.", "", ""),
+        ("full", "guino", "Por eso su lema es: nuestra identidad es la elegancia.", "", ""),
+        ("full", "saluda", "¿La quieres? El link está en mi perfil.", "", ""),
+    ],
     "barca0809": [
         ("full", "sorpresa", "Este equipo ganó todo lo que jugó en un año.", "ganó TODO en un año", "hook"),
         ("pip", "piensa", "¿Quién? El Barcelona de dos mil nueve, con esta jersey.", "el Barça 08/09", "reveal"),
