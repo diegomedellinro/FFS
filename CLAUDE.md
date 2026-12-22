@@ -30,6 +30,11 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   guiño, piensa). Desde el 21 dic 2026 sale en **todos los videos menos los de monitos**. Mueve los labios con la voz
   (sincronía por volumen) y cambia de pose en cada frase. Su voz es **Chatterbox sin referencia, exaggeration 1.3,
   cfg 0.3**: no es la voz del dueño. `frenzy.talk_video([(pose, wav, subtítulo)], salida)`.
+  **Versiones de Frenzy** (mismas 4 poses, renders del dueño): `barcelona` = la original, en `src/frenzy/`; `napoli` =
+  Napoli del centenario, en `src/frenzy/napoli/` (22 dic 2026). Se elige con `FRENZY_VERSION=napoli python3 kinetic.py ...`
+  o `Frenzy("napoli")`; sin decir nada sale la de Barcelona. Versión nueva: carpeta con las 4 poses de 941x1672,
+  agregarla a `VERSIONES` y sacar siluetas con `FRENZY_VERSION=<nombre> python3 frenzy_mate.py hoja.jpg`. Montarle la
+  foto de una jersey con código no le gustó: usar siempre los renders que él mande.
 - `kinetic.py`: **estilo aprobado para los videos de Frenzy desde el #3** (21 dic 2026), "tipografía en movimiento":
   cada palabra entra al decirse, las clave van gigantes detrás de Frenzy (siluetas de `frenzy_mate.py`), texto curvo,
   cámara que se mueve y **música de fondo propia, sin letra y bajita** (`music()`, baja sola al hablar). Revisión

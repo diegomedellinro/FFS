@@ -1,14 +1,16 @@
 """Silueta (mate) de Frenzy en cada pose, para poner texto o jerseys DETRÁS de él. Guarda src/frenzy/mate_<pose>.png.
 
 El contorno se trazó a mano (coordenadas a media escala, 470x836) y GrabCut afina solo la orilla.
-Uso: python3 frenzy_mate.py [hoja_de_revision.jpg]
+Uso: [FRENZY_VERSION=napoli] python3 frenzy_mate.py [hoja_de_revision.jpg]
 """
 import os
 import sys
 import cv2
 import numpy as np
 
-D = os.path.dirname(os.path.abspath(__file__)) + "/src/frenzy/"
+from frenzy import carpeta
+
+D = carpeta()
 CAP = [(140, 215), (143, 165), (165, 140), (210, 127), (247, 123), (290, 128), (335, 142), (352, 165), (356, 215)]
 POLY = {
     "saluda": CAP + [(376, 242), (375, 290), (358, 325), (345, 332), (343, 385), (335, 393), (297, 395), (297, 403),
@@ -40,6 +42,35 @@ POLY = {
                (125, 320), (112, 270)]}
 
 
+# Zonas de solo brazo (x0, y0, x1, y1) donde la sombra de la piel se confunde con la madera: ahi no se limpia nada
+BRAZOS = {"saluda": [(752, 1120, 941, 1385), (0, 1000, 118, 1125)], "sorpresa": [(40, 1040, 200, 1165), (770, 1040, 930, 1165)],
+          "guino": [(800, 1030, 935, 1155), (60, 1100, 225, 1395)], "piensa": [(120, 1040, 262, 1170), (752, 1130, 941, 1385)]}
+
+
+def limpia_azul(im, out, p):
+    """Con jersey azul, del cuello al dobladillo solo puede haber azul, blanco o piel: lo demas que toque la orilla
+    (madera, sombras de la tienda) es fondo y se quita. Los logos quedan porque estan rodeados de azul."""
+    b, g, r = [im[..., i].astype(int) for i in range(3)]
+    azul = (b - r > 25) & (g > r) & (b > 50)
+    piel = (r > 148) & (g > 92) & (r > b)
+    blanco = im.min(2) > 150
+    ok = cv2.morphologyEx(((azul | piel | blanco) * 255).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    y0, y1 = 790, 1572
+    malo = (out > 0) & (ok == 0)
+    malo[:y0] = malo[y1:] = False
+    malo &= cv2.distanceTransform(out, cv2.DIST_L2, 5) < 45
+    malo[:850, 400:600] = False                       # la sombra del cuello es piel
+    for a, b0, c, d in BRAZOS[p]:
+        malo[b0:d, a:c] = False
+    n, l = cv2.connectedComponents((malo | (out == 0)).astype(np.uint8), connectivity=4)
+    fuera = np.unique(l[out == 0])
+    out = np.where(np.isin(l, fuera[fuera > 0]) & malo, 0, out).astype(np.uint8)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+    out[y0:y1] = cv2.morphologyEx(cv2.morphologyEx(out, cv2.MORPH_CLOSE, k), cv2.MORPH_OPEN, k)[y0:y1]
+    n, l, st, _ = cv2.connectedComponentsWithStats(out)
+    return np.where(l == 1 + np.argmax(st[1:, 4]), 255, 0).astype(np.uint8)
+
+
 def mate(p):
     im = cv2.imread(D + p + ".png")
     h, w = im.shape[:2]
@@ -62,6 +93,8 @@ def mate(p):
     out = cv2.morphologyEx(cv2.morphologyEx(out, cv2.MORPH_CLOSE, el(9)), cv2.MORPH_OPEN, el(9))
     n, l, st, _ = cv2.connectedComponentsWithStats(out)
     out = np.where(l == 1 + np.argmax(st[1:, 4]), 255, 0).astype(np.uint8)
+    if os.environ.get("FRENZY_VERSION") == "napoli":
+        out = limpia_azul(im, out, p)
     out = cv2.GaussianBlur(cv2.erode(out, el(3)), (5, 5), 0)
     cv2.imwrite(D + f"mate_{p}.png", out)
     g = out[..., None] / 255

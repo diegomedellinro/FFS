@@ -182,7 +182,7 @@ def plate():
 def frenzy_sprite(pose, o, k):
     if "fr" not in _P:
         _P["fr"] = fz.Frenzy()
-        _P["ma"] = {p: cv2.imread(fz.D + f"mate_{p}.png", 0) for p in fz.POSES}
+        _P["ma"] = {p: cv2.imread(fz.carpeta() + f"mate_{p}.png", 0) for p in fz.POSES}
     fr = _P["fr"]
     if o < 0.14 and pose in ("guino", "piensa"):
         im = fr.raw[pose]

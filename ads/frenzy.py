@@ -6,6 +6,8 @@
   al hablar.
 - Voz: la de Frenzy (Chatterbox sin voz de referencia, con más entusiasmo). NO es la voz del dueño.
 
+Versiones: "barcelona" (original) y "napoli". Se elige con Frenzy("napoli") o FRENZY_VERSION=napoli.
+
 Uso como módulo:  fr = Frenzy(); fr.frame(pose, openness, t) -> lienzo 1080x1920
 """
 import os
@@ -25,8 +27,20 @@ MOUTH = {"saluda": (502, 712, 1.0, 0), "sorpresa": (511, 728, 1.0, 0), "guino": 
          "piensa": (548, 686, 0.55, 8)}
 
 
-def _load(n):
-    return np.array(Image.open(D + n + ".png").convert("RGB"))
+# Versiones de Frenzy segun la jersey que trae puesta (mismas 4 poses, misma medida y encuadre)
+VERSIONES = {"barcelona": D, "napoli": D + "napoli/"}
+
+
+def carpeta(version=None):
+    """Carpeta de la version pedida; si no se dice, la de FRENZY_VERSION o la de Barcelona (la original)."""
+    v = version or os.environ.get("FRENZY_VERSION") or "barcelona"
+    if v not in VERSIONES:
+        raise ValueError(f"Frenzy no tiene version {v!r}; hay: {', '.join(VERSIONES)}")
+    return VERSIONES[v]
+
+
+def _load(n, version=None):
+    return np.array(Image.open(carpeta(version) + n + ".png").convert("RGB"))
 
 
 def _erase(im, box):
@@ -82,13 +96,28 @@ def _smile(w=120, h=26, ss=4):
 
 
 class Frenzy:
-    def __init__(self):
-        raw = {p: _load(p) for p in POSES}
-        self.clean = {p: Image.fromarray(_erase(raw[p], BOX[p])) for p in POSES}
+    def __init__(self, version=None):
+        raw = {p: _load(p, version) for p in POSES}
+        self.clean = {p: Image.fromarray(self._sin_boca(raw[p], p, version)) for p in POSES}
         self.open = _sprite(raw["saluda"], np.array(self.clean["saluda"]), BOX["saluda"], (502, 713, 80, 46))
         self.oh = _sprite(raw["sorpresa"], np.array(self.clean["sorpresa"]), BOX["sorpresa"], (511, 728, 40, 52))
         self.raw = {p: Image.fromarray(raw[p]) for p in POSES}
         self.closed = _smile()
+
+    @staticmethod
+    def _sin_boca(im, p, version):
+        """La cara es la misma en todas las versiones: se usa el parche ya limpio de la original, que no deja manchas
+        en la barbilla, igualando el tono y difuminando la orilla."""
+        if carpeta(version) == D:
+            return _erase(im, BOX[p])
+        base = _load(p, "barcelona")
+        x0, y0, x1, y1 = BOX[p]
+        m = np.zeros(im.shape[:2], np.uint8)
+        m[y0 - 4:y1 + 6, x0 - 14:x1 + 14] = 255
+        ring = (cv2.dilate(m, np.ones((9, 9), np.uint8)) > 0) & (m == 0)
+        dif = np.median(im[ring].astype(int) - base[ring], 0)
+        a = (cv2.GaussianBlur(m, (13, 13), 0) / 255.0)[..., None]
+        return np.clip(im * (1 - a) + (_erase(base, BOX[p]) + dif) * a, 0, 255).astype(np.uint8)
 
     def mouth(self, pose, o, k):
         """o: apertura 0..1; k: número de cuadro (alterna formas en vocales largas)."""
@@ -142,13 +171,13 @@ def envelope(wav_path, fps=30):
     return np.clip(r, 0, 1)
 
 
-def talk_video(parts, out, fps=30, gap=0.25, cap_y=1480):
+def talk_video(parts, out, fps=30, gap=0.25, cap_y=1480, version=None):
     """parts = [(pose, wav, subtítulo)] -> video vertical con voz, labios sincronizados y cambio de pose por frase."""
     import subprocess
     import tempfile
     from generar_ads import put, ease
     from tiktok_serie import cap
-    fr = Frenzy()
+    fr = Frenzy(version)
     tmp = tempfile.mkdtemp()
     segs, t0, files = [], 0.0, []
     for i, (pose, wav, sub) in enumerate(parts):
