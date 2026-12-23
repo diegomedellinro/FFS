@@ -38,7 +38,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   foto de una jersey con código no le gustó: usar siempre los renders que él mande.
 - `kinetic.py`: **estilo aprobado para los videos de Frenzy desde el #3** (21 dic 2026), "tipografía en movimiento":
   cada palabra entra al decirse, las clave van gigantes detrás de Frenzy (siluetas de `frenzy_mate.py`), texto curvo,
-  cámara que se mueve y **música de fondo propia, sin letra y bajita** (`music()`, baja sola al hablar). Revisión
+  cámara que se mueve y **música de fondo propia y sin letra** (versión final con `musicar.py`). Revisión
   rápida: `python3 kinetic.py mu0708 --hoja 1,2,3`; video: `python3 kinetic.py mu0708`.
 - `navidad.py`: video de Navidad de Frenzy (chiste de los calcetines + 3x2 y 5x3). `navidad_props.py` dibuja el gorro de
   Santa y los calcetines. En cualquier toma de `kinetic.py` se puede poner `gorro=True`, `nieve=True` y `ver="napoli"`.
@@ -52,6 +52,9 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   (`luz`) y letras chicas sobre cinta negra (`cinta()`), porque el blanco no se lee.
 - `america.py`: Datos #5, final América-Cruz Azul 2013 con marcador animado propio (`marcador()`, sin escudos). Al generar
   la voz, "final con la" y "en dos mil trece" salieron mal: decir "en una final" y "en el año dos mil trece".
+- `musicar.py`: **todo reel lleva música que sí se oiga** (el dueño lo pidió el 22 dic 2026; antes iba 23 dB bajo la voz y casi no
+  sonaba). Agrega música propia a un video ya armado, ~11 dB bajo la voz y ~6 dB en pausas, con ritmo y tono distintos por
+  reel. Pasar siempre por aquí la versión final: sale en `out/con_musica/`. Reel nuevo: agregarlo a `SOLO_VOZ` o `FRENZY`.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.

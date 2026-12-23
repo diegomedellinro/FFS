@@ -389,6 +389,16 @@ def mix(lines, cues, total, out, sr=24000, vol=0.30, mus=None):
     p.check_returncode()
 
 
+def music_viva(total, sr=24000, bpm=118):
+    """La misma base, pero que sí se oiga en el celular: menos grave y más melodía, palmas y shaker."""
+    x = music(total, sr, bpm)
+    f = np.fft.rfft(x)
+    hz = np.fft.rfftfreq(len(x), 1 / sr)
+    x = np.fft.irfft(f * (0.55 + 1.9 / (1 + (260 / np.maximum(hz, 1)) ** 4)), len(x))
+    x = np.tanh(x / np.percentile(np.abs(x), 99.5) * 1.1)
+    return x / np.abs(x).max()
+
+
 def _chunk(args):
     fn, k0, k1, out = args
     cv2.setNumThreads(1)

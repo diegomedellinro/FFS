@@ -1,0 +1,99 @@
+"""Agrega música propia (sin letra ni derechos) a reels ya armados, sin volver a dibujar los cuadros. Baja sola cuando hay voz.
+
+Objetivo medido en la banda que sí suena en un celular (300 a 8000 Hz): ~11 dB bajo la voz al hablar y ~6 dB en las pausas.
+Salida: out/con_musica/<nombre>.mp4 (el original no se toca).
+Uso: python3 musicar.py            (todos)   |   python3 musicar.py kaka top5
+"""
+import os
+import subprocess
+import sys
+import numpy as np
+import kinetic as K
+
+R = K.HERE + "out/reels_ideas/reel-"
+# nombre: (video, bpm, tono en semitonos). Los de Frenzy se remezclan desde sus voces; los demás desde su audio ya armado.
+SOLO_VOZ = {"tarjeta": (R + "tarjeta-voz.mp4", 108, 2), "regalaron": (R + "regalaron-voz.mp4", 114, -2),
+            "top5": (R + "top5-voz.mp4", 122, 0), "monitos3x2": (R + "monitos3x2-voz.mp4", 124, 3),
+            "cena1": (R + "cena1-voz.mp4", 104, -1), "cena2": (R + "cena2-voz.mp4", 112, 1), "kaka": (R + "kaka-voz.mp4", 118, -3)}
+FRENZY = {"america": ("datos/america-final-2013-frenzy.mp4", 120, 0), "madrid": ("madrid/madrid-diamantes-frenzy.mp4", 112, 3),
+          "kobe": ("kobe/barcelona-kobe-frenzy.mp4", 116, -2), "napoli100": ("kinetic/datos-napoli100.mp4", 122, 1),
+          "navidad": ("navidad/navidad-frenzy.mp4", 0, 0)}
+SR = 24000
+
+
+def banda(x):
+    f = np.fft.rfft(x)
+    hz = np.fft.rfftfreq(len(x), 1 / SR)
+    f[(hz < 300) | (hz > 8000)] = 0
+    return np.fft.irfft(f, len(x))
+
+
+def rms(x):
+    return np.sqrt((x ** 2).mean()) + 1e-9
+
+
+def lee(f):
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                       capture_output=True, check=True).stdout
+    return np.frombuffer(r, np.int16) / 32768
+
+
+def pista(total, bpm, tono):
+    r = 2 ** (tono / 12)
+    x = K.music_viva(total * r + 1, SR, bpm / r)
+    return np.interp(np.arange(int(total * SR)) * r, np.arange(len(x)), x)
+
+
+def mezcla(base, voz, mu):
+    """base = audio del video sin música; voz = solo voz (o el mismo audio) para medir y para bajar la música."""
+    n = len(base)
+    voz, mu = np.pad(voz, (0, n))[:n], np.pad(mu, (0, n))[:n]
+    q = int(.02 * SR)
+    e = np.sqrt(np.convolve(banda(voz) ** 2, np.ones(q) / q, "same"))
+    hab = e > 0.12 * np.percentile(e, 95)
+    m = np.convolve(hab, np.ones(int(.35 * SR)), "same") > 0          # une las sílabas
+    g = np.convolve(m, np.ones(int(.2 * SR)) / int(.2 * SR), "same")
+    nivel = rms(banda(voz)[hab]) / rms(banda(mu))
+    t = np.arange(n) / SR
+    g = nivel * (10 ** (-6 / 20) * (1 - g) + 10 ** (-11 / 20) * g) * np.clip(t / .15, 0, 1) * np.clip((n / SR - t) / .8, 0, 1)
+    return base + mu * g, 20 * np.log10(rms(banda(voz)[hab]) / rms(banda(mu * g)[hab]))
+
+
+def main(k):
+    if k in SOLO_VOZ:
+        src, bpm, tono = SOLO_VOZ[k]
+        base = voz = lee(src)
+        mu = pista(len(base) / SR, bpm, tono)
+    else:
+        src, bpm, tono = FRENZY[k]
+        src = K.HERE + "out/" + src
+        if k == "napoli100":
+            datos = K.napoli100()
+        else:
+            datos = __import__(k).escenas()
+        _, lines, cues, total, _ = datos
+        n = int(total * SR)
+        voz = np.zeros(n + SR * 3)
+        for t0, w in lines:
+            x = lee(w)
+            voz[int(t0 * SR):][:len(x)] += x * .95
+        base = voz.copy()
+        for t0, c in cues:
+            x = K.sfx(c)
+            i = max(0, int(t0 * SR))
+            base[i:i + len(x)] += x[:len(base) - i]
+        base, voz = base[:n], voz[:n]
+        mu = pista(total, bpm, tono) if bpm else __import__(k).musica(total)
+    y, db = mezcla(base, voz, mu)
+    y = np.tanh(y * 1.05) if k in FRENZY else y * min(1, .89 / np.abs(y).max())
+    os.makedirs(K.HERE + "out/con_musica", exist_ok=True)
+    out = K.HERE + f"out/con_musica/{k}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-map", "0:v",
+                    "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-ar", "44100", "-b:a", "160k", "-movflags", "+faststart", out],
+                   input=(np.clip(y, -.99, .99) * 32000).astype(np.int16).tobytes(), check=True)
+    print(f"{k}: música {db:.1f} dB bajo la voz, {len(y) / SR:.1f} s")
+
+
+if __name__ == "__main__":
+    for k in sys.argv[1:] or [*SOLO_VOZ, *FRENZY]:
+        main(k)
