@@ -97,6 +97,19 @@ EPIS = {
         ("full", "guino", "Y esta jersey trae el parche de esa final.", "", ""),
         ("full", "saluda", "¿La quieres? El link está en mi perfil.", "", ""),
     ],
+    # Las 3 del Real Madrid 26/27 sobre un video del dueño (tres_madrid.py). Tercera rosa: grafico inspirado en la artesania
+    # latina (soccerbible.com, 12 ago 2026). Local blanca: diamantes y perlas de la corona en cuello y puños (footyheadlines.com).
+    # Visitante verde: iniciales del club en la tela (si.com, 23 jul 2026; se lee RMCF en la foto de la tienda). $800 c/u,
+    # nombre y numero opcional sin cargo en la ficha (22 dic 2026). Se dice "dorsal", no "dorsal oficial".
+    "tresmadrid": [
+        ("full", "sorpresa", "¡Las tres jerseys del Madrid esconden algo!", "", ""),
+        ("full", "piensa", "¿Qué? Mira la rosa: su dibujo se inspira en la artesanía latina.", "", ""),
+        ("full", "guino", "¿Y la blanca? En el cuello trae los diamantes de la corona.", "", ""),
+        ("full", "sorpresa", "¿Y la verde? ¡Tiene las iniciales del club, escondidas en la tela!", "", ""),
+        ("full", "piensa", "¿No sabes cuál elegir? Llévate las tres, y paga dos.", "", ""),
+        ("full", "guino", "Y ponle el dorsal de tu jugador, ¡sin costo!", "", ""),
+        ("full", "saluda", "¿Cuál te gusta más? El link está en mi perfil.", "", ""),
+    ],
     "barca0809": [
         ("full", "sorpresa", "Este equipo ganó todo lo que jugó en un año.", "ganó TODO en un año", "hook"),
         ("pip", "piensa", "¿Quién? El Barcelona de dos mil nueve, con esta jersey.", "el Barça 08/09", "reveal"),
