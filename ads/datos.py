@@ -167,7 +167,8 @@ def gen_voz(name, only=None):
 
     def norm(x):
         x = unicodedata.normalize("NFD", x.lower()).encode("ascii", "ignore").decode()
-        for a, b in (("cuarenta y dos", "42"), ("dos mil ocho", "2008"), ("cien", "100")):
+        for a, b in (("cuarenta y dos", "42"), ("dos mil ocho", "2008"), ("dos mil trece", "2013"), ("ochenta y nueve", "89"),
+                     ("cero", "0"), ("cien", "100")):
             x = x.replace(a, b)
         num = {"dos": "2", "tres": "3", "cinco": "5", "diez": "10", "treinta": "30"}
         return [num.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", x).split()]
