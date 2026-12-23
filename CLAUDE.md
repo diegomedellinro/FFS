@@ -53,7 +53,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `america.py`: Datos #5, final América-Cruz Azul 2013 con marcador animado propio (`marcador()`, sin escudos). Al generar
   la voz, "final con la" y "en dos mil trece" salieron mal: decir "en una final" y "en el año dos mil trece".
 - `musicar.py`: **todo reel lleva música que sí se oiga** (el dueño lo pidió el 22 dic 2026; antes iba 23 dB bajo la voz y casi no
-  sonaba). Agrega música propia a un video ya armado, ~11 dB bajo la voz y ~6 dB en pausas, con ritmo y tono distintos por
+  sonaba). Agrega música propia a un video ya armado, 16.5 dB bajo la voz y 11.5 en pausas (a 11 y 6 le pareció muy fuerte), voz +2.5 dB, con ritmo y tono distintos por
   reel. Pasar siempre por aquí la versión final: sale en `out/con_musica/`. Reel nuevo: agregarlo a `SOLO_VOZ` o `FRENZY`.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que

@@ -1,6 +1,6 @@
 """Agrega música propia (sin letra ni derechos) a reels ya armados, sin volver a dibujar los cuadros. Baja sola cuando hay voz.
 
-Objetivo medido en la banda que sí suena en un celular (300 a 8000 Hz): ~11 dB bajo la voz al hablar y ~6 dB en las pausas.
+Objetivo medido en la banda que sí suena en un celular (300 a 8000 Hz): ver HABLA y PAUSA.
 Salida: out/con_musica/<nombre>.mp4 (el original no se toca).
 Uso: python3 musicar.py            (todos)   |   python3 musicar.py kaka top5
 """
@@ -19,6 +19,8 @@ FRENZY = {"america": ("datos/america-final-2013-frenzy.mp4", 120, 0), "madrid": 
           "kobe": ("kobe/barcelona-kobe-frenzy.mp4", 116, -2), "napoli100": ("kinetic/datos-napoli100.mp4", 122, 1),
           "navidad": ("navidad/navidad-frenzy.mp4", 0, 0)}
 SR = 24000
+# dB de la música bajo la voz (con 11 y 6 le pareció muy fuerte al dueño, con 23 y 18 no se oía) y subida de la voz
+HABLA, PAUSA, VOZ_DB = 16.5, 11.5, 2.5
 
 
 def banda(x):
@@ -55,7 +57,7 @@ def mezcla(base, voz, mu):
     g = np.convolve(m, np.ones(int(.2 * SR)) / int(.2 * SR), "same")
     nivel = rms(banda(voz)[hab]) / rms(banda(mu))
     t = np.arange(n) / SR
-    g = nivel * (10 ** (-6 / 20) * (1 - g) + 10 ** (-11 / 20) * g) * np.clip(t / .15, 0, 1) * np.clip((n / SR - t) / .8, 0, 1)
+    g = nivel * (10 ** (-PAUSA / 20) * (1 - g) + 10 ** (-HABLA / 20) * g) * np.clip(t / .15, 0, 1) * np.clip((n / SR - t) / .8, 0, 1)
     return base + mu * g, 20 * np.log10(rms(banda(voz)[hab]) / rms(banda(mu * g)[hab]))
 
 
@@ -85,12 +87,12 @@ def main(k):
         base, voz = base[:n], voz[:n]
         mu = pista(total, bpm, tono) if bpm else __import__(k).musica(total)
     y, db = mezcla(base, voz, mu)
-    y = np.tanh(y * 1.05) if k in FRENZY else y * min(1, .89 / np.abs(y).max())
     os.makedirs(K.HERE + "out/con_musica", exist_ok=True)
     out = K.HERE + f"out/con_musica/{k}.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-map", "0:v",
-                    "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-ar", "44100", "-b:a", "160k", "-movflags", "+faststart", out],
-                   input=(np.clip(y, -.99, .99) * 32000).astype(np.int16).tobytes(), check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-map", "0:v",
+                    "-map", "1:a", "-c:v", "copy", "-af",
+                    f"volume={VOZ_DB}dB,alimiter=limit=0.89:attack=3:release=60:level=disabled", "-c:a", "aac", "-ar", "44100", "-b:a", "160k", "-movflags", "+faststart", out],
+                   input=y.astype(np.float32).tobytes(), check=True)
     print(f"{k}: música {db:.1f} dB bajo la voz, {len(y) / SR:.1f} s")
 
 
