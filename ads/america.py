@@ -19,13 +19,15 @@ import kobe
 S = kobe.S = os.environ.get("AMERICA", "/tmp/claude-0/s/663685939626/scratchpad/am/")
 V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + "america1213/"
 # inicio de cada frase y segundos de las palabras clave dentro de ella (Whisper)
-ST = (0.0, 3.6, 7.2, 10.8, 14.6, 18.2, 20.9, 23.6)
-P = {}
-FIN = 27.2
+ST = (0.0, 2.9, 5.7, 8.7, 12.05, 15.2, 17.6, 19.95)
+P = [dict(salvando=.60, final=1.06, cabeza=1.30, si=2.06), dict(america=.32, contra=.88, dos=1.84),
+     dict(dos=.90, jugador=1.44), dict(no=.86, al=1.46, metio=2.02, primero=2.68),
+     dict(subio=.62, portero=1.28, remato=1.84, cabeza=2.42), dict(america=.78, penales=1.42), dict(parche=.76)]
+FIN = 23.4
 OUT = "out/datos/america-final-2013-frenzy.mp4"
 
 
-def foto(n, t0, t1, k0, k1, luz=0.62):
+def foto(n, t0, t1, k0, k1, luz=0.88):
     f = kobe.foto(n, t0, t1, k0, k1)
     return lambda t: f(t) * luz
 
@@ -74,14 +76,14 @@ def escenas():
     shots = [
         dict(t0=A, t1=p(0, "salvando"), pose="sorpresa", dy=100, cam=cam(A, p(0, "salvando"), 1.4), els=[
             El(word("¿un", 130), 540, 120, 0.0, frm=U, depth=0),
-            El(BIG("PORTERO", 380, gold=True, sy=1.3), 540, 400, .10, **atras),
+            El(BIG("PORTERO", 358, gold=True, sy=1.3), 540, 400, .10, **atras),
             El(badge("DATOS DE JERSEYS #5", 560, 104, 58), 540, 1690, 0.04, frm=Dn, depth=0)]),
         dict(t0=p(0, "salvando"), t1=p(0, "cabeza"), pose="sorpresa", dy=100, cam=cam(p(0, "salvando"), p(0, "cabeza")), els=[
-            El(word("salvando una", 130), 540, 130, p(0, "salvando"), frm=L, depth=0),
-            El(BIG("FINAL", 470, sy=1.05), 540, 400, p(0, "final"), **atras)]),
+            El(word("salvando una", 120), 540, 95, p(0, "salvando"), frm=L, depth=0),
+            El(BIG("FINAL", 440, sy=1.05), 540, 420, p(0, "final"), **atras)]),
         dict(t0=p(0, "cabeza"), t1=B, pose="sorpresa", dy=100,
              cam=[(p(0, "cabeza"), 1.0, 540, 960), (p(0, "cabeza") + .5, 1.25, 540, 1080), (B, 1.32, 540, 1080)], els=[
-            El(cinta("con la", 100), 540, 130, p(0, "cabeza"), frm=U, depth=0),
+            El(cinta("con la", 90), 540, 85, p(0, "cabeza"), frm=U, depth=0),
             El(BIG("CABEZA?", 330, gold=True, sy=1.1), 540, 330, p(0, "cabeza") + .06, **top),
             El(BIG("¡SÍ PASÓ!", 300, sy=1.1), 540, 1640, p(0, "si"), **low)]),
         dict(t0=B, t1=p(1, "america"), pose="piensa", cam=[(B, 1.1, 555, 840), (p(1, "america"), 1.2, 555, 820)], els=[
@@ -92,35 +94,35 @@ def escenas():
             El(BIG("EN 2013", 290, sy=.95), 540, 1715, p(1, "dos"), **low)]),
         dict(t0=C, t1=p(2, "jugador"), pose="sorpresa", dy=150, cam=[(C, 1.0, 540, 960)], els=[
             El(marcador(0, "GLOBAL"), 540, 290, C, frm=(0, -500), dur=.26, depth=0),
-            El(word("América perdía", 120), 540, 1520, C + .1, frm=L, depth=0),
+            El(word("América perdía", 120), 540, 1470, C + .1, frm=L, depth=0),
             El(BIG("2 A 0", 330, sy=.95), 540, 1710, p(2, "dos"), **low)]),
         dict(t0=p(2, "jugador"), t1=D, pose="sorpresa", dy=100, cam=cam(p(2, "jugador"), D), els=[
             El(word("y con", 130), 250, 130, p(2, "jugador"), frm=U, depth=0),
-            El(BIG("UNO MENOS", 310, sy=1.35), 540, 420, p(2, "jugador") + .1, **atras),
+            El(BIG("UNO MENOS", 285, sy=1.35), 540, 420, p(2, "jugador") + .1, **atras),
             El(cinta("expulsado al minuto 14", 80), 540, 1660, p(2, "jugador") + .3, frm=R, depth=0)]),
         dict(t0=D, t1=p(3, "al"), pose="piensa", cam=[(D, 1.05, 555, 850), (p(3, "al"), 1.2, 555, 830)], els=[
-            El(word("¿y se rindió?", 140), 540, 1560, D, frm=L, depth=0),
+            El(word("¿y se rindió?", 140), 540, 1500, D, frm=L, depth=0),
             El(BIG("¡NO!", 330, sy=.95), 540, 1720, p(3, "no"), **low)]),
         dict(t0=p(3, "al"), t1=E, pose="guino", dy=150, cam=[(p(3, "al"), 1.0, 540, 960)], els=[
             El(marcador(0, "MINUTO 89"), 540, 290, p(3, "al"), p(3, "primero"), frm=(0, -500), dur=.24, depth=0),
             El(marcador(1, "MINUTO 89", True), 540, 290, p(3, "primero") - .03, s0=1.18, dur=.2, depth=0),
-            El(word("metió el", 130), 540, 1520, p(3, "metio"), frm=L, depth=0),
+            El(word("metió el", 130), 540, 1470, p(3, "metio"), frm=L, depth=0),
             El(BIG("PRIMERO", 320, gold=True, sy=.95), 540, 1710, p(3, "primero"), **low)]),
         dict(t0=E, t1=p(4, "subio"), pose="piensa", cam=[(E, 1.05, 555, 850), (p(4, "subio"), 1.2, 555, 830)], els=[
             El(BIG("¿Y EL EMPATE?", 250, sy=1.1), 540, 1640, E, **low)]),
         dict(t0=p(4, "subio"), t1=p(4, "remato"), pose="sorpresa", dy=100,
              cam=cam(p(4, "subio"), p(4, "remato"), 1.4), els=[
-            El(word("subió el", 130), 540, 130, p(4, "subio"), frm=U, depth=0),
-            El(BIG("PORTERO", 380, gold=True, sy=1.3), 540, 410, p(4, "portero"), **atras)]),
+            El(word("subió el", 120), 540, 95, p(4, "subio"), frm=U, depth=0),
+            El(BIG("PORTERO", 358, gold=True, sy=1.3), 540, 410, p(4, "portero"), **atras)]),
         dict(t0=p(4, "remato"), t1=G, pose="sorpresa", dy=150, cam=[(p(4, "remato"), 1.0, 540, 960)], els=[
-            El(marcador(1, "MINUTO 90+3"), 540, 290, p(4, "remato"), p(4, "cabeza"), dur=.08, depth=0),
-            El(marcador(2, "MINUTO 90+3", True), 540, 290, p(4, "cabeza") - .03, s0=1.18, dur=.2, depth=0),
-            El(word("la remató", 130), 540, 1520, p(4, "remato"), frm=L, depth=0),
+            El(marcador(1, "MINUTO 93"), 540, 290, p(4, "remato"), p(4, "cabeza"), dur=.08, depth=0),
+            El(marcador(2, "MINUTO 93", True), 540, 290, p(4, "cabeza") - .03, s0=1.18, dur=.2, depth=0),
+            El(word("la remató", 130), 540, 1470, p(4, "remato"), frm=L, depth=0),
             El(BIG("DE CABEZA", 300, sy=.95), 540, 1710, p(4, "cabeza"), **low)]),
         dict(t0=G, t1=p(5, "america"), pose="piensa", cam=[(G, 1.05, 555, 850), (p(5, "america"), 1.2, 555, 830)], els=[
             El(BIG("¿QUIÉN GANÓ?", 260, sy=1.1), 540, 1640, G, **low)]),
         dict(t0=p(5, "america"), t1=I, pose="saluda", fs=1.16, dy=185, cam=cam(p(5, "america"), I, 1.4), els=[
-            El(BIG("AMÉRICA", 380, gold=True, sy=1.35), 540, 350, p(5, "america"), **atras),
+            El(BIG("AMÉRICA", 355, gold=True, sy=1.35), 540, 350, p(5, "america"), **atras),
             El(BIG("4-2 EN PENALES", 235, sy=1.05), 540, 1660, p(5, "penales") - .1, **low)]),
         sh(I, p(6, "parche"), "guino", 5, (1.5, 700, 430), (1.75, *chucho), [
             El(cinta("y esta jersey", 100), 540, 1640, I, frm=L, depth=0)]),
@@ -129,8 +131,8 @@ def escenas():
             El(BIG("PARCHE DE LA FINAL", 190, gold=True, sy=1.05), 540, 1680, p(6, "parche") + .06, **low)]),
         dict(t0=J, t1=J + .82, pose="sorpresa", blur=.8, bt=J - .3, cam=[(J, 1.2, 540, 960), (J + .5, 1.0, 540, 960)], els=[
             El(BIG("¿LA QUIERES?", 235), 540, 330, J, **top),
-            El(fr, 300, 1010, J + .05, frm=(-900, 300), rot0=-30, rot=-6, dur=.3, float_=8, s0=.8),
-            El(es, 760, 1290, J + .18, frm=(900, 300), rot0=30, rot=6, dur=.3, float_=8, s0=.8)]),
+            El(fr, 400, 960, J + .05, frm=(-900, 300), rot0=-30, rot=-6, dur=.3, float_=8, s0=.8),
+            El(es, 725, 1430, J + .18, frm=(900, 300), rot0=30, rot=6, dur=.3, float_=8, s0=.8)]),
         dict(t0=J + .82, t1=FIN, pose="saluda", fs=1.16, dy=185,
              cam=[(J + .82, 1.35, 555, 850), (J + 1.3, 1.0, 540, 950), (FIN, 1.03, 540, 950)], els=[
             El(word("el link está en mi", 104), 540, 170, J + .84, frm=U),
