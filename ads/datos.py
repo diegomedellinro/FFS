@@ -88,8 +88,8 @@ EPIS = {
     # autogol, por eso se dice "la remato"), penales 4-2. Jersey Retro America 12/13 Local Chucho Benitez con el parche de la
     # final, $800 (Shopify). Fuentes: espn 366208, concacaf.com, mediotiempo.com, record.com.mx, es.wikipedia. Video: america.py.
     "america1213": [
-        ("full", "sorpresa", "¿Un portero salvando una final con la cabeza? ¡Sí pasó!", "", ""),
-        ("full", "piensa", "¿Dónde? América contra Cruz Azul, en dos mil trece.", "", ""),
+        ("full", "sorpresa", "¿Un portero metiendo gol, en una final? ¡Sí pasó!", "", ""),
+        ("full", "piensa", "¿Dónde? América contra Cruz Azul, en el año dos mil trece.", "", ""),
         ("full", "sorpresa", "América perdía dos a cero, y con un jugador menos.", "", ""),
         ("full", "guino", "¿Y se rindió? No. Al ochenta y nueve, metió el primero.", "", ""),
         ("full", "sorpresa", "¿Y el empate? ¡Subió el portero, y la remató de cabeza!", "", ""),

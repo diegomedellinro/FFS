@@ -19,11 +19,11 @@ import kobe
 S = kobe.S = os.environ.get("AMERICA", "/tmp/claude-0/s/663685939626/scratchpad/am/")
 V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + "america1213/"
 # inicio de cada frase y segundos de las palabras clave dentro de ella (Whisper)
-ST = (0.0, 2.9, 5.7, 8.7, 12.05, 15.2, 17.6, 19.95)
-P = [dict(salvando=.60, final=1.06, cabeza=1.30, si=2.06), dict(america=.32, contra=.88, dos=1.84),
+ST = (0.0, 2.9, 6.2, 9.2, 12.55, 15.7, 18.1, 20.45)
+P = [dict(metiendo=.60, gol=.94, en=1.16, final=1.42, si=2.12), dict(america=.58, contra=.92, dos=1.95),
      dict(dos=.90, jugador=1.44), dict(no=.86, al=1.46, metio=2.02, primero=2.68),
      dict(subio=.62, portero=1.28, remato=1.84, cabeza=2.42), dict(america=.78, penales=1.42), dict(parche=.76)]
-FIN = 23.4
+FIN = 23.9
 OUT = "out/datos/america-final-2013-frenzy.mp4"
 
 
@@ -74,17 +74,17 @@ def escenas():
         return dict(t0=t0, t1=t1, pose=pose, bg=foto(n, t0, t1, k0, k1), els=els, **{**mini, **kw})
 
     shots = [
-        dict(t0=A, t1=p(0, "salvando"), pose="sorpresa", dy=100, cam=cam(A, p(0, "salvando"), 1.4), els=[
+        dict(t0=A, t1=p(0, "metiendo"), pose="sorpresa", dy=100, cam=cam(A, p(0, "metiendo"), 1.4), els=[
             El(word("¿un", 130), 540, 120, 0.0, frm=U, depth=0),
             El(BIG("PORTERO", 358, gold=True, sy=1.3), 540, 400, .10, **atras),
             El(badge("DATOS DE JERSEYS #5", 560, 104, 58), 540, 1690, 0.04, frm=Dn, depth=0)]),
-        dict(t0=p(0, "salvando"), t1=p(0, "cabeza"), pose="sorpresa", dy=100, cam=cam(p(0, "salvando"), p(0, "cabeza")), els=[
-            El(word("salvando una", 120), 540, 95, p(0, "salvando"), frm=L, depth=0),
-            El(BIG("FINAL", 440, sy=1.05), 540, 420, p(0, "final"), **atras)]),
-        dict(t0=p(0, "cabeza"), t1=B, pose="sorpresa", dy=100,
-             cam=[(p(0, "cabeza"), 1.0, 540, 960), (p(0, "cabeza") + .5, 1.25, 540, 1080), (B, 1.32, 540, 1080)], els=[
-            El(cinta("con la", 90), 540, 85, p(0, "cabeza"), frm=U, depth=0),
-            El(BIG("CABEZA?", 330, gold=True, sy=1.1), 540, 330, p(0, "cabeza") + .06, **top),
+        dict(t0=p(0, "metiendo"), t1=p(0, "en"), pose="sorpresa", dy=100, cam=cam(p(0, "metiendo"), p(0, "en")), els=[
+            El(word("metiendo", 120), 540, 95, p(0, "metiendo"), frm=L, depth=0),
+            El(BIG("GOL", 440, sy=1.05), 540, 420, p(0, "gol") - .1, **atras)]),
+        dict(t0=p(0, "en"), t1=B, pose="sorpresa", dy=100,
+             cam=[(p(0, "en"), 1.0, 540, 960), (p(0, "en") + .5, 1.25, 540, 1080), (B, 1.32, 540, 1080)], els=[
+            El(cinta("en una", 90), 540, 85, p(0, "en"), frm=U, depth=0),
+            El(BIG("FINAL?", 380, gold=True, sy=.95), 540, 330, p(0, "final") - .04, **top),
             El(BIG("¡SÍ PASÓ!", 300, sy=1.1), 540, 1640, p(0, "si"), **low)]),
         dict(t0=B, t1=p(1, "america"), pose="piensa", cam=[(B, 1.1, 555, 840), (p(1, "america"), 1.2, 555, 820)], els=[
             El(BIG("¿DÓNDE?", 330, sy=1.1), 540, 1640, B, **low)]),
