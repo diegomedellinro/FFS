@@ -20,10 +20,10 @@ import frenzy as fz
 S = messi.S = os.environ.get("TRES", "/tmp/claude-0/s/663685939626/scratchpad/tri/")
 V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + "tresmadrid/"
 W, H, N = K.W, K.H, 642
-ST = (0.0, 2.8, 6.6, 10.2, 14.2, 17.4, 20.0)
-P = [dict(esconden=1.5), dict(rosa=.8, dibujo=1.3, arte=2.6), dict(blanca=.3, cuello=1.0, diam=1.9, corona=2.6),
-     dict(verde=.3, inic=1.2, esc=2.4), dict(tres=1.4, paga=2.2), dict(dorsal=.6, costo=1.8), dict(link=1.2, perfil=1.9)]
-FIN = 23.8
+ST = (0.0, 2.7, 6.4, 9.6, 13.4, 16.55, 19.6)
+P = [dict(esconden=1.52), dict(rosa=.54, dibujo=1.32, arte=2.46), dict(blanca=.24, cuello=1.10, diam=1.96, corona=2.60),
+     dict(verde=.30, inic=1.16, esc=2.36), dict(tres=1.40, paga=2.30), dict(dorsal=.60, costo=1.90), dict(link=.94, perfil=1.98)]
+FIN = 23.4
 y_ = np.linspace(0, 1, H)
 SH = (1 - .50 * np.clip(1 - y_ / .22, 0, 1) ** .8 - .72 * np.clip((y_ - .56) / .32, 0, 1))[:, None, None]
 
@@ -64,7 +64,7 @@ def escenas():
     low = dict(frm=Dn, s0=1.3, depth=0)
     lat = dict(fs=.66, dy=355, dx=235)       # Frenzy a la derecha, deja lugar a la tarjeta
     card = dict(s0=.4, rot0=-20, rot=-3, dur=.28, float_=5, depth=0)
-    c = {k: messi.tarjeta(k + ".png", (0, 0, 600, 600), 400) for k in ("rosa", "blanca", "verde")}
+    c = {k: messi.tarjeta(k + ".png", (0, 0, 600, 600), 470) for k in ("rosa", "blanca", "verde")}
 
     def sh(t0, t1, pose, a, b, k0, k1, els, **kw):
         return dict(t0=t0, t1=t1, pose=pose, ver="madrid", cam=[(0, 1, 540, 960)], bg=toma(t0, t1, a, b, k0, k1), els=els,
@@ -78,42 +78,42 @@ def escenas():
         sh(B, p(1, "dibujo"), "piensa", 9.2, 10.5, (1.0, .35, .45), (1.15, .35, .45), [
             El(BIG("LA ROSA", 300, gold=True, sy=1.0), 540, 240, p(1, "rosa") - .1, **top),
             El(badge("TERCERA 26/27", 420, 92, 54), 540, 1760, p(1, "rosa"), frm=Dn, depth=0)]),
-        sh(p(1, "dibujo"), C, "piensa", 10.5, 11.3, (1.35, .32, .62), (1.8, .32, .66), [
-            El(BIG("ARTESANÍA LATINA", 215, sy=1.25), 540, 240, p(1, "arte"), **top),
+        sh(p(1, "dibujo"), C, "piensa", 10.5, 11.3, (1.5, .32, .70), (1.9, .32, .74), [
+            El(BIG("ARTESANÍA LATINA", 220, gold=True, sy=1.25), 540, 290, p(1, "arte"), **top),
             El(cinta("su dibujo se inspira en la", 74), 540, 105, p(1, "dibujo"), frm=U, depth=0),
-            El(c["rosa"], 275, 1420, p(1, "dibujo") + .12, frm=(-700, 0), **card)], **lat),
+            El(c["rosa"], 290, 1380, p(1, "dibujo") + .12, frm=(-700, 0), **card)], **lat),
         sh(C, p(2, "cuello"), "guino", 11.7, 12.2, (1.0, .45, .42), (1.12, .48, .40), [
             El(BIG("LA BLANCA", 300, gold=True, sy=1.0), 540, 240, p(2, "blanca") - .1, **top),
             El(badge("LOCAL 26/27", 380, 92, 54), 540, 1760, p(2, "blanca"), frm=Dn, depth=0)]),
         sh(p(2, "cuello"), D, "guino", 12.2, 12.5, (1.5, .45, .24), (2.0, .42, .23), [
             El(cinta("en el cuello trae los", 74), 540, 105, p(2, "cuello"), frm=U, depth=0),
-            El(BIG("DIAMANTES", 260, sy=1.05), 540, 240, p(2, "diam"), **top),
+            El(BIG("DIAMANTES", 260, sy=1.0), 540, 300, p(2, "diam"), **top),
             El(BIG("DE LA CORONA", 205, gold=True, sy=1.1), 540, 1740, p(2, "corona"), **low),
-            El(c["blanca"], 275, 1370, p(2, "cuello") + .12, frm=(-700, 0), **card)], **{**lat, "dy": 300}),
+            El(c["blanca"], 290, 1330, p(2, "cuello") + .12, frm=(-700, 0), **card)], **{**lat, "dy": 300}),
         sh(D, p(3, "inic"), "sorpresa", 13.5, 14.2, (1.0, .6, .42), (1.15, .6, .45), [
             El(BIG("LA VERDE", 300, gold=True, sy=1.0), 540, 240, p(3, "verde") - .1, **top),
             El(badge("VISITANTE 26/27", 460, 92, 54), 540, 1760, p(3, "verde"), frm=Dn, depth=0)]),
-        sh(p(3, "inic"), E, "sorpresa", 13.9, 14.3, (1.5, .58, .55), (2.3, .60, .58), [
+        sh(p(3, "inic"), E, "sorpresa", 13.9, 14.3, (1.7, .60, .66), (2.3, .60, .70), [
             El(cinta("las iniciales del club", 74), 540, 105, p(3, "inic"), frm=U, depth=0),
-            El(BIG("ESCONDIDAS", 245, sy=1.1), 540, 240, p(3, "esc"), **top),
+            El(BIG("ESCONDIDAS", 245, sy=1.1), 540, 300, p(3, "esc"), **top),
             El(BIG("EN LA TELA", 230, gold=True, sy=1.0), 540, 1740, p(3, "esc") + .45, **low),
-            El(c["verde"], 275, 1370, p(3, "inic") + .15, frm=(-700, 0), **card)], **{**lat, "dy": 300}),
+            El(c["verde"], 290, 1330, p(3, "inic") + .15, frm=(-700, 0), **card)], **{**lat, "dy": 300}),
         sh(E, p(4, "tres"), "piensa", 16.0, 17.2, (1.1, .5, .42), todo, [
             El(BIG("¿CUÁL ELIJO?", 270, sy=1.1), 540, 245, E + .1, **top)]),
-        sh(p(4, "tres"), G, "guino", 17.6, 19.4, todo, (1.12, .55, .42), [
+        sh(p(4, "tres"), G, "guino", 2.2, 4.2, (1.35, .55, .40), (1.45, .55, .40), [
             El(BIG("LLEVA 3", 300, sy=1.0), 540, 240, p(4, "tres"), **top),
             El(BIG("PAGA 2", 330, gold=True, sy=.95), 540, 1610, p(4, "paga"), **low),
             El(badge("3X2 HASTA EL 25 DE ENERO", 760, 100, 54), 540, 1810, p(4, "paga") + .25, frm=Dn, depth=0)]),
-        sh(G, I, "guino", 19.4, 20.6, (1.12, .55, .42), (1.3, .5, .42), [
+        sh(G, I, "guino", 20.0, 21.2, (1.0, .5, .42), (1.12, .45, .42), [
             El(cinta("ponle el", 74), 540, 95, G, frm=U, depth=0),
-            El(BIG("DORSAL", 320, sy=1.0), 540, 245, p(5, "dorsal"), **top),
+            El(BIG("DORSAL", 310, sy=.95), 540, 315, p(5, "dorsal"), **top),
             El(BIG("SIN COSTO", 310, gold=True, sy=.95), 540, 1610, p(5, "costo"), **low),
             El(badge("NOMBRE Y NÚMERO GRATIS", 720, 100, 54), 540, 1810, p(5, "costo") + .2, frm=Dn, depth=0)]),
         sh(I, p(6, "link"), "sorpresa", 6.0, 7.2, (1.3, .55, .40), (1.2, .55, .40), [
             El(BIG("¿CUÁL TE GUSTA?", 235, sy=1.2), 540, 245, I, **top)]),
         sh(p(6, "link"), FIN, "saluda", 19.0, 21.3, (1.3, .55, .42), todo, [
             El(cinta("el link está en mi", 80), 540, 95, p(6, "link"), frm=U, depth=0),
-            El(BIG("PERFIL", 340, sy=1.0), 540, 250, p(6, "perfil"), **top),
+            El(BIG("PERFIL", 320, sy=.95), 540, 320, p(6, "perfil"), **top),
             El(BIG("PIDE LAS TUYAS", 225, gold=True, sy=1.05), 540, 1610, p(6, "link") + .3, frm=L, depth=0),
             El(badge("3X2 · DORSAL GRATIS", 640, 104, 60), 540, 1800, p(6, "perfil") + .3, frm=Dn, depth=0)]),
     ]

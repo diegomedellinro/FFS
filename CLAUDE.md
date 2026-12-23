@@ -50,6 +50,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   que mande el dueño es de otra tienda, no usarlo de fondo: hacerlo así. La voz dice "mamá" en vez de "mamba": evitar esa palabra.
 - `madrid.py`: "diamantes escondidos" en la Real Madrid local 26/27 (Frenzy Madrid). Con jersey blanca: fotos más oscuras
   (`luz`) y letras chicas sobre cinta negra (`cinta()`), porque el blanco no se lee.
+- `tres_madrid.py`: las 3 jerseys del Madrid 26/27 (rosa = tercera, blanca = local, verde = visitante) sobre un video del dueño.
+  `toma()` = segundos del video, zoom y foco; tarjetas con el detalle de la foto de la tienda. Se dice "dorsal sin costo", no "oficial".
 - `america.py`: Datos #5, final América-Cruz Azul 2013 con marcador animado propio (`marcador()`, sin escudos). Al generar
   la voz, "final con la" y "en dos mil trece" salieron mal: decir "en una final" y "en el año dos mil trece".
 - `musicar.py`: **todo reel lleva música que sí se oiga** (el dueño lo pidió el 22 dic 2026; antes iba 23 dB bajo la voz y casi no
