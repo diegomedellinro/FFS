@@ -83,6 +83,20 @@ EPIS = {
         ("full", "guino", "Por eso su lema es: nuestra identidad es la elegancia.", "", ""),
         ("full", "saluda", "¿La quieres? El link está en mi perfil.", "", ""),
     ],
+    # #5: final del Clausura 2013, America-Cruz Azul (26 may 2013, Azteca). Ida 0-1 y vuelta: 0-2 global, Molina expulsado al
+    # 14', Mosquera 88-89', remate de cabeza del portero Moises Munoz al 90+3 (se desvio en Alejandro Castro: unos lo dan como
+    # autogol, por eso se dice "la remato"), penales 4-2. Jersey Retro America 12/13 Local Chucho Benitez con el parche de la
+    # final, $800 (Shopify). Fuentes: espn 366208, concacaf.com, mediotiempo.com, record.com.mx, es.wikipedia. Video: america.py.
+    "america1213": [
+        ("full", "sorpresa", "¿Un portero salvando una final con la cabeza? ¡Sí pasó!", "", ""),
+        ("full", "piensa", "¿Dónde? América contra Cruz Azul, en dos mil trece.", "", ""),
+        ("full", "sorpresa", "América perdía dos a cero, y con un jugador menos.", "", ""),
+        ("full", "guino", "¿Y se rindió? No. Al ochenta y nueve, metió el primero.", "", ""),
+        ("full", "sorpresa", "¿Y el empate? ¡Subió el portero, y la remató de cabeza!", "", ""),
+        ("full", "saluda", "¿Y quién ganó? ¡América, en penales!", "", ""),
+        ("full", "guino", "Y esta jersey trae el parche de esa final.", "", ""),
+        ("full", "saluda", "¿La quieres? El link está en mi perfil.", "", ""),
+    ],
     "barca0809": [
         ("full", "sorpresa", "Este equipo ganó todo lo que jugó en un año.", "ganó TODO en un año", "hook"),
         ("pip", "piensa", "¿Quién? El Barcelona de dos mil nueve, con esta jersey.", "el Barça 08/09", "reveal"),
