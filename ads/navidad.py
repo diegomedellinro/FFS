@@ -22,8 +22,8 @@ P = {0: (0, .50, 1.10, 1.68), 1: (0, .92, 1.68), 2: (0, .98, 1.58), 3: (0, .44, 
 FIN = 23.0
 
 
-def musica(total, sr=24000):
-    """Jingle Bells con marimba, bajo, bombo suave y cascabeles."""
+def musica(total, sr=24000, seq=None, acordes=None):
+    """Jingle Bells con marimba, bajo, bombo suave y cascabeles (o la melodía `seq` y los `acordes` por compás que se pasen)."""
     b = 60 / 152
     n = int(total * sr) + 2 * sr
     out = np.zeros(n)
@@ -54,12 +54,12 @@ def musica(total, sr=24000):
     a = [(E, 1), (D, 1), (D, 1), (E, 1), (D, 2), (G, 2)]
     z = [(G, 1), (G, 1), (F, 1), (D, 1), (C, 4)]
     q = 0
-    for m, d in mel + a + mel + z + mel + a:
+    for m, d in seq or mel + a + mel + z + mel + a:
         add(q * b, nota(m, 0.7), 0.30)
         add(q * b, nota(m + 12, 0.4), 0.07)
         q += d
     ac = {"C": (48, 64, 67, 72), "F": (41, 65, 69, 72), "G": (43, 62, 67, 71), "D": (50, 66, 69, 72)}
-    for bar, c in enumerate("CCCCFCDG" "CCCCFCGC" "CCCCFCDG"):
+    for bar, c in enumerate(acordes or "CCCCFCDG" "CCCCFCGC" "CCCCFCDG"):
         ra, *tr = ac[c]
         for k in range(4):
             tt = (bar * 4 + k) * b

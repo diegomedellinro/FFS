@@ -18,7 +18,8 @@ SOLO_VOZ = {"tarjeta": (R + "tarjeta-voz.mp4", 108, 2), "regalaron": (R + "regal
 FRENZY = {"america": ("datos/america-final-2013-frenzy.mp4", 120, 0), "madrid": ("madrid/madrid-diamantes-frenzy.mp4", 112, 3),
           "kobe": ("kobe/barcelona-kobe-frenzy.mp4", 116, -2), "napoli100": ("kinetic/datos-napoli100.mp4", 122, 1),
           "navidad": ("navidad/navidad-frenzy.mp4", 0, 0),
-          "tres_madrid": ("madrid/tres-madrid-frenzy.mp4", 118, 5)}
+          "tres_madrid": ("madrid/tres-madrid-frenzy.mp4", 118, 5),
+          "navidad_usa": ("navidad/navidad-usa.mp4", 0, 0)}
 SR = 24000
 # dB de la música bajo la voz (con 11 y 6 le pareció muy fuerte al dueño, con 23 y 18 no se oía) y subida de la voz
 HABLA, PAUSA, VOZ_DB = 16.5, 11.5, 2.5

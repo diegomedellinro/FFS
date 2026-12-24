@@ -54,6 +54,9 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   `toma()` = segundos del video, zoom y foco; tarjetas con el detalle de la foto de la tienda. Se dice "dorsal sin costo", no "oficial".
 - `america.py`: Datos #5, final América-Cruz Azul 2013 con marcador animado propio (`marcador()`, sin escudos). Al generar
   la voz, "final con la" y "en dos mil trece" salieron mal: decir "en una final" y "en el año dos mil trece".
+- `navidad_usa.py`: reel de Navidad **en inglés para EE. UU., sin Frenzy** (24 dic 2026): fondo negro/rojo con foquitos (`fondo()`), bandera
+  dibujada, jerseys y tacos. En `kinetic.py`, `pose=None` = toma sin Frenzy. Voz estadounidense genérica y gratis: `voz_usa.py` (Kokoro).
+  "Tacos" son los de fútbol (boots/cleats). Decir 3x2 como "buy three, pay for two" y 5x3 como "buy five, pay for three".
 - `musicar.py`: **todo reel lleva música que sí se oiga** (el dueño lo pidió el 22 dic 2026; antes iba 23 dB bajo la voz y casi no
   sonaba). Agrega música propia a un video ya armado, 16.5 dB bajo la voz y 11.5 en pausas (a 11 y 6 le pareció muy fuerte), voz +2.5 dB, con ritmo y tono distintos por
   reel. Pasar siempre por aquí la versión final: sale en `out/con_musica/`. Reel nuevo: agregarlo a `SOLO_VOZ` o `FRENZY`.
