@@ -34,6 +34,18 @@ GOLD = (233, 190, 72)
 
 # (modo, pose, voz, subtítulo, gráfico)   modo: "full" = Frenzy completo, "pip" = gráfico + Frenzy en recuadro
 EPIS = {
+    # Anuncio pagado (video en pauta3x2.py). 3x2 y 5x3 automaticos en Shopify hasta el 25 ene 2027; todas las jerseys a $800:
+    # 3 = $1,600 ($533 c/u). Envio gratis a Mexico. En pauta se dice "toca el boton", no "link en mi perfil".
+    "pauta3x2": [
+        ("full", "sorpresa", "¡Pagué dos jerseys, y me llevé tres!", "", ""),
+        ("full", "piensa", "¿Cómo? Yo solo quería la del Madrid.", "", ""),
+        ("full", "sorpresa", "Pero luego vi la de Argentina, ¡y también la quise!", "", ""),
+        ("full", "guino", "¿Y la tercera? Es la que traigo puesta. ¡Y me salió gratis!", "", ""),
+        ("full", "saluda", "Las tres, por mil seiscientos pesos.", "", ""),
+        ("full", "piensa", "¿Y el envío? ¡También es gratis, a todo México!", "", ""),
+        ("full", "sorpresa", "¿Quieres más? ¡Llevas cinco, y pagas tres!", "", ""),
+        ("full", "saluda", "Toca el botón, y escoge las tuyas. El descuento se aplica solo.", "", ""),
+    ],
     # Video de Navidad (no es Dato): 3x2 y 5x3 activos en Shopify hasta el 25 ene 2027; envio gratis a Mexico y 33 paises
     "navidad": [
         ("full", "sorpresa", "¿Otra vez te regalaron calcetines en Navidad?", "", ""),
@@ -180,7 +192,7 @@ def gen_voz(name, only=None):
 
     def norm(x):
         x = unicodedata.normalize("NFD", x.lower()).encode("ascii", "ignore").decode()
-        for a, b in (("cuarenta y dos", "42"), ("dos mil ocho", "2008"), ("dos mil trece", "2013"), ("ochenta y nueve", "89"),
+        for a, b in (("cuarenta y dos", "42"), ("mil seiscientos", "1600"), ("dos mil ocho", "2008"), ("dos mil trece", "2013"), ("ochenta y nueve", "89"),
                      ("cero", "0"), ("cien", "100")):
             x = x.replace(a, b)
         num = {"dos": "2", "tres": "3", "cinco": "5", "diez": "10", "treinta": "30"}

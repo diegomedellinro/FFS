@@ -238,10 +238,10 @@ def render(shots, t, k, env):
     z *= 1 + 0.012 * lt                      # deriva lenta, para que nunca esté quieta
     whip = 0.0
     if lt < 0.16 and s is not shots[0]:      # entra con golpe de cámara
-        whip = 1 - lt / 0.16
+        whip = (1 - lt / 0.16) * SUAVE
         z *= 1 + 0.35 * whip ** 2
     if left < 0.1 and s is not shots[-1]:
-        whip = max(whip, 1 - left / 0.1)
+        whip = max(whip, (1 - left / 0.1) * SUAVE)
         z *= 1 + 0.25 * whip ** 2
 
     def proj(x, y, d):
@@ -294,7 +294,15 @@ def render(shots, t, k, env):
 
 
 # ------------------------------------------------------------ sonido propio (sintetizado)
+SFX_VOL = 0.32       # el dueño pidió transiciones menos fuertes y video menos rápido (24 dic 2026)
+SUAVE = 0.45         # fuerza del golpe de cámara y del barrido entre tomas (antes 1.0)
+
+
 def sfx(kind, sr=24000):
+    return _sfx(kind, sr) * SFX_VOL
+
+
+def _sfx(kind, sr):
     rng = np.random.default_rng(4)
     if kind == "whoosh":
         n = int(0.34 * sr)
