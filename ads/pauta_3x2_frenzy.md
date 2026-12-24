@@ -34,3 +34,10 @@ De los 13 anuncios activos de la muestra, 8 son video. El 3x2 con envío gratis 
 
 **Título:** Lleva 3, paga 2 · Envío gratis
 **Descripción:** 5x3 también disponible
+
+## Campaña creada (24 dic 2026, en pausa)
+- Nombre: "FFS | Ventas | 3x2 Enero | Frenzy | $200/día", en la cuenta FFS (pesos). Campaña, conjunto y anuncio en pausa: hay que
+  encender los tres.
+- México, 18 a 44, intereses Champions, Real Madrid y Cristiano; optimiza a Compra; mejoras automáticas de Meta apagadas.
+- Fechas enviadas: 26 dic 2026 6:00 a 25 ene 2027 23:00.
+- Se hizo con Hermoso (`create_meta_ad`, gratis) porque el conector de Facebook estaba desconectado.
