@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perchero 3D de jerseys</title>
+<meta name="claude:search" content="Muestra de una portada de tienda en línea con un perchero 3D giratorio lleno de jerseys de fútbol. Se arrastra para girarlo, se toca una jersey para traerla al frente, se voltea para ver la espalda y un botón abre su página en la tienda. Fondo negro con brillo rojo. También: carrusel 3D de ropa, rack de camisetas, portada interactiva de tienda.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--rojo:#e21a16;--tinta:#fff;--suave:#d9c9c6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#070304;color:var(--tinta);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main{position:relative;height:100%;min-height:600px;overflow:hidden;background:radial-gradient(ellipse 75% 48% at 50% 42%,#a5120f 0,#5a0a0a 38%,#1b0506 72%,#070304 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+canvas.toma{cursor:grabbing}
+header,footer{position:absolute;left:0;right:0;padding-inline:max(5vw,16px);pointer-events:none;text-align:center}
+header{top:clamp(14px,2.6vh,28px)}
+h1{font:400 clamp(32px,5.2vw,52px)/1.05 Anton,Impact,sans-serif;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--suave);font-size:15px}
+footer{bottom:0;padding-block:70px clamp(14px,2.6vh,28px);background:linear-gradient(transparent,#070304e6 45%)}
+h2{font:400 clamp(30px,4.6vw,44px)/1.05 Anton,Impact,sans-serif;margin:0}
+#det{margin:4px 0 14px;color:var(--suave)}
+#det b{color:#fff}
+nav{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+nav>*{pointer-events:auto}
+button,a.ir{min-height:48px;border-radius:999px;font:700 16px/1 Montserrat,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+button{background:#1c0b0ccc;color:#fff;border:1.5px solid #ffffff73;padding:0 18px}
+button:hover{border-color:#fff}
+.fl{width:48px;padding:0}
+.fl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+a.ir{background:var(--rojo);color:#fff;padding:0 26px}
+a.ir:hover{background:#f5332e}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#promo{margin:14px 0 0;font-size:15px;color:var(--suave)}
+#aviso{position:absolute;inset:45% 16px auto;text-align:center;font-weight:600}
+#lista{position:absolute;inset:130px 0 250px;display:flex;gap:16px;overflow-x:auto;padding-inline:16px;scroll-snap-type:x mandatory}
+#lista img{height:100%;max-height:420px;scroll-snap-align:center}
+@media(max-width:520px){nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px}nav a.ir{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<main>
+  <canvas id="c" tabindex="0" role="img" aria-label="Perchero giratorio con diez jerseys. Usa las flechas para cambiar de jersey."></canvas>
+  <p id="aviso" role="status">Colgando las jerseys…</p>
+  <header>
+    <h1>Gira el perchero y elige tu jersey</h1>
+    <p>Arrastra y toca la que te guste.</p>
+  </header>
+  <footer>
+    <div aria-live="polite"><h2 id="nom">Barcelona visitante</h2><p id="det">Temporada 26/27 · <b>$800 MXN</b> · S a 4XL</p></div>
+    <nav aria-label="Controles del perchero">
+      <button class="fl" id="ant" aria-label="Jersey anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="vol">Ver espalda</button>
+      <a class="ir" id="ir" href="https://footballfrenzyshop.store/collections/mas-vendidas" target="_blank" rel="noopener">La quiero</a>
+      <button class="fl" id="sig" aria-label="Jersey siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </nav>
+    <p id="promo">Llevas 3 jerseys y pagas 2, hasta el 25 de enero.</p>
+  </footer>
+</main>
+<script src="jerseys.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="module">
+const J = window.JERSEYS, N = J.length, PASO = Math.PI * 2 / N, $ = i => document.getElementById(i);
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let giro = 0, meta = 0, vuelta = 0, metaV = 0, act = -1;      // giro y meta se cuentan en jerseys, no en radianes
+const mod = i => ((Math.round(i) % N) + N) % N;
+
+function datos() {
+  const i = mod(meta);
+  if (i === act) return;
+  act = i;
+  const j = J[i];
+  $('nom').textContent = j.nombre;
+  $('det').firstChild.textContent = j.detalle + ' · ';
+  $('ir').href = j.url;
+  $('ir').setAttribute('aria-label', 'La quiero: ' + j.nombre + ', abre su página en la tienda');
+}
+function voltea(si) { metaV = si ? 1 : 0; $('vol').textContent = si ? 'Ver frente' : 'Ver espalda'; }
+function ve(i) { if (mod(i) !== mod(meta)) voltea(false); meta = i; datos(); }
+$('ant').onclick = () => ve(Math.round(meta) - 1);
+$('sig').onclick = () => ve(Math.round(meta) + 1);
+$('vol').onclick = () => voltea(!metaV);
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') ve(Math.round(meta) - 1);
+  if (e.key === 'ArrowRight') ve(Math.round(meta) + 1);
+});
+datos();
+
+try {
+  const T = await import('three');
+  const cv = $('c'), R = 3.55, ALTO = 1.9, RIEL = 1.62;
+  const rd = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  rd.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const es = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .1, 40);
+  es.fog = new T.Fog(0x1c0506, 5, 13);
+
+  // reflejos del metal: un cuarto oscuro con dos lámparas
+  const cuarto = new T.Scene();
+  cuarto.background = new T.Color(0x1a0808);
+  for (const [x, y, z, w, h, c] of [[0, 6, 3, 8, 2, 0xffffff], [-6, 1, 2, 1.5, 6, 0xffffff], [6, 0, -2, 2, 6, 0xff3020]]) {
+    const l = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(5), side: T.DoubleSide }));
+    l.position.set(x, y, z); l.lookAt(0, 0, 0); cuarto.add(l);
+  }
+  const env = new T.PMREMGenerator(rd).fromScene(cuarto).texture;
+
+  es.add(new T.HemisphereLight(0xffffff, 0x9a5a55, 1.7));
+  const luz = new T.DirectionalLight(0xfff4ea, 2.2); luz.position.set(-3, 4, 9); es.add(luz);
+  const roja = new T.PointLight(0xff2a20, 16, 12); roja.position.set(2.6, .2, 1.2); es.add(roja);
+
+  const metal = new T.MeshStandardMaterial({ color: 0xd8d8dc, metalness: 1, roughness: .22, envMap: env, envMapIntensity: 1.1 });
+  const rack = new T.Group(); es.add(rack);
+  const riel = new T.Mesh(new T.TorusGeometry(R, .035, 14, 160), metal);
+  riel.rotation.x = Math.PI / 2; riel.position.y = RIEL; rack.add(riel);
+
+  class Gancho extends T.Curve {                              // vuelta sobre el riel y bajada al cuello
+    getPoint(u) {
+      if (u < .62) { const a = -.5 + (u / .62) * 4.0; return new T.Vector3(0, RIEL + .075 * Math.sin(a), .085 * Math.cos(a)); }
+      const p = (u - .62) / .38, a = 3.5;
+      return new T.Vector3(0, T.MathUtils.lerp(RIEL + .075 * Math.sin(a), RIEL - .4, p), T.MathUtils.lerp(.085 * Math.cos(a), -.03, Math.min(1, p * 2)));
+    }
+  }
+  const gGancho = new T.TubeGeometry(new Gancho(), 48, .014, 8);
+
+  const G = 40, viento = { value: 0 }, tiempo = { value: 0 }, carga = new T.TextureLoader();
+  const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function tela(l) {
+    const g = new T.PlaneGeometry(ALTO * l.r, ALTO, G - 1, G - 1), z = bytes(l.z), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setZ(i, z[i] / 255 * .2 + .004);
+    g.computeVertexNormals();
+    const t = await carga.loadAsync(l.img);
+    t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+    const m = new T.MeshStandardMaterial({ map: t, roughness: .82, alphaTest: .5, alphaToCoverage: true });
+    m.onBeforeCompile = s => {                                // la parte de abajo se retrasa al girar
+      s.uniforms.viento = viento; s.uniforms.tiempo = tiempo;
+      s.vertexShader = 'uniform float viento,tiempo;\n' + s.vertexShader.replace('#include <begin_vertex>',
+        `#include <begin_vertex>
+        float cae=clamp((${(ALTO / 2).toFixed(2)}-position.y)/${ALTO.toFixed(2)},0.,1.);
+        transformed.z+=(sin(position.x*5.+tiempo*1.6)*.012+sin(position.y*4.-tiempo*2.1)*.01)*cae*(1.+abs(viento)*5.);`);
+    };
+    return new T.Mesh(g, m);
+  }
+  const prendas = await Promise.all(J.map(async (j, i) => {
+    const [f, e] = await Promise.all([tela(j.frente), tela(j.espalda)]);
+    e.rotation.y = Math.PI;
+    const brazo = new T.Group(), cuelga = new T.Group(), ropa = new T.Group();
+    brazo.rotation.y = i * PASO;
+    cuelga.position.set(0, RIEL, R);
+    ropa.position.y = -.36 - ALTO / 2;
+    ropa.add(f, e); f.userData.i = e.userData.i = i;
+    const h = new T.Mesh(gGancho, metal); h.position.y = -RIEL;
+    cuelga.add(h, ropa); brazo.add(cuelga); rack.add(brazo);
+    return { cuelga, f, e };
+  }));
+
+  // polvo rojo en el aire
+  const pol = new Float32Array(90 * 3).map((_, i) => (Math.random() - .5) * [11, 6, 9][i % 3]);
+  const gp = new T.BufferGeometry(); gp.setAttribute('position', new T.BufferAttribute(pol, 3));
+  const polvo = new T.Points(gp, new T.PointsMaterial({ color: 0xff7a5c, size: .028, transparent: true, opacity: .55, depthWrite: false }));
+  es.add(polvo);
+
+  function mide() {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    rd.setSize(w, h, false);
+    cam.aspect = w / h;
+    const tg = Math.tan(cam.fov * Math.PI / 360);
+    // el perchero ocupa justo el hueco entre el título y los datos
+    const top = document.querySelector('header').offsetHeight + document.querySelector('header').offsetTop + 16;
+    const libre = h - top - document.querySelector('footer').offsetHeight + 56, alto = ALTO + .36 + .16;
+    const d = Math.max(alto * h / libre / (2 * tg), 2.55 / (2 * tg * cam.aspect));
+    const cy = RIEL + .12 - alto / 2, y = .34;
+    cam.position.set(0, cy + y, R + d);
+    cam.lookAt(0, cy, R);
+    cam.setViewOffset(w, h, 0, h / 2 - (top + libre / 2), w, h);
+    es.fog.near = d + .4; es.fog.far = d + R * 2.3;
+    cam.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(mide); ro.observe(cv); mide();
+
+  // arrastrar, soltar con impulso y tocar
+  let ini = null, vel = 0;
+  const porPx = () => 3.4 / Math.min(cv.clientWidth, 900);
+  cv.addEventListener('pointerdown', e => { ini = { x: e.clientX, y: e.clientY, m: meta, ux: e.clientX, mov: 0 }; vel = 0; cv.setPointerCapture(e.pointerId); cv.classList.add('toma'); });
+  cv.addEventListener('pointermove', e => {
+    if (!ini) return;
+    ini.mov = Math.max(ini.mov, Math.abs(e.clientX - ini.x));
+    vel = vel * .6 + (ini.ux - e.clientX) * porPx() * .4; ini.ux = e.clientX;
+    if (ini.mov > 6) { if (metaV) voltea(false); meta = ini.m + (ini.x - e.clientX) * porPx(); datos(); }
+  });
+  const suelta = e => {
+    if (!ini) return;
+    cv.classList.remove('toma');
+    if (ini.mov > 6) { meta = Math.round(meta + Math.max(-3, Math.min(3, vel * 9))); datos(); }
+    else if (e.type === 'pointerup') {
+      const b = cv.getBoundingClientRect(), r = new T.Raycaster();
+      r.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), cam);
+      const x = r.intersectObjects(prendas.flatMap(p => [p.f, p.e]))[0];
+      if (x) {
+        let d = x.object.userData.i - mod(meta);
+        if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+        d ? ve(Math.round(meta) + d) : voltea(!metaV);
+      }
+    }
+    ini = null;
+  };
+  cv.addEventListener('pointerup', suelta); cv.addEventListener('pointercancel', suelta);
+
+  let ant = performance.now(), pend = 0, vp = 0, visible = true;
+  const io = new IntersectionObserver(x => { visible = x[0].isIntersecting; }); io.observe(cv);
+  $('aviso').remove();
+  if (!quieto) giro = -2.5;                                    // entra girando
+  rd.setAnimationLoop(a => {
+    const dt = Math.min(.05, (a - ant) / 1000); ant = a;
+    if (!visible) return;
+    const g0 = giro;
+    giro = quieto ? meta : giro + (meta - giro) * (1 - Math.exp(-dt * 5));
+    vuelta = quieto ? metaV : vuelta + (metaV - vuelta) * (1 - Math.exp(-dt * 6));
+    const v = dt ? (giro - g0) / dt : 0;
+    vp += ((-v * .07 - pend) * 60 - vp * 5) * dt; pend += vp * dt;   // péndulo del gancho
+    if (quieto) pend = 0;
+    viento.value = Math.max(-1, Math.min(1, v * .3)); tiempo.value = quieto ? 0 : a / 1000;
+    rack.rotation.y = -giro * PASO;
+    prendas.forEach((p, i) => {
+      const s = quieto ? 0 : Math.sin(a / 1100 + i * 1.7) * .012;
+      p.cuelga.rotation.z = Math.max(-.3, Math.min(.3, pend)) + s;
+      p.cuelga.rotation.y = i === mod(meta) ? vuelta * Math.PI + (quieto ? 0 : Math.sin(a / 1500) * .16) : p.cuelga.rotation.y * Math.exp(-dt * 6);
+    });
+    polvo.rotation.y = a / 40000;
+    rd.render(es, cam);
+  });
+} catch (err) {                                               // sin 3D: fotos deslizables, la tienda sigue funcionando
+  console.error(err);
+  $('aviso')?.remove(); $('c').remove(); $('vol').remove();
+  const l = document.createElement('div'); l.id = 'lista';
+  J.forEach(j => { const i = new Image(); i.src = j.frente.img; i.alt = j.nombre; l.append(i); });
+  document.querySelector('main').prepend(l);
+  const va = ve;
+  const io = new IntersectionObserver(x => x.forEach(e => e.isIntersecting && va([...l.children].indexOf(e.target))), { root: l, threshold: .7 });
+  [...l.children].forEach(i => io.observe(i));
+  $('ant').onclick = () => l.children[mod(meta - 1)].scrollIntoView({ inline: 'center', block: 'nearest' });
+  $('sig').onclick = () => l.children[mod(meta + 1)].scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+</script>
+</body>
+</html>

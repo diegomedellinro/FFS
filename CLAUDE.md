@@ -72,6 +72,9 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `pausa.py`: reto **"Solo el 1% lo pausa en el momento exacto"** (Barcelona visitante, 25 dic 2026). La jersey cortada solo se arma en 5 de 500
   cuadros (1 % real) y ahí sale "¡Eres del 1%!"; 3 niveles y CTA de comentar el nivel. Para otra jersey: cambiar el recorte en `jersey()`.
   En la voz, "la jersey esté completa" sale mal: decir "cuando esté completa". El dueño lo publicó en Instagram y Facebook el 25 dic 2026.
+- `web/perchero3d/` (fuera de ads/): **perchero 3D giratorio** para el sitio web (25 dic 2026, idea de un post que mandó el dueño): 10 jerseys con
+  frente, espalda y relieve; `index.html` (three.js) + `jerseys.js` (lo genera `preparar.py` con las fotos de la tienda). Es una muestra:
+  no está instalado en Shopify, falta que el dueño lo apruebe.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
