@@ -34,6 +34,14 @@ GOLD = (233, 190, 72)
 
 # (modo, pose, voz, subtítulo, gráfico)   modo: "full" = Frenzy completo, "pip" = gráfico + Frenzy en recuadro
 EPIS = {
+    # Prueba del estilo "póster en movimiento" (video en poster.py). 3x2 automático hasta el 25 ene 2027.
+    "poster3x2": [
+        ("full", "saluda", "Una, es para ti.", "", ""),
+        ("full", "guino", "Otra, para tu papá.", "", ""),
+        ("full", "piensa", "¿Y la tercera?", "", ""),
+        ("full", "sorpresa", "¡La tercera es gratis!", "", ""),
+        ("full", "saluda", "Llevas tres, y pagas dos.", "", ""),
+    ],
     # Anuncio pagado (video en pauta3x2.py). 3x2 y 5x3 automaticos en Shopify hasta el 25 ene 2027; todas las jerseys a $800:
     # 3 = $1,600 ($533 c/u). Envio gratis a Mexico. En pauta se dice "toca el boton", no "link en mi perfil".
     "pauta3x2": [

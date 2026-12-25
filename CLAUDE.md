@@ -65,6 +65,10 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   grabados por el dueño; nada bajado de TikTok (derechos).
 - **Ritmo** (el dueño lo pidió el 24 dic 2026): transiciones con sonido bajo y videos menos rápidos. `kinetic.SFX_VOL` y
   `kinetic.SUAVE` ya vienen suaves; pocas tomas (unas 14 en 28 s) y medio segundo de aire entre frases.
+- `poster.py` + `poster3x2.py`: estilo **"póster en movimiento"** (25 dic 2026, técnica de un reel que mandó el dueño): carteles crema,
+  negro y rojo, recorte de la jersey sobre un círculo, texto fino + negrita palabra por palabra (`InterTight.ttf`), barridos y un
+  círculo que crece. La jersey entra en blanco y negro y se pinta de color en la palabra clave. Es una prueba: falta que el
+  dueño la apruebe. Revisión: `python3 poster3x2.py --hoja 1,2,3`; música con `musicar.py poster3x2`.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
