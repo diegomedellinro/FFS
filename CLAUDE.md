@@ -69,6 +69,9 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   negro y rojo, recorte de la jersey sobre un círculo, texto fino + negrita palabra por palabra (`InterTight.ttf`), barridos y un
   círculo que crece. La jersey entra en blanco y negro y se pinta de color en la palabra clave. El dueño publicó la prueba 3x2 en Instagram y Facebook
   el 25 dic 2026. Revisión: `python3 poster3x2.py --hoja 1,2,3`; música con `musicar.py poster3x2`.
+- `pausa.py`: reto **"Solo el 1% lo pausa en el momento exacto"** (Barcelona visitante, 25 dic 2026). La jersey cortada solo se arma en 5 de 500
+  cuadros (1 % real) y ahí sale "¡Eres del 1%!"; 3 niveles y CTA de comentar el nivel. Para otra jersey: cambiar el recorte en `jersey()`.
+  En la voz, "la jersey esté completa" sale mal: decir "cuando esté completa". Pendiente de que el dueño lo apruebe.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
