@@ -38,7 +38,7 @@ EPIS = {
     # Reto de pausar (video en pausa.py): la jersey solo sale completa 5 de 500 cuadros = 1 %
     "pausa": [
         ("full", "sorpresa", "Solo el uno por ciento lo pausa en el momento exacto.", "", ""),
-        ("full", "saluda", "Nivel uno. ¡Pausa cuando la jersey esté completa!", "", ""),
+        ("full", "saluda", "Nivel uno. ¡Pausa cuando esté completa!", "", ""),
         ("full", "guino", "Nivel dos. ¡Ahora va más rápido!", "", ""),
         ("full", "sorpresa", "Nivel tres. ¡Este es para leyendas!", "", ""),
         ("full", "piensa", "¿En qué nivel te quedaste? ¡Comenta!", "", ""),

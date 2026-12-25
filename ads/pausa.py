@@ -18,7 +18,7 @@ W, H, FPS = M.W, M.H, M.FPS
 V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + "pausa/"
 N = 500                                     # cuadros totales
 FIN = N / FPS
-ST = (.15, 3.0, 6.75, 10.45, 14.0)          # inicio de cada frase
+ST = (.15, 3.4, 6.85, 10.5, 14.05)          # inicio de cada frase
 CX, CY, JW = 540, 960, 780
 ORO = (250, 190, 62)
 # (primer cuadro, cuadros en los que sale completa, fondo, texto)
@@ -133,7 +133,7 @@ def capa(i, k, env):
         texto(c, "¿En qué nivel", 335, 92, 300, ink, al=u)
         texto(c, "te quedaste?", 455, 138, 800, M.ROJO, al=u)
     # Frenzy
-    pose = ("sorpresa" if t < 2.9 else "saluda", "guino", "sorpresa", "piensa")[i]
+    pose = ("sorpresa" if t < 3.25 else "saluda", "guino", "sorpresa", "piensa")[i]
     o = float(env[k]) if k < len(env) else 0
     K.blit(c, K.frenzy_sprite(pose, o, k), 235, 1640 + 5 * np.sin(t * 5.2) * (.3 + o), .46, 0, 1)
     if win:
