@@ -35,7 +35,8 @@ a.ir:hover{background:#f5332e}
 #promo{margin:14px 0 0;font-size:15px;color:var(--suave)}
 #aviso{position:absolute;inset:45% 16px auto;text-align:center;font-weight:600}
 #lista{position:absolute;inset:130px 0 250px;display:flex;gap:16px;overflow-x:auto;padding-inline:16px;scroll-snap-type:x mandatory}
-#lista img{height:100%;max-height:420px;scroll-snap-align:center}
+#lista img{flex:0 0 min(82vw,440px);width:min(82vw,440px);height:100%;object-fit:contain;scroll-snap-align:center}
+#sig.solo{grid-column:3}
 @media(max-width:520px){nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px}nav a.ir{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
@@ -76,7 +77,7 @@ function datos() {
   $('ir').href = j.url;
   $('ir').setAttribute('aria-label', 'La quiero: ' + j.nombre + ', abre su página en la tienda');
 }
-function voltea(si) { metaV = si ? 1 : 0; $('vol').textContent = si ? 'Ver frente' : 'Ver espalda'; }
+function voltea(si) { metaV = si ? 1 : 0; const b = $('vol'); if (b) b.textContent = si ? 'Ver frente' : 'Ver espalda'; }
 function ve(i) { if (mod(i) !== mod(meta)) voltea(false); meta = i; datos(); }
 $('ant').onclick = () => ve(Math.round(meta) - 1);
 $('sig').onclick = () => ve(Math.round(meta) + 1);
@@ -230,7 +231,7 @@ try {
   });
 } catch (err) {                                               // sin 3D: fotos deslizables, la tienda sigue funcionando
   console.error(err);
-  $('aviso')?.remove(); $('c').remove(); $('vol').remove();
+  $('aviso')?.remove(); $('c').remove(); $('vol').remove(); $('sig').classList.add('solo');
   const l = document.createElement('div'); l.id = 'lista';
   J.forEach(j => { const i = new Image(); i.src = j.frente.img; i.alt = j.nombre; l.append(i); });
   document.querySelector('main').prepend(l);
