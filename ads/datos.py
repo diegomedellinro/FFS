@@ -35,6 +35,14 @@ GOLD = (233, 190, 72)
 # (modo, pose, voz, subtítulo, gráfico)   modo: "full" = Frenzy completo, "pip" = gráfico + Frenzy en recuadro
 EPIS = {
     # Prueba del estilo "póster en movimiento" (video en poster.py). 3x2 automático hasta el 25 ene 2027.
+    # Reto de pausar (video en pausa.py): la jersey solo sale completa 5 de 500 cuadros = 1 %
+    "pausa": [
+        ("full", "sorpresa", "Solo el uno por ciento lo pausa en el momento exacto.", "", ""),
+        ("full", "saluda", "Nivel uno. ¡Pausa cuando la jersey esté completa!", "", ""),
+        ("full", "guino", "Nivel dos. ¡Ahora va más rápido!", "", ""),
+        ("full", "sorpresa", "Nivel tres. ¡Este es para leyendas!", "", ""),
+        ("full", "piensa", "¿En qué nivel te quedaste? ¡Comenta!", "", ""),
+    ],
     "poster3x2": [
         ("full", "saluda", "Una, es para ti.", "", ""),
         ("full", "guino", "Otra, para tu papá.", "", ""),
