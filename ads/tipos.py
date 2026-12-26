@@ -20,12 +20,12 @@ import frenzy as fz
 V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + "tipos/"
 VOZ = ["Todos tenemos un amigo como el número cuatro.", "Número uno: el que solo aparece en la final.",
        "Número dos: el que le grita a la tele, como si lo oyeran.", "Número tres: el que siempre dice, ¡esa hasta yo la metía!",
-       "Número cuatro: el que jura que ya no le va a su equipo.", "¿Y el domingo? ¡Ya trae la jersey puesta!",
+       "Número cuatro: el que jura que ya no le va a su equipo.", "¿Y el domingo? ¡Llega con la jersey puesta!",
        "Número cinco: el que tiene más jerseys que calcetines. ¡Ese soy yo!",
        "¿Y tú cuál eres? Comenta tu número, y etiqueta a tu amigo el cuatro."]
-P = [dict(amigo=.9, num=1.6), dict(el=1.0, final=2.2), dict(el=1.0, tele=2.0, como=2.6), dict(el=1.0, esa=2.2, metia=3.0),
-     dict(el=1.0, jura=1.6, ya=2.0), dict(ya=1.2, jersey=1.8), dict(el=1.0, calc=2.6, ese=3.4),
-     dict(comenta=1.3, etiqueta=2.6, cuatro=3.6)]
+P = [dict(amigo=.82, num=1.46), dict(el=1.06, final=1.95), dict(el=1.03, tele=1.75, como=1.98), dict(el=1.02, esa=2.12, metia=2.75),
+     dict(el=1.2, jura=1.5, ya=1.88), dict(ya=1.2, jersey=1.74), dict(el=1.18, calc=2.2, ese=2.9),
+     dict(comenta=1.3, etiqueta=2.46, cuatro=3.4)]
 ROJO, ORO, VERDE, GRIS = (226, 26, 40), (255, 208, 60), (60, 200, 100), (150, 146, 152)
 OUT = "out/tipos/tipos-de-aficionados-frenzy.mp4"
 
@@ -158,11 +158,11 @@ def lista(marca4):
 
 def escenas():
     wavs = [V + f"l{i}.wav" for i in range(8)]
-    gap = (.35, .3, .35, .4, .25, .45, .45)
+    gap = (.45, .95, .9, .8, .45, .75, .6)            # aire para leer cada tarjeta
     ST = [.12]
     for i, g in enumerate(gap):
         ST.append(round(ST[-1] + dur(i) + g, 2))
-    fin = ST[7] + dur(7) + 1.5
+    fin = ST[7] + dur(7) + 1.9
     env = np.zeros(int(fin * FPS) + 2, np.float32)
     for t0, w in zip(ST, wavs):
         e = fz.envelope(w, FPS)
@@ -213,10 +213,10 @@ def escenas():
         numero(3, "piensa", "napoli", ("mex_gold", "rm1415_third"), p(3, "el")),
         dict(t0=p(3, "el"), t1=E - .1, pose="guino", ver="napoli", **chico, els=[
             El(cinta("el que siempre dice", 88), 540, 140, p(3, "el"), t1=p(3, "esa") - .02, frm=U, **lento),
-            El(porteria(), 540, 790, p(3, "el") + .05, frm=L, **lento),
+            El(porteria(), 540, 835, p(3, "el") + .05, frm=L, **lento),
             El(BIG("¡ESA HASTA YO", 220, sy=1.05), 540, 215, p(3, "esa"), **top),
-            El(BIG("LA METÍA!", 250, gold=True, sy=1.0), 540, 430, p(3, "metia") - .1, **top),
-            El(balon(), 905, 575, p(3, "el") + .5, frm=(-560, 720), rot0=300, s0=1.7, dur=.7, depth=0, float_=5)]),
+            El(BIG("LA METÍA!", 250, gold=True, sy=1.0), 540, 415, p(3, "metia") - .1, **top),
+            El(balon(), 890, 640, p(3, "el") + .5, frm=(-560, 720), rot0=300, s0=1.7, dur=.7, depth=0, float_=5)]),
         numero(4, "piensa", "barcelona", ("chivas_away26", "america110"), p(4, "el")),
         dict(t0=p(4, "el"), t1=G - .1, pose="piensa", ver="barcelona", **chico, els=[
             El(cinta("el que jura que", 88), 540, 140, p(4, "el"), frm=U, **lento),
@@ -227,7 +227,7 @@ def escenas():
         dict(t0=G - .1, t1=p(5, "ya"), pose="piensa", ver="barcelona", dy=140, cam=[(G - .1, 1.05, 540, 940), (p(5, "ya"), 1.2, 540, 900)], els=[
             El(BIG("¿Y EL DOMINGO?", 260, sy=1.2), 540, 330, G, **top)]),
         dict(t0=p(5, "ya"), t1=I - .1, pose="saluda", ver="barcelona", dy=140, cam=[(p(5, "ya"), 1.0, 540, 960), (I, 1.04, 540, 960)], els=[
-            El(cinta("¡ya trae la", 100), 540, 110, p(5, "ya"), frm=U, **lento),
+            El(cinta("¡llega con la", 100), 540, 110, p(5, "ya"), frm=U, **lento),
             El(BIG("JERSEY", 370, gold=True, sy=1.15), 540, 440, p(5, "jersey") - .08, **atras),
             El(BIG("PUESTA!", 330, sy=1.0), 540, 1620, p(5, "jersey") + .25, **low)]),
         dict(t0=I - .1, t1=p(6, "ese"), pose=None, bg=fondo, cam=[(0, 1, 540, 960)], els=[
