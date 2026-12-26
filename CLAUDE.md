@@ -80,6 +80,9 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `tipos.py`: reel **"5 tipos de aficionado"** con Frenzy (26 dic 2026, humor de aficionado, lo más compartido del estudio): promete al #4 en el
   gancho, cada tipo trae su dibujo propio y dos jerseys, y cierra con "comenta tu número y etiqueta a tu amigo el #4". Sirve para más partes
   (cambiar tipos y jerseys). En la voz, "ya trae la jersey" sale mal: decir "llega con la jersey puesta". El dueño lo mandó publicar en Instagram y Facebook el 26 dic 2026.
+- `rosa.py`: jersey concepto rosa del Barcelona 25/26 con Frenzy sobre un video que mandó el dueño (26 dic 2026). Guion de intriga ("no la vas a
+  ver en la cancha" -> ¿por qué? -> detalles -> ¿te la pondrías?). Sobre jersey rosa el texto rojo se pierde: usar blanco (`BLA`) y dorado.
+  Generar la voz en un solo proceso: dos a la vez con 4 hilos se frenan entre sí.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.

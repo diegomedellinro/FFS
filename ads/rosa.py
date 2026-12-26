@@ -27,8 +27,8 @@ VOZ = ["¡Esta jersey no la vas a ver en la cancha!", "¿Por qué? Porque es un 
        "Mira las mangas: el rosa se va haciendo blanco.", "¿Y estas líneas? Se cruzan, y parecen una red.",
        "¿Y el escudo? ¡También se pintó de rosa!", "Y atrás, le ponemos tu nombre y tu número, sin costo.",
        "¿Tú te la pondrías? Comenta, sí o no.", "Ya está en la tienda. El link está en mi perfil."]
-P = [dict(no=.6, cancha=1.6), dict(porque=.9, concepto=1.4), dict(rosa=1.2, blanco=2.2), dict(cruzan=1.2, red=2.2),
-     dict(tambien=1.0, rosa=1.8), dict(nombre=1.2, costo=2.8), dict(comenta=1.2, si=1.8), dict(link=1.4, perfil=2.3)]
+P = [dict(no=.78, cancha=1.68), dict(porque=.95, concepto=1.46), dict(rosa=1.1, blanco=1.8), dict(cruzan=1.5, red=2.6),
+     dict(tambien=1.4, rosa=2.1), dict(nombre=1.38, costo=2.05), dict(comenta=1.55, si=1.87), dict(link=1.3, perfil=2.0)]
 W, H, N = K.W, K.H, 590
 y_ = np.linspace(0, 1, H)
 SH = (1 - .55 * np.clip(1 - y_ / .26, 0, 1) ** .8 - .72 * np.clip((y_ - .60) / .30, 0, 1))[:, None, None]
@@ -56,11 +56,11 @@ def toma(t0, t1, a, b, k0, k1):
 
 def escenas():
     wavs = [V + f"l{i}.wav" for i in range(8)]
-    gap = (.45, .5, .5, .5, .5, .5, .55)
+    gap = (.6, .75, .7, .75, .75, .7, .9)
     ST = [.1]
     for i, g in enumerate(gap):
         ST.append(round(ST[-1] + dur(i) + g, 2))
-    fin = ST[7] + dur(7) + 1.4
+    fin = ST[7] + dur(7) + 1.9
     env = np.zeros(int(fin * FPS) + 2, np.float32)
     for t0, w in zip(ST, wavs):
         e = fz.envelope(w, FPS)
@@ -85,7 +85,7 @@ def escenas():
     shots = [
         sh(0, B - g, "sorpresa", 5.45, 7.35, (1.25, .52, .26), (1.5, .52, .30), [
             El(cinta("esta jersey", 96), 540, 130, -1, depth=0),
-            El(BLA("NO LA VERÁS", 260, sy=1.15), 540, 330, p(0, "no") - .1, **top),
+            El(BLA("NO LA VERÁS", 260, sy=1.15), 540, 330, .3, **top),
             El(BIG("EN LA CANCHA", 260, gold=True, sy=1.0), 540, 1720, p(0, "cancha") - .1, **low)]),
         sh(B - g, p(1, "concepto") - .1, "piensa", 1.3, 2.4, (1.0, .5, .42), (1.15, .5, .42), [
             El(BLA("¿POR QUÉ?", 330, sy=1.0), 540, 250, B, **top)]),
