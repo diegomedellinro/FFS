@@ -52,8 +52,8 @@
     {%- endif %}
   </footer>
   {%- assign lista = 'barcelona-away-edition-man-player-jersey-26-27,argentina-2006-home-retro-jersey-messi,ac-milan-06-07-home-retro-jersey-kaka,real-madrid-away-mens-jersey-26-27,club-america-home-110th-anniversary-mens-jersey,france-1998-home-retro-jersey-zidane,real-madrid-third-mens-fan-jersey-26-27,mexico-third-gold-edition-mens-jersey-2025,napoli-home-mens-jersey-26-27,chivas-guadalajara-away-mens-jersey-26-27' | split: ',' -%}
-  <script type="application/json" class="p3d-datos">{ {%- for h in lista -%}{%- assign p = all_products[h] -%}
-    {{ h | json }}: { "hay": {{ p.available | default: false | json }}, "precio": {{ p.price | money_with_currency | strip_html | json }}, "url": {{ p.url | json }} }{%- unless forloop.last -%},{%- endunless -%}
+  <script type="application/json" class="p3d-datos">{ {%- for h in lista -%}{%- assign p = all_products[h] -%}{%- assign foto = 'perchero3d-' | append: forloop.index0 -%}
+    {{ h | json }}: { "hay": {{ p.available | default: false | json }}, "precio": {{ p.price | money_with_currency | strip_html | json }}, "url": {{ p.url | json }}, "frente": {{ foto | append: "-frente.webp" | file_url | json }}, "espalda": {{ foto | append: "-espalda.webp" | file_url | json }} }{%- unless forloop.last -%},{%- endunless -%}
   {%- endfor -%} }</script>
 </div>
 <script type="module">
@@ -147,7 +147,7 @@ try {
     return new T.Mesh(g, m);
   }
   const prendas = await Promise.all(J.map(async (j, i) => {
-    const [f, e] = await Promise.all([tela(j.frente), tela(j.espalda)]);
+    const [f, e] = await Promise.all([tela({ ...j.frente, img: TIENDA[clave(j)].frente }), tela({ ...j.espalda, img: TIENDA[clave(j)].espalda })]);
     e.rotation.y = Math.PI;
     const brazo = new T.Group(), cuelga = new T.Group(), ropa = new T.Group();
     brazo.rotation.y = i * PASO;
@@ -238,7 +238,7 @@ try {
   console.error(err);
   $('aviso')?.remove(); $('c').remove(); $('vol').remove(); $('sig').classList.add('solo');
   const l = document.createElement('div'); l.id = 'p3d-lista';
-  J.forEach(j => { const i = new Image(); i.src = j.frente.img; i.alt = j.nombre; l.append(i); });
+  J.forEach(j => { const i = new Image(); i.src = TIENDA[clave(j)].frente; i.alt = j.nombre; l.append(i); });
   raiz.prepend(l);
   const va = ve;
   const io = new IntersectionObserver(x => x.forEach(e => e.isIntersecting && va([...l.children].indexOf(e.target))), { root: l, threshold: .7 });

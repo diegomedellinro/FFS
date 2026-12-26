@@ -1,6 +1,6 @@
 """Genera shopify/perchero-3d.liquid (sección del tema) a partir de index.html. Uso: python3 seccion.py
-En Shopify van dos archivos: sections/perchero-3d.liquid y assets/perchero3d-jerseys.js (copia de jerseys.js)."""
-import json, os, re, shutil
+En Shopify van: sections/perchero-3d.liquid, assets/perchero3d-jerseys.js (nombres y relieve) y las fotos de shopify/img en Contenido > Archivos."""
+import base64, json, os, re
 AQUI = os.path.dirname(os.path.abspath(__file__))
 os.chdir(AQUI)
 s = open('index.html').read()
@@ -59,6 +59,8 @@ js = cambia(js, "document.querySelector(", "raiz.querySelector(", 0)
 js = cambia(js, "l.id = 'lista'", "l.id = 'p3d-lista'")
 js = cambia(js, "const J = window.JERSEYS,", "const J = window.JERSEYS.filter(j => TIENDA[clave(j)]?.hay),")
 js = cambia(js, "$('det').firstChild.textContent = j.detalle + ' · ';", "$('det').firstChild.textContent = j.detalle + ' · ';\n  $('det').querySelector('b').textContent = TIENDA[clave(j)].precio;")
+js = cambia(js, "tela(j.frente), tela(j.espalda)", "tela({ ...j.frente, img: TIENDA[clave(j)].frente }), tela({ ...j.espalda, img: TIENDA[clave(j)].espalda })")
+js = cambia(js, "i.src = j.frente.img", "i.src = TIENDA[clave(j)].frente")
 js = cambia(js, "$('ir').href = j.url;", "$('ir').href = TIENDA[clave(j)].url;")
 js = cambia(js, "'La quiero: ' + j.nombre + ', abre su página en la tienda'", "$('ir').textContent.trim() + ': ' + j.nombre")
 js = '''const raiz = document.getElementById('p3d-{{ section.id }}');
@@ -75,6 +77,10 @@ html = cambia(html, 'con diez jerseys', 'con jerseys')
 
 J = json.loads(open('jerseys.js').read().split('=', 1)[1].rstrip().rstrip(';'))
 handles = [j['url'].split('/')[-1] for j in J]
+os.makedirs('shopify/img', exist_ok=True)
+for i, j in enumerate(J):                                     # las fotos van sueltas para que el navegador las guarde
+    for lado in ('frente', 'espalda'):
+        open(f'shopify/img/perchero3d-{i}-{lado}.webp', 'wb').write(base64.b64decode(j[lado].pop('img').split(',', 1)[1]))
 esquema = {"name": "Perchero 3D", "tag": "section", "settings": [
   {"type": "text", "id": "titulo", "label": "Título", "default": "Gira el perchero y elige tu jersey"},
   {"type": "text", "id": "subtitulo", "label": "Texto bajo el título", "default": "Arrastra y toca la que te guste."},
@@ -89,8 +95,8 @@ sal = f'''{{%- comment -%}} Perchero 3D de jerseys. Necesita assets/perchero3d-j
 </style>
 <div class="p3d" id="p3d-{{{{ section.id }}}}">
 {html}  {{%- assign lista = '{",".join(handles)}' | split: ',' -%}}
-  <script type="application/json" class="p3d-datos">{{ {{%- for h in lista -%}}{{%- assign p = all_products[h] -%}}
-    {{{{ h | json }}}}: {{ "hay": {{{{ p.available | default: false | json }}}}, "precio": {{{{ p.price | money_with_currency | strip_html | json }}}}, "url": {{{{ p.url | json }}}} }}{{%- unless forloop.last -%}},{{%- endunless -%}}
+  <script type="application/json" class="p3d-datos">{{ {{%- for h in lista -%}}{{%- assign p = all_products[h] -%}}{{%- assign foto = 'perchero3d-' | append: forloop.index0 -%}}
+    {{{{ h | json }}}}: {{ "hay": {{{{ p.available | default: false | json }}}}, "precio": {{{{ p.price | money_with_currency | strip_html | json }}}}, "url": {{{{ p.url | json }}}}, "frente": {{{{ foto | append: "-frente.webp" | file_url | json }}}}, "espalda": {{{{ foto | append: "-espalda.webp" | file_url | json }}}} }}{{%- unless forloop.last -%}},{{%- endunless -%}}
   {{%- endfor -%}} }}</script>
 </div>
 <script type="module">
@@ -101,5 +107,5 @@ sal = f'''{{%- comment -%}} Perchero 3D de jerseys. Necesita assets/perchero3d-j
 '''
 os.makedirs('shopify', exist_ok=True)
 open('shopify/perchero-3d.liquid', 'w').write(sal)
-shutil.copy('jerseys.js', 'shopify/perchero3d-jerseys.js')
+open('shopify/perchero3d-jerseys.js', 'w').write('window.JERSEYS=' + json.dumps(J, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print(len(sal), handles)
