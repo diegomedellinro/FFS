@@ -34,7 +34,7 @@ a.ir:hover{background:#f5332e}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 #promo{margin:14px 0 0;font-size:15px;color:var(--suave)}
 #aviso{position:absolute;inset:45% 16px auto;text-align:center;font-weight:600}
-#lista{position:absolute;inset:130px 0 250px;display:flex;gap:16px;overflow-x:auto;padding-inline:16px;scroll-snap-type:x mandatory}
+#lista{position:absolute;inset:130px 0 250px;display:flex;gap:16px;overflow-x:auto;padding-inline:calc(50% - min(41vw,220px));scroll-snap-type:x mandatory}
 #lista img{flex:0 0 min(82vw,440px);width:min(82vw,440px);height:100%;object-fit:contain;scroll-snap-align:center}
 #sig.solo{grid-column:3}
 @media(max-width:520px){nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px}nav a.ir{grid-column:1/-1;grid-row:2}}
@@ -235,9 +235,10 @@ try {
   const l = document.createElement('div'); l.id = 'lista';
   J.forEach(j => { const i = new Image(); i.src = j.frente.img; i.alt = j.nombre; l.append(i); });
   document.querySelector('main').prepend(l);
-  const va = ve;
-  const io = new IntersectionObserver(x => x.forEach(e => e.isIntersecting && va([...l.children].indexOf(e.target))), { root: l, threshold: .7 });
-  [...l.children].forEach(i => io.observe(i));
+  l.onscroll = () => {                                         // el nombre sigue a la foto que está al centro
+    const m = l.getBoundingClientRect().left + l.clientWidth / 2, lejos = i => { const b = i.getBoundingClientRect(); return Math.abs(b.left + b.width / 2 - m); };
+    ve([...l.children].reduce((x, i, n, t) => lejos(i) < lejos(t[x]) ? n : x, 0));
+  };
   $('ant').onclick = () => l.children[mod(meta - 1)].scrollIntoView({ inline: 'center', block: 'nearest' });
   $('sig').onclick = () => l.children[mod(meta + 1)].scrollIntoView({ inline: 'center', block: 'nearest' });
 }

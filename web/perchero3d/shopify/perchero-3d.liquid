@@ -1,4 +1,35 @@
-{%- comment -%} Perchero 3D de jerseys. Necesita assets/perchero3d-jerseys.js. Lo genera web/perchero3d/seccion.py {%- endcomment -%}
+{%- comment -%} Perchero 3D de jerseys. Usa las fotos perchero3d-N-frente/espalda.webp de Archivos. Lo genera web/perchero3d/seccion.py {%- endcomment -%}
+{%- liquid
+  assign ingles = false
+  if request.locale.iso_code == 'en'
+    assign ingles = true
+  endif
+  if ingles == false
+    assign t_titulo = section.settings.titulo
+    assign t_subtitulo = section.settings.subtitulo
+    assign t_boton = section.settings.boton
+    assign t_promo = section.settings.promo
+    assign t_canvas = 'Perchero giratorio con jerseys. Usa las flechas para cambiar de jersey.'
+    assign t_carga = 'Colgando las jerseys…'
+    assign t_nav = 'Controles del perchero'
+    assign t_ant = 'Jersey anterior'
+    assign t_sig = 'Jersey siguiente'
+    assign t_espalda = 'Ver espalda'
+    assign t_frente = 'Ver frente'
+  else
+    assign t_titulo = section.settings.titulo_en
+    assign t_subtitulo = section.settings.subtitulo_en
+    assign t_boton = section.settings.boton_en
+    assign t_promo = section.settings.promo_en
+    assign t_canvas = 'Rotating rack of jerseys. Use the arrow keys to change jersey.'
+    assign t_carga = 'Hanging the jerseys…'
+    assign t_nav = 'Rack controls'
+    assign t_ant = 'Previous jersey'
+    assign t_sig = 'Next jersey'
+    assign t_espalda = 'See back'
+    assign t_frente = 'See front'
+  endif
+-%}
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 .p3d *{box-sizing:border-box;min-width:0;letter-spacing:0}
@@ -25,30 +56,30 @@
 .p3d :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .p3d #p3d-promo{margin:14px 0 0;font-size:15px;color:var(--suave)}
 .p3d #p3d-aviso{position:absolute;inset:45% 16px auto;text-align:center;font-weight:600}
-.p3d #p3d-lista{position:absolute;inset:130px 0 250px;display:flex;gap:16px;overflow-x:auto;padding-inline:16px;scroll-snap-type:x mandatory}
+.p3d #p3d-lista{position:absolute;inset:130px 0 250px;display:flex;gap:16px;overflow-x:auto;padding-inline:calc(50% - min(41vw,220px));scroll-snap-type:x mandatory}
 .p3d #p3d-lista img{flex:0 0 min(82vw,440px);width:min(82vw,440px);height:100%;object-fit:contain;scroll-snap-align:center}
 .p3d #p3d-sig.solo{grid-column:3}
 @media(max-width:520px){.p3d nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px}.p3d nav a.ir{grid-column:1/-1;grid-row:2}}
 </style>
 <div class="p3d" id="p3d-{{ section.id }}">
-  <canvas id="p3d-c" tabindex="0" role="img" aria-label="Perchero giratorio con jerseys. Usa las flechas para cambiar de jersey."></canvas>
-  <p id="p3d-aviso" role="status">Colgando las jerseys…</p>
+  <canvas id="p3d-c" tabindex="0" role="img" aria-label="{{ t_canvas }}"></canvas>
+  <p id="p3d-aviso" role="status">{{ t_carga }}</p>
   <header>
-    <h2>{{ section.settings.titulo | escape }}</h2>
-    <p>{{ section.settings.subtitulo | escape }}</p>
+    <h2>{{ t_titulo | escape }}</h2>
+    <p>{{ t_subtitulo | escape }}</p>
   </header>
   <footer>
-    <div aria-live="polite"><h3 id="p3d-nom">Barcelona visitante</h3><p id="p3d-det">Temporada 26/27 · <b></b></p></div>
-    <nav aria-label="Controles del perchero">
-      <button class="fl" id="p3d-ant" aria-label="Jersey anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button id="p3d-vol">Ver espalda</button>
-      <a class="ir" id="p3d-ir" href="{{ routes.all_products_collection_url }}">{{ section.settings.boton | escape }}</a>
-      <button class="fl" id="p3d-sig" aria-label="Jersey siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div aria-live="polite"><h3 id="p3d-nom">&nbsp;</h3><p id="p3d-det">&nbsp;<b></b></p></div>
+    <nav aria-label="{{ t_nav }}">
+      <button class="fl" id="p3d-ant" aria-label="{{ t_ant }}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="p3d-vol">{{ t_espalda }}</button>
+      <a class="ir" id="p3d-ir" href="{{ routes.all_products_collection_url }}">{{ t_boton | escape }}</a>
+      <button class="fl" id="p3d-sig" aria-label="{{ t_sig }}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </nav>
     {%- assign hoy = 'now' | date: '%Y%m%d' | plus: 0 -%}
     {%- assign fin = section.settings.promo_fin | remove: '-' | plus: 0 -%}
     {%- if fin == 0 or hoy <= fin -%}
-    <p id="p3d-promo">{{ section.settings.promo | escape }}</p>
+    <p id="p3d-promo">{{ t_promo | escape }}</p>
     {%- endif %}
   </footer>
   {%- assign lista = 'barcelona-away-edition-man-player-jersey-26-27,argentina-2006-home-retro-jersey-messi,ac-milan-06-07-home-retro-jersey-kaka,real-madrid-away-mens-jersey-26-27,club-america-home-110th-anniversary-mens-jersey,france-1998-home-retro-jersey-zidane,real-madrid-third-mens-fan-jersey-26-27,mexico-third-gold-edition-mens-jersey-2025,napoli-home-mens-jersey-26-27,chivas-guadalajara-away-mens-jersey-26-27' | split: ',' -%}
@@ -63,10 +94,36 @@ await new Promise(ok => {                                    // espera a que el 
   const o = new IntersectionObserver(x => { if (x[0].isIntersecting) { o.disconnect(); ok(); } }, { rootMargin: '500px' });
   o.observe(raiz);
 });
-await new Promise((ok, no) => {
-  const e = document.createElement('script'); e.src = {{ 'perchero3d-jerseys.js' | asset_url | json }}; e.onload = ok; e.onerror = no; document.head.append(e);
-}).catch(e => { raiz.remove(); throw e; });                   // sin las fotos no se muestra un hueco
-const J = window.JERSEYS.filter(j => TIENDA[clave(j)]?.hay), N = J.length, PASO = Math.PI * 2 / N, $ = i => raiz.querySelector('#p3d-' + i);
+const EN = {"Barcelona visitante": "Barcelona Away", "Real Madrid visitante": "Real Madrid Away", "América 110 años": "América 110th Anniversary", "Francia 1998": "France 1998", "Real Madrid tercera": "Real Madrid Third", "México dorada": "Mexico Gold", "Napoli local": "Napoli Home", "Chivas visitante": "Chivas Away", "Temporada 26/27": "2026/27 season", "Edición de aniversario": "Anniversary edition", "Edición 2025": "2025 edition"};
+const tr = t => {{ ingles | json }} ? EN[t] || t : t;
+const JERSEYS = [
+  {"nombre": "Barcelona visitante", "detalle": "Temporada 26/27", "url": "https://footballfrenzyshop.store/products/barcelona-away-edition-man-player-jersey-26-27"},
+  {"nombre": "Argentina 2006", "detalle": "Retro, Messi 19", "url": "https://footballfrenzyshop.store/products/argentina-2006-home-retro-jersey-messi"},
+  {"nombre": "AC Milan 06/07", "detalle": "Retro, Kaká 22", "url": "https://footballfrenzyshop.store/products/ac-milan-06-07-home-retro-jersey-kaka"},
+  {"nombre": "Real Madrid visitante", "detalle": "Temporada 26/27", "url": "https://footballfrenzyshop.store/products/real-madrid-away-mens-jersey-26-27"},
+  {"nombre": "América 110 años", "detalle": "Edición de aniversario", "url": "https://footballfrenzyshop.store/products/club-america-home-110th-anniversary-mens-jersey"},
+  {"nombre": "Francia 1998", "detalle": "Retro, Zidane 10", "url": "https://footballfrenzyshop.store/products/france-1998-home-retro-jersey-zidane"},
+  {"nombre": "Real Madrid tercera", "detalle": "Temporada 26/27", "url": "https://footballfrenzyshop.store/products/real-madrid-third-mens-fan-jersey-26-27"},
+  {"nombre": "México dorada", "detalle": "Edición 2025", "url": "https://footballfrenzyshop.store/products/mexico-third-gold-edition-mens-jersey-2025"},
+  {"nombre": "Napoli local", "detalle": "Temporada 26/27", "url": "https://footballfrenzyshop.store/products/napoli-home-mens-jersey-26-27"},
+  {"nombre": "Chivas visitante", "detalle": "Temporada 26/27", "url": "https://footballfrenzyshop.store/products/chivas-guadalajara-away-mens-jersey-26-27"}];
+function relieve(img, G) {                                    // infla la tela según qué tan lejos está cada punto de la orilla
+  const H = 126, W = Math.round(H * img.width / img.height), k = 628 / H, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, W, H);
+  const a = x.getImageData(0, 0, W, H).data, d = new Float32Array(W * H), q = Math.SQRT2;
+  const v = (i, j) => i < 0 || j < 0 || i >= W || j >= H ? 0 : d[j * W + i];
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) d[j * W + i] = a[(j * W + i) * 4 + 3] > 128 ? Math.min(v(i - 1, j) + 1, v(i, j - 1) + 1, v(i - 1, j - 1) + q, v(i + 1, j - 1) + q) : 0;
+  for (let j = H - 1; j >= 0; j--) for (let i = W - 1; i >= 0; i--) d[j * W + i] = Math.min(v(i, j), v(i + 1, j) + 1, v(i, j + 1) + 1, v(i + 1, j + 1) + q, v(i - 1, j + 1) + q);
+  let z = d.map(n => { const t = 1 - Math.min(1, Math.max(0, n * k - 16) / 155); return Math.sqrt(1 - t * t); });
+  for (let n = 0; n < 2; n++) z = z.map((_, p) => {           // suaviza
+    const i = p % W, j = (p - i) / W; let s = 0;
+    for (let y = -1; y < 2; y++) for (let w = -1; w < 2; w++) s += z[Math.min(H - 1, Math.max(0, j + y)) * W + Math.min(W - 1, Math.max(0, i + w))];
+    return s / 9;
+  });
+  return (i, j) => z[Math.min(H - 1, Math.floor((j + .5) * H / G)) * W + Math.min(W - 1, Math.floor((i + .5) * W / G))];
+}
+const J = JERSEYS.filter(j => TIENDA[clave(j)]?.hay), N = J.length, PASO = Math.PI * 2 / N, $ = i => raiz.querySelector('#p3d-' + i);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let giro = 0, meta = 0, vuelta = 0, metaV = 0, act = -1;      // giro y meta se cuentan en jerseys, no en radianes
 const mod = i => ((Math.round(i) % N) + N) % N;
@@ -76,13 +133,13 @@ function datos() {
   if (i === act) return;
   act = i;
   const j = J[i];
-  $('nom').textContent = j.nombre;
-  $('det').firstChild.textContent = j.detalle + ' · ';
+  $('nom').textContent = tr(j.nombre);
+  $('det').firstChild.textContent = tr(j.detalle) + ' · ';
   $('det').querySelector('b').textContent = TIENDA[clave(j)].precio;
   $('ir').href = TIENDA[clave(j)].url;
-  $('ir').setAttribute('aria-label', $('ir').textContent.trim() + ': ' + j.nombre);
+  $('ir').setAttribute('aria-label', $('ir').textContent.trim() + ': ' + tr(j.nombre));
 }
-function voltea(si) { metaV = si ? 1 : 0; const b = $('vol'); if (b) b.textContent = si ? 'Ver frente' : 'Ver espalda'; }
+function voltea(si) { metaV = si ? 1 : 0; const b = $('vol'); if (b) b.textContent = si ? '{{ t_frente }}' : '{{ t_espalda }}'; }
 function ve(i) { if (mod(i) !== mod(meta)) voltea(false); meta = i; datos(); }
 $('ant').onclick = () => ve(Math.round(meta) - 1);
 $('sig').onclick = () => ve(Math.round(meta) + 1);
@@ -129,12 +186,11 @@ try {
   const gGancho = new T.TubeGeometry(new Gancho(), 48, .014, 8);
 
   const G = 40, viento = { value: 0 }, tiempo = { value: 0 }, carga = new T.TextureLoader();
-  const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  async function tela(l) {
-    const g = new T.PlaneGeometry(ALTO * l.r, ALTO, G - 1, G - 1), z = bytes(l.z), p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setZ(i, z[i] / 255 * .2 + .004);
+  async function tela(foto) {
+    const t = await carga.loadAsync(foto), r = t.image.width / t.image.height, z = relieve(t.image, G);
+    const g = new T.PlaneGeometry(ALTO * r, ALTO, G - 1, G - 1), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setZ(i, z(i % G, Math.floor(i / G)) * .2 + .004);
     g.computeVertexNormals();
-    const t = await carga.loadAsync(l.img);
     t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
     const m = new T.MeshStandardMaterial({ map: t, roughness: .82, alphaTest: .5, alphaToCoverage: true });
     m.onBeforeCompile = s => {                                // la parte de abajo se retrasa al girar
@@ -147,7 +203,7 @@ try {
     return new T.Mesh(g, m);
   }
   const prendas = await Promise.all(J.map(async (j, i) => {
-    const [f, e] = await Promise.all([tela({ ...j.frente, img: TIENDA[clave(j)].frente }), tela({ ...j.espalda, img: TIENDA[clave(j)].espalda })]);
+    const [f, e] = await Promise.all([tela(TIENDA[clave(j)].frente), tela(TIENDA[clave(j)].espalda)]);
     e.rotation.y = Math.PI;
     const brazo = new T.Group(), cuelga = new T.Group(), ropa = new T.Group();
     brazo.rotation.y = i * PASO;
@@ -238,11 +294,12 @@ try {
   console.error(err);
   $('aviso')?.remove(); $('c').remove(); $('vol').remove(); $('sig').classList.add('solo');
   const l = document.createElement('div'); l.id = 'p3d-lista';
-  J.forEach(j => { const i = new Image(); i.src = TIENDA[clave(j)].frente; i.alt = j.nombre; l.append(i); });
+  J.forEach(j => { const i = new Image(); i.src = TIENDA[clave(j)].frente; i.alt = tr(j.nombre); l.append(i); });
   raiz.prepend(l);
-  const va = ve;
-  const io = new IntersectionObserver(x => x.forEach(e => e.isIntersecting && va([...l.children].indexOf(e.target))), { root: l, threshold: .7 });
-  [...l.children].forEach(i => io.observe(i));
+  l.onscroll = () => {                                         // el nombre sigue a la foto que está al centro
+    const m = l.getBoundingClientRect().left + l.clientWidth / 2, lejos = i => { const b = i.getBoundingClientRect(); return Math.abs(b.left + b.width / 2 - m); };
+    ve([...l.children].reduce((x, i, n, t) => lejos(i) < lejos(t[x]) ? n : x, 0));
+  };
   $('ant').onclick = () => l.children[mod(meta - 1)].scrollIntoView({ inline: 'center', block: 'nearest' });
   $('sig').onclick = () => l.children[mod(meta + 1)].scrollIntoView({ inline: 'center', block: 'nearest' });
 }
@@ -282,6 +339,30 @@ try {
       "label": "Último día de la promoción (AAAA-MM-DD)",
       "info": "Después de ese día el texto se quita solo.",
       "default": "2027-01-25"
+    },
+    {
+      "type": "text",
+      "id": "titulo_en",
+      "label": "Título (inglés)",
+      "default": "Spin the rack, pick your jersey"
+    },
+    {
+      "type": "text",
+      "id": "subtitulo_en",
+      "label": "Texto bajo el título (inglés)",
+      "default": "Drag and tap the one you like."
+    },
+    {
+      "type": "text",
+      "id": "boton_en",
+      "label": "Botón para ver la jersey (inglés)",
+      "default": "I want it"
+    },
+    {
+      "type": "text",
+      "id": "promo_en",
+      "label": "Texto de la promoción (inglés)",
+      "default": "Get 3 jerseys, pay for 2. Ends January 25."
     }
   ],
   "presets": [

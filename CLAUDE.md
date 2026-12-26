@@ -74,8 +74,9 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   En la voz, "la jersey esté completa" sale mal: decir "cuando esté completa". El dueño lo publicó en Instagram y Facebook el 25 dic 2026.
 - `web/perchero3d/` (fuera de ads/): **perchero 3D giratorio** para el sitio web (25 dic 2026, idea de un post que mandó el dueño): 10 jerseys con
   frente, espalda y relieve; `index.html` (three.js) + `jerseys.js` (lo genera `preparar.py` con las fotos de la tienda). El dueño lo
-  aprobó el 25 dic 2026. `seccion.py` genera la sección para Shopify (`shopify/`: `perchero-3d.liquid` y `perchero3d-jerseys.js`, que va en assets);
-  precio y disponibilidad salen de la tienda. Todavía no está instalado: la conexión de Shopify no tiene permiso para editar temas.
+  aprobó el 25 dic 2026. `seccion.py` genera `shopify/perchero-3d.liquid` (español e inglés; precio y
+  disponibilidad salen de la tienda) y las fotos sueltas `shopify/img/`, que ya están en Archivos de Shopify. Guardado el 25 dic 2026 en el tema
+  "Dawn - Black Friday diseno (draft)", debajo del video de portada; falta que el dueño diga que sí a publicarlo.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
