@@ -79,7 +79,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   "Dawn - Black Friday diseno (draft)", debajo del video de portada; falta que el dueño diga que sí a publicarlo.
 - `tipos.py`: reel **"5 tipos de aficionado"** con Frenzy (26 dic 2026, humor de aficionado, lo más compartido del estudio): promete al #4 en el
   gancho, cada tipo trae su dibujo propio y dos jerseys, y cierra con "comenta tu número y etiqueta a tu amigo el #4". Sirve para más partes
-  (cambiar tipos y jerseys). En la voz, "ya trae la jersey" sale mal: decir "llega con la jersey puesta".
+  (cambiar tipos y jerseys). En la voz, "ya trae la jersey" sale mal: decir "llega con la jersey puesta". El dueño lo mandó publicar en Instagram y Facebook el 26 dic 2026.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
