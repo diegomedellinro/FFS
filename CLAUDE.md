@@ -82,7 +82,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   (cambiar tipos y jerseys). En la voz, "ya trae la jersey" sale mal: decir "llega con la jersey puesta". El dueño lo mandó publicar en Instagram y Facebook el 26 dic 2026.
 - `rosa.py`: jersey concepto rosa del Barcelona 25/26 con Frenzy sobre un video que mandó el dueño (26 dic 2026). Guion de intriga ("no la vas a
   ver en la cancha" -> ¿por qué? -> detalles -> ¿te la pondrías?). Sobre jersey rosa el texto rojo se pierde: usar blanco (`BLA`) y dorado.
-  Generar la voz en un solo proceso: dos a la vez con 4 hilos se frenan entre sí.
+  Generar la voz en un solo proceso: dos a la vez con 4 hilos se frenan entre sí. Programado en Instagram y Facebook para el 26 dic 2026 a las 16:00.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
