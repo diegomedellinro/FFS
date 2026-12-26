@@ -85,7 +85,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   Generar la voz en un solo proceso: dos a la vez con 4 hilos se frenan entre sí. Programado en Instagram y Facebook para el 26 dic 2026 a las 16:00.
 - `carrusel_kobe.py`: **carrusel sencillo de producto** (26 dic 2026, "no le pongas mucho diseño"): 4 láminas (frente, espalda, escudo, frase del
   cuello) con fotos de la tienda recortadas sobre negro y rojo, logo chico y texto solo en la portada. El dueño prefirió sus propias fotos: `carrusel_kobe_fotos.py`
-  (dice que él las tomó y que también controla Ultra Football). Salen en `out/carrusel_kobe/fotos-1..4.jpg`. Pendiente de aprobación.
+  (dice que él las tomó y que también controla Ultra Football). Salen en `out/carrusel_kobe/fotos-1..4.jpg`. El dueño lo mandó publicar en Instagram y Facebook el 26 dic 2026.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
