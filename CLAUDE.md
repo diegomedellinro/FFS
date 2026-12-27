@@ -89,7 +89,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `cr9.py`: reel **"Cristiano no siempre fue el 7 del Madrid"** con Frenzy Madrid (27 dic 2026): dato histórico + intriga (usó el 9 en 2009/10
   porque el 7 era de Raúl; 33 goles ese año; 451 en total según realmadrid.com). Sirve de molde para otros "¿sabías qué dorsal usó?".
   `contador()` = número que sube; `cr9_recortes.py` recorta espaldas de la tienda; `raul()` es un dibujo (no vendemos esa jersey). La foto b1_2
-  de la 09/10 en la tienda trae una mancha azul junto a la manga. Pendiente de aprobación.
+  de la 09/10 en la tienda trae una mancha azul junto a la manga. Programado en Instagram y Facebook para el 27 dic 2026 a las 15:00.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
