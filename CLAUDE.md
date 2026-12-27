@@ -93,7 +93,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `adivina.py`: reel de reto **"¿Adivinas la jersey con un solo pedacito?"** con Frenzy (27 dic 2026): 3 pedazos en una lupa, de fácil a casi
   imposible, con cuenta 3-2-1; la 1 y la 2 se revelan y la 3 no, para que comenten. Respuesta de la 3: espalda de la PSG Quinta Jordan 25/26.
   Sirve de serie: cambiar `src/adivina1..3.jpg`, las reveladas y la voz. En la voz, "reconoces estas jerseys" y "Zidane" salen mal: decir
-  "adivinas la jersey" y escribir "Zidán". Pendiente de aprobación.
+  "adivinas la jersey" y escribir "Zidán". El dueño lo mandó publicar en Instagram y Facebook el 27 dic 2026.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
