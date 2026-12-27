@@ -1,4 +1,4 @@
-"""5 historias del 28 dic 2026 al 1 ene 2027 (1080x1920). Uso: python3 historias_fin_anio.py
+"""6 historias del 27 dic 2026 (adelanto del top 5) y del 28 dic 2026 al 1 ene 2027 (1080x1920). Uso: python3 historias_fin_anio.py
 28 respuesta del reto "adivina" (PSG Quinta Jordan) | 29 Messi 06 o Zidane 98 | 30 arma tu trío (3x2)
 31 último día del 10 % automático (Shopify, termina 31 dic 23:59) | 1 ene propósitos 2027 con Frenzy
 Los stickers (encuesta, link) los pone el dueño en la app; sin sticker, piden responder la historia.
@@ -114,6 +114,28 @@ def propositos():
     return c
 
 
+def top1():
+    """27 dic: adelanto del reel "Las 5 más vendidas" (19:20); la #1 va en silueta."""
+    c = bg(W, H)
+    put(c, badge(130), MID, 200)
+    put(c, white("LA JERSEY MÁS VENDIDA", 60, 0.04, "MontB.ttf"), MID, 370)
+    put(c, white("DE 2026", 170, 0.04), MID, 520)
+    put(c, red("¿CUÁL FUE?", 200, 0.03), MID, 720)
+    im = Image.open(g.SRC + "rm1718.png").convert("RGBA")
+    im = im.crop(im.getchannel("A").getbbox())
+    im = im.resize((round(im.width * 600 / im.height), 600), Image.LANCZOS)
+    a = np.pad(np.array(im.getchannel("A")), 70)
+    halo = np.clip(cv2.GaussianBlur(cv2.dilate(a, np.ones((9, 9), np.uint8)), (0, 0), 20).astype(float) * 1.1, 0, 255)
+    borde = cv2.dilate(a, np.ones((9, 9), np.uint8))
+    lay = lambda col, m: Image.fromarray(np.dstack([np.full(m.shape, v, np.uint8) for v in col] + [m.astype(np.uint8)]))
+    for col, m in (((255, 40, 50), halo), (RED, borde), ((8, 8, 10), a)):
+        put(c, lay(col, m), MID, 1160)
+    put(c, white("?", 330), MID, 1170)
+    put(c, pill("HOY 7:20 PM EN NUESTRO PERFIL", 58), MID, 1580)
+    put(c, it("Responde con la que tú crees"), MID, 1710)
+    return c
+
+
 def recorte(src, dst):
     im = cv2.imread(src)
     q = cv2.GaussianBlur(im, (5, 5), 0).min(2)
@@ -131,6 +153,6 @@ def recorte(src, dst):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for n, fn in (("28-respuesta", respuesta), ("29-messi-zidane", duelo), ("30-trio-3x2", trio), ("31-ultimo-dia-10", ultimo), ("01-propositos", propositos)):
+    for n, fn in (("27-mas-vendida", top1), ("28-respuesta", respuesta), ("29-messi-zidane", duelo), ("30-trio-3x2", trio), ("31-ultimo-dia-10", ultimo), ("01-propositos", propositos)):
         fn().convert("RGB").save(OUT + n + ".jpg", quality=94, subsampling=0)
     print("ok")
