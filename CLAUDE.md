@@ -96,7 +96,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   "adivinas la jersey" y escribir "Zidán". El dueño lo mandó publicar en Instagram y Facebook el 27 dic 2026.
 - `historias_fin_anio.py`: 5 historias del 28 dic 2026 al 1 ene 2027 (respuesta de "adivina", Messi 06 o Zidane 98, trío 3x2, último día del 10 %,
   propósitos 2027 con Frenzy). `recorte()` saca siluetas de fotos con fondo claro. El 10 % automático de Shopify termina el 31 dic 2026 a las 23:59
-  y no se combina con 3x2 ni 5x3. Pendientes de aprobación.
+  y no se combina con 3x2 ni 5x3. Programadas en Instagram y Facebook (28 a las 18:00; las demás a las 12:00).
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
