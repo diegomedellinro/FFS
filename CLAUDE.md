@@ -86,6 +86,10 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `carrusel_kobe.py`: **carrusel sencillo de producto** (26 dic 2026, "no le pongas mucho diseño"): 4 láminas (frente, espalda, escudo, frase del
   cuello) con fotos de la tienda recortadas sobre negro y rojo, logo chico y texto solo en la portada. El dueño prefirió sus propias fotos: `carrusel_kobe_fotos.py`
   (dice que él las tomó y que también controla Ultra Football). Salen en `out/carrusel_kobe/fotos-1..4.jpg`. El dueño lo mandó publicar en Instagram y Facebook el 26 dic 2026.
+- `cr9.py`: reel **"Cristiano no siempre fue el 7 del Madrid"** con Frenzy Madrid (27 dic 2026): dato histórico + intriga (usó el 9 en 2009/10
+  porque el 7 era de Raúl; 33 goles ese año; 451 en total según realmadrid.com). Sirve de molde para otros "¿sabías qué dorsal usó?".
+  `contador()` = número que sube; `cr9_recortes.py` recorta espaldas de la tienda; `raul()` es un dibujo (no vendemos esa jersey). La foto b1_2
+  de la 09/10 en la tienda trae una mancha azul junto a la manga. Pendiente de aprobación.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.

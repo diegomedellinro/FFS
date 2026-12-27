@@ -262,7 +262,7 @@ def render(shots, t, k, env):
         if a <= 0 or t >= e.t1:
             return
         u, v = back(a), 1 - ease(a)
-        out = ease((t - e.t1 + 0.12) / 0.12) if e.t1 < 90 else 0
+        out = ease((t - e.t1 + 0.12) / 0.12) if e.t1 < 90 and not getattr(e, "corte", False) else 0
         x, y, zz = proj(e.x + e.frm[0] * v, e.y + e.frm[1] * v + e.float_ * np.sin((t - e.t0) * 2.4), e.depth)
         blit(c, e.spr, x, y, zz * (e.s0 + (1 - e.s0) * u), e.rot + e.rot0 * v + e.spin * (t - e.t0),
              min(1, a * 2.2) * (1 - out), (e.frm[0] * v * 0.3, e.frm[1] * v * 0.3))

@@ -24,7 +24,8 @@ FRENZY = {"america": ("datos/america-final-2013-frenzy.mp4", 120, 0), "madrid": 
           "poster3x2": ("poster/poster-3x2.mp4", 100, -2),
           "pausa": ("poster/pausa-barca.mp4", 120, 1),
           "tipos": ("tipos/tipos-de-aficionados-frenzy.mp4", 126, 4),
-          "rosa": ("barca/concepto-rosa-frenzy.mp4", 116, -1)}
+          "rosa": ("barca/concepto-rosa-frenzy.mp4", 116, -1),
+          "cr9": ("cr9/cristiano-el-9.mp4", 108, 2)}
 SR = 24000
 # dB de la música bajo la voz (con 11 y 6 le pareció muy fuerte al dueño, con 23 y 18 no se oía) y subida de la voz
 HABLA, PAUSA, VOZ_DB = 16.5, 11.5, 2.5
