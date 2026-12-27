@@ -90,6 +90,10 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   porque el 7 era de Raúl; 33 goles ese año; 451 en total según realmadrid.com). Sirve de molde para otros "¿sabías qué dorsal usó?".
   `contador()` = número que sube; `cr9_recortes.py` recorta espaldas de la tienda; `raul()` es un dibujo (no vendemos esa jersey). La foto b1_2
   de la 09/10 en la tienda trae una mancha azul junto a la manga. Programado en Instagram y Facebook para el 27 dic 2026 a las 15:00.
+- `adivina.py`: reel de reto **"¿Adivinas la jersey con un solo pedacito?"** con Frenzy (27 dic 2026): 3 pedazos en una lupa, de fácil a casi
+  imposible, con cuenta 3-2-1; la 1 y la 2 se revelan y la 3 no, para que comenten. Respuesta de la 3: espalda de la PSG Quinta Jordan 25/26.
+  Sirve de serie: cambiar `src/adivina1..3.jpg`, las reveladas y la voz. En la voz, "reconoces estas jerseys" y "Zidane" salen mal: decir
+  "adivinas la jersey" y escribir "Zidán". Pendiente de aprobación.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
