@@ -27,7 +27,8 @@ FRENZY = {"america": ("datos/america-final-2013-frenzy.mp4", 120, 0), "madrid": 
           "rosa": ("barca/concepto-rosa-frenzy.mp4", 116, -1),
           "cr9": ("cr9/cristiano-el-9.mp4", 108, 2),
           "adivina": ("adivina/adivina-la-jersey.mp4", 116, 5),
-          "edad_prep": ("edad/edad-barca.mp4", 120, -4)}
+          "edad_prep": ("edad/edad-barca.mp4", 120, -4),
+          "edad_madrid": ("edad/edad-madrid.mp4", 112, 2)}
 SR = 24000
 # dB de la música bajo la voz (con 11 y 6 le pareció muy fuerte al dueño, con 23 y 18 no se oía) y subida de la voz
 HABLA, PAUSA, VOZ_DB = 16.5, 11.5, 2.5
@@ -82,7 +83,7 @@ def main(k):
         if k == "napoli100":
             datos = K.napoli100()
         else:
-            datos = __import__(k).escenas()
+            datos = __import__("edad_prep" if k.startswith("edad") else k).escenas()   # edad_madrid: correr con EDAD=madrid
         _, lines, cues, total, _ = datos
         n = int(total * SR)
         voz = np.zeros(n + SR * 3)

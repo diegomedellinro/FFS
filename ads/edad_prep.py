@@ -1,4 +1,4 @@
-"""Prepara el reel de Remotion "Dime tu primera jersey del Barça y te digo tu edad" (27 dic 2026).
+"""Prepara los reels de Remotion "Tu primera jersey dice tu edad" (27 dic 2026): EDAD=barca (por omisión) o EDAD=madrid.
 Escribe en remotion/: public/edad/audio.wav (voz + efectos), public/edad/frenzy/*.webp (Frenzy hablando, un cuadro por cuadro) y src/edad.json (tiempos).
 Uso: python3 edad_prep.py   y luego   cd ../remotion && npx remotion render Edad ../ads/out/edad/edad-barca.mp4 && cd ../ads && python3 musicar.py edad_prep
 """
@@ -8,12 +8,16 @@ import shutil
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image
+EQ = os.environ.get("EDAD", "barca")
+os.environ.setdefault("FRENZY_VERSION", {"barca": "barcelona"}.get(EQ, EQ))
 import frenzy as fz
 import kinetic as K
 
-V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + "edad/"
+V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + {"barca": "edad/"}.get(EQ, f"edad_{EQ}/")
 R = K.HERE + "../remotion/"
-D = R + "public/edad/"
+CARPETA = {"barca": "edad"}.get(EQ, f"edad_{EQ}")
+D = R + f"public/{CARPETA}/"
+FOTOS = {"barca": (3, 4), "madrid": (2, 4, 6)}[EQ]        # frases en las que sale el círculo con el detalle
 POSES = ["sorpresa", "guino", "saluda", "sorpresa", "piensa", "guino", "sorpresa", "saluda"]
 GAP = (.55, .75, .75, .75, .75, .75, .6)
 FPS = 30
@@ -34,7 +38,7 @@ def escenas():
         st.append(round(st[-1] + d + g, 3))
     fin = round(st[7] + dur[7] + 2.2, 2)
     cues = [(t - .15, "whoosh") for t in st[1:]] + [(t + .75 * d, "hit") for t, d in zip(st[1:7], dur[1:7])] \
-        + [(st[i] + 1.15, "pop") for i in (3, 4)]
+        + [(st[i] + 1.15, "pop") for i in FOTOS]
     return [], list(zip(st, wavs)), cues, fin, dur
 
 
@@ -53,5 +57,5 @@ if __name__ == "__main__":
     with Pool(4) as p:
         p.map(cuadro, [(k, pose[k], float(env[k])) for k in range(n)], chunksize=20)
     K.mix(voces, cues, fin, D + "audio.wav", vol=0)
-    json.dump(dict(st=st, dur=[round(x, 3) for x in dur], n=n), open(R + "src/edad.json", "w"))
+    json.dump(dict(st=st, dur=[round(x, 3) for x in dur], n=n), open(R + f"src/{CARPETA}.json", "w"))
     print(n, "cuadros", fin, "s")

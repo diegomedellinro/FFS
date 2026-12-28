@@ -1,11 +1,15 @@
-// "Dime tu primera jersey del Barça y te digo tu edad": carrusel 3D de jerseys de la tienda con Frenzy.
+// "Tu primera jersey dice tu edad": carrusel 3D de jerseys de la tienda con Frenzy. Un equipo = una entrada en EQUIPOS + su carpeta en public/.
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import t from './edad.json';
+import barca from './edad.json';
+import madrid from './edad_madrid.json';
 
 const ROJO = '#e2141f';
 const ORO = 'linear-gradient(180deg,#ffe88a,#f0a01c)';
-const JERSEYS = [
+type Jersey = {k: string; temporada: string; anio: string; frase: string; w: number; back?: boolean; foto?: string; en: number};
+type Equipo = {dir: string; t: {st: number[]; dur: number[]; n: number}; franjas: [string, string]; titulo: string; cierre: string; jerseys: Jersey[]};
+
+const JERSEYS_BARCA: Jersey[] = [
 	{k: '1999', temporada: '99/00', anio: '1999', frase: 'YA PAGAS LA RENTA', w: 640, back: true, en: 0.64},
 	{k: '2006', temporada: '05/06', anio: '2006', frase: 'VISTE A RONALDINHO', w: 700, back: true, en: 0.5},
 	{k: '2009', temporada: '08/09', anio: '2009', frase: 'LOS VISTE GANAR TODO', w: 620, foto: '2009_c.jpg', en: 0.5},
@@ -13,6 +17,25 @@ const JERSEYS = [
 	{k: '2016', temporada: '15/16', anio: '2015', frase: 'IBAS A LA ESCUELA', w: 600, back: true, en: 0.5},
 	{k: '2027', temporada: '26/27', anio: '2026', frase: 'PÍDELE PERMISO A TU MAMÁ', w: 700, back: true, en: 0.38},
 ];
+
+const JERSEYS_MADRID: Jersey[] = [
+	{k: '2009', temporada: '09/10', anio: '2009', frase: 'YA TE DUELE LA ESPALDA', w: 700, back: true, en: 0.5},
+	{k: '2014', temporada: '13/14', anio: '2014', frase: 'GRITASTE EL GOL DE RAMOS', w: 690, foto: '2014_c.jpg', en: 0.5},
+	{k: '2015', temporada: '14/15', anio: '2015', frase: 'LA USABAS EN EL RECREO', w: 570, back: true, en: 0.5},
+	{k: '2017', temporada: '16/17', anio: '2017', frase: 'IBAS EN LA SECUNDARIA', w: 630, foto: '2017_c.jpg', en: 0.45},
+	{k: '2018', temporada: '17/18', anio: '2018', frase: 'LLORASTE POR CRISTIANO', w: 610, back: true, en: 0.5},
+	{k: '2026', temporada: '26/27', anio: '2026', frase: 'PONTE A HACER LA TAREA', w: 640, foto: '2026_c.jpg', en: 0.38},
+];
+
+export const EQUIPOS: Record<'barca' | 'madrid', Equipo> = {
+	barca: {dir: 'edad', t: barca, franjas: ['#a50044', '#004d98'], titulo: 'TU PRIMERA JERSEY DEL BARÇA', cierre: 'Y ETIQUETA AL MÁS VIEJO DEL GRUPO', jerseys: JERSEYS_BARCA},
+	madrid: {dir: 'edad_madrid', t: madrid, franjas: ['#5b3a8c', '#c9a227'], titulo: 'TU PRIMERA JERSEY DEL MADRID', cierre: 'Y ETIQUETA A TU AMIGO MADRIDISTA', jerseys: JERSEYS_MADRID},
+};
+const Eq = React.createContext<Equipo>(EQUIPOS.barca);
+const useEq = () => {
+	const {dir, t, jerseys, ...e} = React.useContext(Eq);
+	return {...e, dir, t, JERSEYS: jerseys};
+};
 
 const fuentes = delayRender('fuentes');
 Promise.all(
@@ -34,6 +57,7 @@ const useEntra = (seg: number, damping = 14) => {
 };
 
 const Fondo: React.FC = () => {
+	const {franjas} = useEq();
 	const s = useS();
 	return (
 		<AbsoluteFill style={{background: '#070708', overflow: 'hidden'}}>
@@ -41,7 +65,7 @@ const Fondo: React.FC = () => {
 				style={{
 					opacity: 0.2,
 					transform: 'rotate(12deg) scale(1.5)',
-					background: 'repeating-linear-gradient(90deg,#a50044 0 135px,#004d98 135px 270px)',
+					background: `repeating-linear-gradient(90deg,${franjas[0]} 0 135px,${franjas[1]} 135px 270px)`,
 					backgroundPositionX: s * 40,
 				}}
 			/>
@@ -51,7 +75,7 @@ const Fondo: React.FC = () => {
 };
 
 // ángulo del carrusel: gira en el gancho, se detiene en cada jersey y vuelve a girar al final
-const giro = (s: number) => {
+const giro = (s: number, t: Equipo['t']) => {
 	let r = interpolate(s, [0, t.st[1] - 0.35], [-400, -60], {...clamp, easing: Easing.out(Easing.quad)});
 	for (let i = 0; i < 6; i++) r += interpolate(s, [t.st[i + 1] - 0.35, t.st[i + 1] + 0.3], [0, 60], suave);
 	r += Math.max(0, s - t.st[7] + 0.2) ** 1.25 * 62;
@@ -59,8 +83,9 @@ const giro = (s: number) => {
 };
 
 const Carrusel: React.FC = () => {
+	const {t, dir, JERSEYS} = useEq();
 	const s = useS();
-	const r = giro(s);
+	const r = giro(s, t);
 	const fin = interpolate(s, [t.st[7] - 0.3, t.st[7] + 0.4], [0, 1], suave);
 	const gancho = interpolate(s, [t.st[1] - 0.4, t.st[1] + 0.2], [1, 0], suave);
 	const chico = Math.max(fin, gancho);
@@ -82,7 +107,7 @@ const Carrusel: React.FC = () => {
 				return (
 					<div key={j.k} style={{position: 'absolute', left: x, top: y, zIndex: Math.round(z * 100) + 200}}>
 						<Img
-							src={staticFile(`edad/${j.k}_${atras ? 'b' : 'f'}.png`)}
+							src={staticFile(`${dir}/${j.k}_${atras ? 'b' : 'f'}.png`)}
 							style={{
 								display: 'block',
 								width: j.w,
@@ -99,6 +124,7 @@ const Carrusel: React.FC = () => {
 
 // año gigante tipo odómetro
 const Anio: React.FC = () => {
+	const {t, JERSEYS} = useEq();
 	const s = useS();
 	const e = useEntra(t.st[1] - 0.2);
 	const sale = interpolate(s, [t.st[7] - 0.3, t.st[7]], [1, 0], clamp);
@@ -133,13 +159,14 @@ const Anio: React.FC = () => {
 };
 
 const Foto: React.FC<{i: number; src: string}> = ({i, src}) => {
+	const {t, dir} = useEq();
 	const s = useS();
 	const e = useEntra(t.st[i + 1] + 1.1, 11);
 	const sale = interpolate(s, [t.st[i + 2] - 0.4, t.st[i + 2] - 0.15], [1, 0], clamp);
 	if (e * sale < 0.01) return null;
 	return (
 		<Img
-			src={staticFile('edad/' + src)}
+			src={staticFile(`${dir}/${src}`)}
 			style={{position: 'absolute', left: 640, top: 760, width: 370, height: 370, borderRadius: 185, objectFit: 'cover', border: '10px solid white', outline: `10px solid ${ROJO}`, boxShadow: '0 20px 50px rgba(0,0,0,.7)', transform: `scale(${e * sale}) rotate(${(1 - e) * 40}deg)`}}
 		/>
 	);
@@ -167,11 +194,12 @@ const Palabras: React.FC<{txt: string; desde: number; hasta?: number; top: numbe
 };
 
 const Frenzy: React.FC = () => {
+	const {t, dir} = useEq();
 	const f = useCurrentFrame();
 	const s = f / 30;
 	const i = Math.max(0, t.st.filter((x) => s >= x - 0.1).length - 1);
 	const e = i === 0 ? 1 : spring({frame: f - (t.st[i] - 0.1) * 30, fps: 30, config: {damping: 11, stiffness: 170, mass: 0.7}});
-	return <Img src={staticFile(`edad/frenzy/${String(f).padStart(4, '0')}.webp`)} style={{position: 'absolute', left: 210, top: 1165, width: 660, WebkitMaskImage: 'linear-gradient(90deg,transparent 0,black 9%)', transformOrigin: '50% 80%', transform: `scale(${0.94 + 0.06 * e}) translateY(${(1 - e) * 30}px)`}} />;
+	return <Img src={staticFile(`${dir}/frenzy/${String(f).padStart(4, '0')}.webp`)} style={{position: 'absolute', left: 210, top: 1165, width: 660, WebkitMaskImage: 'linear-gradient(90deg,transparent 0,black 9%)', transformOrigin: '50% 80%', transform: `scale(${0.94 + 0.06 * e}) translateY(${(1 - e) * 30}px)`}} />;
 };
 
 const Sello: React.FC<{txt: string; desde: number; top: number}> = ({txt, desde, top}) => {
@@ -179,22 +207,31 @@ const Sello: React.FC<{txt: string; desde: number; top: number}> = ({txt, desde,
 	return <div style={{position: 'absolute', top, left: 540, transform: `translateX(-50%) translateY(${(1 - e) * 300}px)`, opacity: Math.min(1, e * 2), whiteSpace: 'nowrap', background: ROJO, color: 'white', fontFamily: 'Anton', fontSize: 58, padding: '10px 40px', borderRadius: 22, boxShadow: '0 0 40px rgba(226,20,31,.7)'}}>{txt}</div>;
 };
 
-export const Edad: React.FC = () => (
+const Reel: React.FC = () => {
+	const {t, dir, titulo, cierre, JERSEYS} = useEq();
+	return (
 	<AbsoluteFill>
 		<Fondo />
 		<Carrusel />
 		<Anio />
 		{JERSEYS.map((j, i) => (j.foto ? <Foto key={j.k} i={i} src={j.foto} /> : null))}
 		<Frenzy />
-		<Palabras txt="TU PRIMERA JERSEY DEL BARÇA" desde={-1} hasta={t.st[1] - 0.25} top={150} max={92} />
+		<Palabras txt={titulo} desde={-1} hasta={t.st[1] - 0.25} top={150} max={92} />
 		<Palabras txt="DICE TU EDAD" desde={-1} hasta={t.st[1] - 0.25} top={265} max={190} oro />
 		{JERSEYS.map((j, i) => (
 			<Palabras key={j.k} txt={j.frase} desde={t.st[i + 1] + j.en * t.dur[i + 1]} hasta={t.st[i + 2] - 0.2} top={1150} max={150} oro />
 		))}
 		<Palabras txt="COMENTA TU AÑO" desde={t.st[7]} top={140} max={165} oro />
-		<Palabras txt="Y ETIQUETA AL MÁS VIEJO DEL GRUPO" desde={t.st[7] + 0.45 * t.dur[7]} top={345} max={84} paso={0.07} />
+		<Palabras txt={cierre} desde={t.st[7] + 0.45 * t.dur[7]} top={345} max={84} paso={0.07} />
 		<Sello txt="footballfrenzyshop.store" desde={t.st[7] + t.dur[7]} top={1110} />
 		<Sello txt="3X2 HASTA EL 25 DE ENERO" desde={t.st[7] + t.dur[7] + 0.2} top={1236} />
-		<Audio src={staticFile('edad/audio.wav')} />
+		<Audio src={staticFile(`${dir}/audio.wav`)} />
 	</AbsoluteFill>
+);
+};
+
+export const Edad: React.FC<{equipo: 'barca' | 'madrid'}> = ({equipo}) => (
+	<Eq.Provider value={EQUIPOS[equipo]}>
+		<Reel />
+	</Eq.Provider>
 );

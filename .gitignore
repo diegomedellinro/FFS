@@ -1,6 +1,6 @@
 __pycache__/
 *.zip
 node_modules/
-remotion/public/edad/frenzy/
+remotion/public/*/frenzy/
 remotion/out/
-remotion/public/edad/audio.wav
+remotion/public/*/audio.wav
