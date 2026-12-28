@@ -1,2 +1,5 @@
 __pycache__/
 *.zip
+node_modules/
+remotion/public/edad/frenzy/
+remotion/out/
