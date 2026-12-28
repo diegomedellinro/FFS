@@ -115,7 +115,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `regalo_madrid.py`: reel **"El regalo perfecto no exis... ¡espérate!"** (28 dic 2026): Real Madrid local 26/27 sobre un video del dueño, con Frenzy Madrid
   en chico (`fs=.50`) y **tema nuevo propio** en `musica()` (dembow con guitarra y flauta, se calla en el "¡espérate!"). Gancho: al mover la tela sale un
   dibujo escondido en las letras de Emirates. La del video es versión Player: decirlo. Si el video trae letrero arriba, recortarlo con zoom de 1.27.
-  La voz deja balbuceos al final de las frases: recortarlos. "Hoyitos" sale mal: decir "agujeritos".
+  La voz deja balbuceos al final de las frases: recortarlos. "Hoyitos" sale mal: decir "agujeritos". El dueño lo mandó publicar en
+  Instagram y Facebook el 28 dic 2026, con CTA "haz tu pedido por mensaje o en el sitio web".
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
