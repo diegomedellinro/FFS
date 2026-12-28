@@ -117,6 +117,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   dibujo escondido en las letras de Emirates. La del video es versión Player: decirlo. Si el video trae letrero arriba, recortarlo con zoom de 1.27.
   La voz deja balbuceos al final de las frases: recortarlos. "Hoyitos" sale mal: decir "agujeritos". El dueño lo mandó publicar en
   Instagram y Facebook el 28 dic 2026, con CTA "haz tu pedido por mensaje o en el sitio web".
+- `post_pick3_en.py`: post de foto **en inglés** "Pick 3. Pay for 2." (28 dic 2026) con 6 jerseys numeradas y Frenzy al centro; sale en 4:5 y 1:1.
+  Para otra ronda: cambiar `JER`. El envío gratis sí incluye EE. UU. (revisado en Shopify).
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
