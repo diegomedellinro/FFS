@@ -19,12 +19,12 @@ const JERSEYS_BARCA: Jersey[] = [
 ];
 
 const JERSEYS_MADRID: Jersey[] = [
-	{k: '2009', temporada: '09/10', anio: '2009', frase: 'YA TE DUELE LA ESPALDA', w: 700, back: true, en: 0.5},
-	{k: '2014', temporada: '13/14', anio: '2014', frase: 'GRITASTE EL GOL DE RAMOS', w: 690, foto: '2014_c.jpg', en: 0.5},
-	{k: '2015', temporada: '14/15', anio: '2015', frase: 'LA USABAS EN EL RECREO', w: 570, back: true, en: 0.5},
-	{k: '2017', temporada: '16/17', anio: '2017', frase: 'IBAS EN LA SECUNDARIA', w: 630, foto: '2017_c.jpg', en: 0.45},
-	{k: '2018', temporada: '17/18', anio: '2018', frase: 'LLORASTE POR CRISTIANO', w: 610, back: true, en: 0.5},
-	{k: '2026', temporada: '26/27', anio: '2026', frase: 'PONTE A HACER LA TAREA', w: 640, foto: '2026_c.jpg', en: 0.38},
+	{k: '2009', temporada: '09/10', anio: '2009', frase: 'YA TE DUELE LA ESPALDA', w: 700, back: true, en: 0.39},
+	{k: '2014', temporada: '13/14', anio: '2014', frase: 'GRITASTE EL GOL DE RAMOS', w: 690, foto: '2014_c.jpg', en: 0.52},
+	{k: '2015', temporada: '14/15', anio: '2015', frase: 'LA USABAS EN EL RECREO', w: 570, back: true, en: 0.33},
+	{k: '2017', temporada: '16/17', anio: '2017', frase: 'ESTABAS EN LA SECUNDARIA', w: 630, foto: '2017_c.jpg', en: 0.27},
+	{k: '2018', temporada: '17/18', anio: '2018', frase: 'LLORASTE POR CRISTIANO', w: 610, back: true, en: 0.46},
+	{k: '2026', temporada: '26/27', anio: '2026', frase: 'PONTE A HACER LA TAREA', w: 640, foto: '2026_c.jpg', en: 0.44},
 ];
 
 export const EQUIPOS: Record<'barca' | 'madrid', Equipo> = {

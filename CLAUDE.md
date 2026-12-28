@@ -99,10 +99,12 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   y no se combina con 3x2 ni 5x3. Programadas en Instagram y Facebook (28 a las 18:00; las demás a las 12:00).
 - `remotion/` + `edad_prep.py`: primer reel hecho con **Remotion** (27 dic 2026, lo pidió el dueño): **"Tu primera jersey del Barça dice tu edad"**,
   carrusel 3D de 6 jerseys (99/00 a 26/27) con Frenzy y año tipo odómetro. `npm i` en `remotion/`, `python3 edad_prep.py` (audio, cuadros de Frenzy y
-  tiempos), `npx remotion render Edad ...` y música con `musicar.py edad_prep`. Para otro equipo: cambiar `JERSEYS` en `remotion/src/Edad.tsx`, las fotos y la voz.
+  tiempos), `npx remotion render Edad ...` y música con `musicar.py edad_prep`. Sirve de plantilla por equipo.
   El 3D anidado del navegador recorta imágenes: la perspectiva se calcula a mano. Navegador: `chromium_headless_shell-*/.../chrome-headless-shell.real`.
   En la voz salen mal "primera jersey del Barça", "tú ya pagas" y "Messi era": decir "del Barcelona", "entonces ya pagas la renta" y "tu ídolo era Messi".
   Programado en Instagram y Facebook para el 28 dic 2026 a las 12:00.
+  **Versión Real Madrid** (27 dic 2026): `EDAD=madrid python3 edad_prep.py`, composición `EdadMadrid`, `EDAD=madrid python3 musicar.py edad_madrid`.
+  Equipo nuevo: una entrada en `EQUIPOS` (`Edad.tsx`), su carpeta en `public/` y sus frases. En la voz, "jersey del Madrid" sale mal: decir "del Real Madrid" (semilla 21).
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
