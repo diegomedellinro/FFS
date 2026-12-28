@@ -6,12 +6,12 @@ import t from './edad.json';
 const ROJO = '#e2141f';
 const ORO = 'linear-gradient(180deg,#ffe88a,#f0a01c)';
 const JERSEYS = [
-	{k: '1999', temporada: '99/00', anio: '1999', frase: 'YA PAGAS RENTA', w: 640, back: true, en: 0.5},
+	{k: '1999', temporada: '99/00', anio: '1999', frase: 'YA PAGAS LA RENTA', w: 640, back: true, en: 0.64},
 	{k: '2006', temporada: '05/06', anio: '2006', frase: 'VISTE A RONALDINHO', w: 700, back: true, en: 0.5},
 	{k: '2009', temporada: '08/09', anio: '2009', frase: 'LOS VISTE GANAR TODO', w: 620, foto: '2009_c.jpg', en: 0.5},
-	{k: '2011', temporada: '10/11', anio: '2011', frase: 'MESSI ERA TU ÍDOLO', w: 680, foto: '2011_b.jpg', en: 0.5},
+	{k: '2011', temporada: '10/11', anio: '2011', frase: 'TU ÍDOLO ERA MESSI', w: 680, foto: '2011_b.jpg', en: 0.5},
 	{k: '2016', temporada: '15/16', anio: '2015', frase: 'IBAS A LA ESCUELA', w: 600, back: true, en: 0.5},
-	{k: '2027', temporada: '26/27', anio: '2026', frase: 'PÍDELE PERMISO A TU MAMÁ', w: 700, back: true, en: 0.35},
+	{k: '2027', temporada: '26/27', anio: '2026', frase: 'PÍDELE PERMISO A TU MAMÁ', w: 700, back: true, en: 0.38},
 ];
 
 const fuentes = delayRender('fuentes');
@@ -157,7 +157,7 @@ const Palabras: React.FC<{txt: string; desde: number; hasta?: number; top: numbe
 			{txt.split(' ').map((p, i) => {
 				const e = desde < 0 ? 1 : spring({frame: f - (desde + i * paso) * fps, fps, config: {damping: 12, stiffness: 170, mass: 0.7}});
 				return (
-					<span key={i} style={{display: 'inline-block', fontFamily: 'Anton', fontSize: size, lineHeight: 1.25, transform: `translateY(${(1 - e) * 90}px) scale(${0.6 + 0.4 * e})`, opacity: Math.min(1, e * 1.5), ...(oro ? {backgroundImage: ORO, WebkitBackgroundClip: 'text', color: 'transparent'} : {color: 'white'})}}>
+					<span key={i} style={{display: 'inline-block', fontFamily: 'Anton', fontSize: size, lineHeight: 1.25, padding: '0.2em 0.02em 0', marginTop: '-0.2em', transform: `translateY(${(1 - e) * 90}px) scale(${0.6 + 0.4 * e})`, opacity: Math.min(1, e * 1.5), ...(oro ? {backgroundImage: ORO, WebkitBackgroundClip: 'text', color: 'transparent'} : {color: 'white'})}}>
 						{p}
 					</span>
 				);
