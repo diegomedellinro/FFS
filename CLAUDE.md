@@ -102,6 +102,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   tiempos), `npx remotion render Edad ...` y música con `musicar.py edad_prep`. Para otro equipo: cambiar `JERSEYS` en `remotion/src/Edad.tsx`, las fotos y la voz.
   El 3D anidado del navegador recorta imágenes: la perspectiva se calcula a mano. Navegador: `chromium_headless_shell-*/.../chrome-headless-shell.real`.
   En la voz salen mal "primera jersey del Barça", "tú ya pagas" y "Messi era": decir "del Barcelona", "entonces ya pagas la renta" y "tu ídolo era Messi".
+  Programado en Instagram y Facebook para el 28 dic 2026 a las 12:00.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
