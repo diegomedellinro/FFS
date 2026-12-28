@@ -109,6 +109,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `blender/pelota/`: toma de prueba en 3D (28 dic 2026) con la skill **nano-code2video** de Nvidia (NVlabs/nanolize, carpeta `nano-code2video/skill`,
   Apache 2.0) y Blender 5.3.1 oficial. `bash render.sh` -> `out/final.mp4`. La skill (`~/.claude/skills/`) y Blender (`/opt`) se borran al cerrar la sesión:
   hay que volver a instalarlos. Sin tarjeta gráfica: motor Cycles, unos 15 a 20 s por cuadro a 1280x720.
+- `blender/cierre_ff/`: **cierre vertical de 3 s** (28 dic 2026): balón blanco y rojo que pica tres veces y enciende el logo como neón. `out/final.mp4`
+  (1080x1920, con su sonido) se pega al final de un reel; `bash render.sh` tarda ~30 min (calcula a 864x1536 y amplía). Falta que el dueño lo apruebe.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.

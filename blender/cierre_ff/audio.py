@@ -20,11 +20,11 @@ def buzz(d, k):
     return filt(s, 3200) * np.exp(-t * k) * np.minimum(t / .002, 1)
 def ignite():
     t = span(1.63); env = np.minimum(t / .02, 1) * np.minimum((1.63 - t) / .45, 1)
-    chord = sum(np.sin(TAU * 440 * 2 ** ((m - 69 + c) / 12) * t) for m in (45, 52, 57, 61, 64, 69) for c in (-.05, .05)) * np.exp(-1.5 * t) / 9
+    chord = sum(np.sin(TAU * 440 * 2 ** ((m - 69 + c) / 12) * t) for m in (45, 52, 57, 61, 64, 69) for c in (-.05, .05)) * np.exp(-.7 * t) / 6
     return room((chord + 1.1 * np.sin(TAU * (46 * t + 40 * .05 * (1 - np.exp(-t / .05)))) * np.exp(-4 * t) + .035 * buzz(1.63, .8)) * env)
 # golpe (s), fuerza relativa, paneo
-for t0, v, pan in [(10 / 30, 1, .44), (24 / 30, .7, .48), (33 / 30, .45, .5)]: put(bounce(v), t0, 1.2 * v ** .8, pan); put(buzz(.16, 26), t0, .1)
-put(buzz(.05, 20), 38 / 30, .16); put(ignite(), 41 / 30, .75)
-peak = float(np.max(np.abs(mix)))
+for t0, v, pan in [(10 / 30, 1, .44), (24 / 30, .7, .48), (33 / 30, .45, .5)]: put(bounce(v), t0, 1.05 * v ** .7, pan); put(buzz(.16, 26), t0, .1)
+put(buzz(.05, 20), 38 / 30, .16); put(ignite(), 41 / 30, 1)
+mix = np.tanh(1.7 * mix); peak = float(np.max(np.abs(mix)))
 assert np.isfinite(peak) and peak > 1e-3 and mix.shape == (2, N_SAMPLES)
 wavfile.write('build/audio.wav', SR, (mix.T / peak * .88 * 32767).astype(np.int16))
