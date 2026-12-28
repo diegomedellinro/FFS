@@ -105,6 +105,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   Programado en Instagram y Facebook para el 28 dic 2026 a las 12:00.
   **Versión Real Madrid** (27 dic 2026): `EDAD=madrid python3 edad_prep.py`, composición `EdadMadrid`, `EDAD=madrid python3 musicar.py edad_madrid`.
   Equipo nuevo: una entrada en `EQUIPOS` (`Edad.tsx`), su carpeta en `public/` y sus frases. En la voz, "jersey del Madrid" sale mal: decir "del Real Madrid" (semilla 21).
+  La del Madrid quedó programada en Instagram y Facebook para el 2 ene 2027 a las 19:00.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
