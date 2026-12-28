@@ -41,3 +41,12 @@ De los 13 anuncios activos de la muestra, 8 son video. El 3x2 con envío gratis 
 - México, 18 a 44, intereses Champions, Real Madrid y Cristiano; optimiza a Compra; mejoras automáticas de Meta apagadas.
 - Fechas enviadas: 26 dic 2026 6:00 a 25 ene 2027 23:00.
 - Se hizo con Hermoso (`create_meta_ad`, gratis) porque el conector de Facebook estaba desconectado.
+
+## Campaña de mensajes a Instagram (28 dic 2026, en pausa)
+- "FFS | Mensajes IG | 3x2 Enero | Frenzy | Futboleros | $200/día": campaña 120253210057540326, conjunto 120253210057940326, anuncio
+  120253210060010326. Los tres en pausa: hay que encender los tres. Mismo video, botón de mensaje de Instagram, optimiza a conversaciones.
+- Solo Instagram, México, 18 a 44. Tres condiciones a la vez: (1) Champions, Clásico español o Liga MX; (2) Real Madrid, Barcelona, Messi o
+  Cristiano; (3) compradores interactivos. Entre 5.1 y 6 millones de personas. Público Advantage+ y mejoras automáticas apagados.
+- Termina el 25 ene 2027 a las 23:00. No prenderla junto con la de ventas web.
+- Límite: $700 por venta. Con 1 venta cada 10 chats, cada chat debe costar $70 o menos; con 1 de cada 5, $140. Apagar a los $700 sin ventas.
+- Cobrar con el link de la página para que el 3x2 se aplique solo.
