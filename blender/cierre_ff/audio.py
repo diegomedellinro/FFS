@@ -24,7 +24,7 @@ def ignite():
     return room((chord + 1.1 * np.sin(TAU * (46 * t + 40 * .05 * (1 - np.exp(-t / .05)))) * np.exp(-4 * t) + .035 * buzz(1.63, .8)) * env)
 # golpe (s), fuerza relativa, paneo
 for t0, v, pan in [(10 / 30, 1, .44), (24 / 30, .7, .48), (33 / 30, .45, .5)]: put(bounce(v), t0, 1.05 * v ** .7, pan); put(buzz(.16, 26), t0, .1)
-put(buzz(.05, 20), 38 / 30, .16); put(ignite(), 41 / 30, 1)
+put(buzz(.05, 20), 38 / 30, .16); put(ignite(), 41 / 30, .8)
 mix = np.tanh(1.7 * mix); peak = float(np.max(np.abs(mix)))
 assert np.isfinite(peak) and peak > 1e-3 and mix.shape == (2, N_SAMPLES)
-wavfile.write('build/audio.wav', SR, (mix.T / peak * .88 * 32767).astype(np.int16))
+wavfile.write('build/audio.wav', SR, (mix.T / peak * .68 * 32767).astype(np.int16))
