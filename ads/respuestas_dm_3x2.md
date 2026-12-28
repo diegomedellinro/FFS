@@ -31,3 +31,5 @@ Al terminar el 3x2 (25 ene 2027): apagar la primera y quitar esa pregunta del ch
 **No funcionaron al tocar la pregunta** (prueba del dueño, 28 dic, 13:17): Meta solo le avisa a Hermoso de `messages`, no de
 `messaging_postbacks` (tocar una pregunta rápida), y `subscribe_meta_webhooks` no deja agregarlo. Solución propuesta: poner las
 preguntas con respuesta en Meta Business Suite (Bandeja de entrada > Automatizaciones > Preguntas frecuentes) y pausar las 4 reglas de Hermoso.
+
+Las 4 reglas de Hermoso quedaron **pausadas** el 28 dic 2026 con el sí del dueño.
