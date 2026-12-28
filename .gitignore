@@ -1,6 +1,7 @@
-__pycache__/
 *.zip
+__pycache__/
+blender/*/build/
 node_modules/
-remotion/public/*/frenzy/
 remotion/out/
 remotion/public/*/audio.wav
+remotion/public/*/frenzy/
