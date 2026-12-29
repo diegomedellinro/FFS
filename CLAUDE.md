@@ -141,6 +141,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   solo alcanza el 5. Sirve de serie: cambiar `JER`, las frases y los tiempos `P`. Sonidos propios (`sfx()`: ding, redoble, trombón) y música de concurso.
   Jersey blanca sobre foto blanca: el recorte sale del contorno fino de la foto. En la voz, "cinco jerseys", "Santos, la de Neymar" y "Toluca, año dos mil"
   salen mal: decir "estas cinco", "El Santos de Neymar" y "El Toluca, del año dos mil".
+  Programado en Instagram y Facebook para el 3 ene 2027 a las 19:20.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
