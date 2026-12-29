@@ -132,6 +132,10 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   etiqueta `dymo()`. En la voz, "¡Kaká!" solo suena a otra palabra: decir "¡Ricardo Kaká!". Del video no vendemos la Atlético de la telaraña, la Real
   Madrid negra 06/07 ni la Barcelona crema: solo se ofrecen Atlético 04/05 local, Milan 06/07, United 07/08 y Barcelona 08/09.
   Programado en Instagram y Facebook para el 29 dic 2026 a las 15:00.
+- `francia.py`: reel **"Con esta jersey se despidió una leyenda"** (29 dic 2026): Francia visitante 2006, final del Mundial, sobre un video del dueño y
+  con Frenzy en chico. Marcador de transmisión (`bug()`), penal picado animado (`cancha()`), tarjeta roja dibujada, sacudida en el cabezazo y blanco y
+  negro después. Música propia con acordeón francés que se calla y deja un latido antes del cabezazo. Cierra con "¿genio o villano?". La jersey 2006
+  **no está en la tienda** (solo la 1998), por eso no se ofrece. En la voz, "Zidán" y "Un cabezazo" salen mal: escribir "Zinedine Zidane" y "Le da un cabezazo".
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.

@@ -9,3 +9,5 @@ remotion/public/*/frenzy/
 # Intermedios pesados del reel retro (se regeneran con ads/retro.py y ads/musicar.py)
 ads/out/retro/
 ads/out/con_musica/retro.mp4
+ads/out/francia/
+ads/out/con_musica/francia.mp4
