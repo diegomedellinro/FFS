@@ -136,6 +136,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   con Frenzy en chico. Marcador de transmisión (`bug()`), penal picado animado (`cancha()`), tarjeta roja dibujada, sacudida en el cabezazo y blanco y
   negro después. Música propia con acordeón francés que se calla y deja un latido antes del cabezazo. Cierra con "¿genio o villano?". La jersey 2006
   **no está en la tienda** (solo la 1998), por eso no se ofrece. En la voz, "Zidán" y "Un cabezazo" salen mal: escribir "Zinedine Zidane" y "Le da un cabezazo".
+  Programado en Instagram y Facebook para el 30 dic 2026 a las 15:00.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
