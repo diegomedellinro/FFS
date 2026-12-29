@@ -144,7 +144,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   Programado en Instagram y Facebook para el 3 ene 2027 a las 19:20.
 - `historias_guias.py`: 4 historias fijas de guía (29 dic 2026): tallas de jersey, aficionado o jugador, tallas de tacos (US a CM) y métodos de pago.
   Datos de las páginas size-guide, faq y how-to-buy. En tacos la tienda solo maneja US; el CM sale de la tabla de Nike y de una de adidas en una tienda (iguales de 6 US en
-  adelante). Pendientes de aprobación del dueño.
+  adelante). El dueño las mandó publicar en Instagram y Facebook el 29 dic 2026.
+- `portada_destacada.py`: portadas de las destacadas (ícono blanco y rojo sobre brillo rojo): clientes, envíos, promos, tallas, versiones, tacos y pagos.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
