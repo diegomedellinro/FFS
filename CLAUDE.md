@@ -149,7 +149,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `felices.py`: reel **"Éramos felices y no lo sabíamos"** (29 dic 2026), Milan 06/07, **sin Frenzy y sin voz**: textos al ritmo de música propia (100 bpm),
   jersey recortada tipo calcomanía, tarjetas con detalles ("En 2007: sin renta, sin deudas, sin juntas, solo futbol y Kaká"), pausa en blanco y negro y cierre
   "Mándaselo al amigo con el que veías el futbol". Se corre con `python3 felices.py video.mp4` (el video no se sube al repo). Tarda ~2 min: correrlo en segundo plano.
-  El video vino de TikTok: falta que el dueño confirme que es suyo antes de publicarlo.
+  El video vino de TikTok; se le avisó del riesgo de derechos y lo mandó publicar en Instagram y Facebook el 29 dic 2026.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
