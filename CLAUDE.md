@@ -131,6 +131,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   como radio vieja). Fondo: video del dueño (dice que es suyo y que él lo subió a Pinterest); trae un letrero en medio que se tapa con la
   etiqueta `dymo()`. En la voz, "¡Kaká!" solo suena a otra palabra: decir "¡Ricardo Kaká!". Del video no vendemos la Atlético de la telaraña, la Real
   Madrid negra 06/07 ni la Barcelona crema: solo se ofrecen Atlético 04/05 local, Milan 06/07, United 07/08 y Barcelona 08/09.
+  Programado en Instagram y Facebook para el 29 dic 2026 a las 15:00.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
