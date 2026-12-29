@@ -63,6 +63,9 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `pauta3x2.py`: **anuncio pagado** "Pagué dos jerseys y me llevé tres" (24 dic 2026), estudio y textos en `pauta_3x2_frenzy.md`.
   En pauta: decir "toca el botón" (no "link en mi perfil"), textos entre y=270 y y=1250, y solo fotos de la tienda o videos
   grabados por el dueño; nada bajado de TikTok (derechos).
+- `pauta_corta.py`: versión de 12 s del anuncio 3x2 para mensajes (28 dic 2026): oferta en el primer cuadro y cierre "dime qué equipo buscas".
+  Es para probarla contra `pauta3x2.py`, donde la gente ve 5 s en promedio. En pauta va sin `cierre_ff`. En la voz, "¡Tres jerseys, por..." al
+  inicio sale mal: decir "¿Tres jerseys de futbol, por mil seiscientos pesos? ¡Sí!". No se sube a Meta ni se activa sin un sí del dueño.
 - **Ritmo** (el dueño lo pidió el 24 dic 2026): transiciones con sonido bajo y videos menos rápidos. `kinetic.SFX_VOL` y
   `kinetic.SUAVE` ya vienen suaves; pocas tomas (unas 14 en 28 s) y medio segundo de aire entre frases.
 - `poster.py` + `poster3x2.py`: estilo **"póster en movimiento"** (25 dic 2026, técnica de un reel que mandó el dueño): carteles crema,

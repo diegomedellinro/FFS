@@ -22,6 +22,7 @@ FRENZY = {
           "tres_madrid": ("madrid/tres-madrid-frenzy.mp4", 118, 5),
           "navidad_usa": ("navidad/navidad-usa.mp4", 0, 0),
           "pauta3x2": ("pauta/pauta-3x2-frenzy.mp4", 104, 2),
+          "pauta_corta": ("pauta/pauta-corta-frenzy.mp4", 118, 0),
           "poster3x2": ("poster/poster-3x2.mp4", 100, -2),
           "pausa": ("poster/pausa-barca.mp4", 120, 1),
           "tipos": ("tipos/tipos-de-aficionados-frenzy.mp4", 126, 4),
