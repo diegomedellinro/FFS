@@ -146,6 +146,10 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   Datos de las páginas size-guide, faq y how-to-buy. En tacos la tienda solo maneja US; el CM sale de la tabla de Nike y de una de adidas en una tienda (iguales de 6 US en
   adelante). El dueño las mandó publicar en Instagram y Facebook el 29 dic 2026.
 - `portada_destacada.py`: portadas de las destacadas (ícono blanco y rojo sobre brillo rojo): clientes, envíos, promos, tallas, versiones, tacos y pagos.
+- `felices.py`: reel **"Éramos felices y no lo sabíamos"** (29 dic 2026), Milan 06/07, **sin Frenzy y sin voz**: textos al ritmo de música propia (100 bpm),
+  jersey recortada tipo calcomanía, tarjetas con detalles ("En 2007: sin renta, sin deudas, sin juntas, solo futbol y Kaká"), pausa en blanco y negro y cierre
+  "Mándaselo al amigo con el que veías el futbol". Se corre con `python3 felices.py video.mp4` (el video no se sube al repo). Tarda ~2 min: correrlo en segundo plano.
+  El video vino de TikTok: falta que el dueño confirme que es suyo antes de publicarlo.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
