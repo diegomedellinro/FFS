@@ -126,6 +126,11 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   barra de avance y sello (América, Chivas, Cruz Azul, Pumas, Tigres), y el último, "dejar de comprar jerseys", que se promete en el gancho. Para más
   partes: cambiar `EQ`, las frases y los tiempos `P`. En la voz, "los del América" se confunde: decir "los americanistas".
   Programado en Instagram y Facebook para el 29 dic 2026 a las 11:00.
+- `retro.py`: reel **"Jerseys retro que cuentan una historia"** con Frenzy en chico (29 dic 2026), look de cinta VHS (`vhs()`: estática, renglones,
+  grano, contador "PLAY 2007" y adelantado), fotos tipo polaroid (`polaroid()`) y **música vintage propia** (`musica()`: soul de vinil que empieza
+  como radio vieja). Fondo: video del dueño (dice que es suyo y que él lo subió a Pinterest); trae un letrero en medio que se tapa con la
+  etiqueta `dymo()`. En la voz, "¡Kaká!" solo suena a otra palabra: decir "¡Ricardo Kaká!". Del video no vendemos la Atlético de la telaraña, la Real
+  Madrid negra 06/07 ni la Barcelona crema: solo se ofrecen Atlético 04/05 local, Milan 06/07, United 07/08 y Barcelona 08/09.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
