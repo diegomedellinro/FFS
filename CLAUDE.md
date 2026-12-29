@@ -122,6 +122,9 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   Instagram y Facebook el 28 dic 2026, con CTA "haz tu pedido por mensaje o en el sitio web".
 - `post_pick3_en.py`: post de foto **en inglés** "Pick 3. Pay for 2." (28 dic 2026) con 6 jerseys numeradas y Frenzy al centro; sale en 4:5 y 1:1.
   Para otra ronda: cambiar `JER`. El envío gratis sí incluye EE. UU. (revisado en Shopify).
+- `propositos.py`: reel **"El propósito de cada afición"** (28 dic 2026, humor Liga MX de Año Nuevo): una libreta por afición (`hoja()`) con propósito,
+  barra de avance y sello (América, Chivas, Cruz Azul, Pumas, Tigres), y el último, "dejar de comprar jerseys", que se promete en el gancho. Para más
+  partes: cambiar `EQ`, las frases y los tiempos `P`. En la voz, "los del América" se confunde: decir "los americanistas".
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
