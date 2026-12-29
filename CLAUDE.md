@@ -137,6 +137,10 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   negro después. Música propia con acordeón francés que se calla y deja un latido antes del cabezazo. Cierra con "¿genio o villano?". La jersey 2006
   **no está en la tienda** (solo la 1998), por eso no se ofrece. En la voz, "Zidán" y "Un cabezazo" salen mal: escribir "Zinedine Zidane" y "Le da un cabezazo".
   Programado en Instagram y Facebook para el 30 dic 2026 a las 15:00.
+- `ciegas.py`: reel de reto **"Ranking a ciegas"** con Frenzy (29 dic 2026): tablero del 1 al 5, silueta con "?" y al final la Barcelona 08/09 de Messi
+  solo alcanza el 5. Sirve de serie: cambiar `JER`, las frases y los tiempos `P`. Sonidos propios (`sfx()`: ding, redoble, trombón) y música de concurso.
+  Jersey blanca sobre foto blanca: el recorte sale del contorno fino de la foto. En la voz, "cinco jerseys", "Santos, la de Neymar" y "Toluca, año dos mil"
+  salen mal: decir "estas cinco", "El Santos de Neymar" y "El Toluca, del año dos mil".
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
