@@ -142,6 +142,9 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   Jersey blanca sobre foto blanca: el recorte sale del contorno fino de la foto. En la voz, "cinco jerseys", "Santos, la de Neymar" y "Toluca, año dos mil"
   salen mal: decir "estas cinco", "El Santos de Neymar" y "El Toluca, del año dos mil".
   Programado en Instagram y Facebook para el 3 ene 2027 a las 19:20.
+- `historias_guias.py`: 4 historias fijas de guía (29 dic 2026): tallas de jersey, aficionado o jugador, tallas de tacos (US a CM) y métodos de pago.
+  Datos de las páginas size-guide, faq y how-to-buy. En tacos la tienda solo maneja US; el CM sale de la tabla de Nike y de una de adidas en una tienda (iguales de 6 US en
+  adelante). Pendientes de aprobación del dueño.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
