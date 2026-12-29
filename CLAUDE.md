@@ -125,6 +125,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `propositos.py`: reel **"El propósito de cada afición"** (28 dic 2026, humor Liga MX de Año Nuevo): una libreta por afición (`hoja()`) con propósito,
   barra de avance y sello (América, Chivas, Cruz Azul, Pumas, Tigres), y el último, "dejar de comprar jerseys", que se promete en el gancho. Para más
   partes: cambiar `EQ`, las frases y los tiempos `P`. En la voz, "los del América" se confunde: decir "los americanistas".
+  Programado en Instagram y Facebook para el 29 dic 2026 a las 11:00.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
