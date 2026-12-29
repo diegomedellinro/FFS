@@ -52,3 +52,8 @@ De los 13 anuncios activos de la muestra, 8 son video. El 3x2 con envío gratis 
 - Cobrar con el link de la página para que el 3x2 se aplique solo.
 - Preguntas rápidas del chat de Instagram (28 dic 2026): "Quiero armar mi 3x2", "¿Qué modelos tienen?", "¿Cómo elijo mi talla?", "¿Cuánto tarda el envío?".
 - Otras promos activas en Shopify al contestar: 2 jerseys por $1,500 (sin fecha de fin) y 10 % en jerseys hasta el 31 dic 2026 (una de $800 queda en $720).
+- **Anuncio corto de 12 s** (`pauta_corta.py`) cargado en pausa el 28 dic 2026 en el mismo conjunto: anuncio 120253213275120326.
+- **28 dic 2026 en la noche: el dueño pidió pausar toda la pauta.** Quedaron en pausa la campaña de mensajes (120253210057540326) y la vieja
+  "Real Madrid | SOLO FACEBOOK | $300 - Copia" (120252429650050326). No encender ninguna sin su sí. Al pausar, la de mensajes llevaba $136.79 y
+  11 conversaciones ($12.44 cada una).
+- Para probar el corto hay que encender el anuncio además de la campaña.
