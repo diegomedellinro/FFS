@@ -150,6 +150,10 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   jersey recortada tipo calcomanía, tarjetas con detalles ("En 2007: sin renta, sin deudas, sin juntas, solo futbol y Kaká"), pausa en blanco y negro y cierre
   "Mándaselo al amigo con el que veías el futbol". Se corre con `python3 felices.py video.mp4` (el video no se sube al repo). Tarda ~2 min: correrlo en segundo plano.
   El video vino de TikTok; se le avisó del riesgo de derechos y lo mandó publicar en Instagram y Facebook el 29 dic 2026.
+- `psg.py`: reel **"¿Estrellas o equipo?"** con Frenzy (29 dic 2026): el PSG ganó la Champions cuando ya se habían ido Messi, Neymar y Mbappé (5-0 al
+  Inter en 2025; 1-1 y penales contra el Arsenal en 2026). Decir siempre "con el PSG": Messi y Neymar sí la ganaron con el Barcelona. Tarjetas de dorsal
+  (`carta()`), copa (`copa()`), marcador y fondo de París de noche con confeti (`paris()`), todo dibujo propio; música house a la francesa. En la voz,
+  "fueron campeones" sale mal: decir "ganaron la Champions". Sirve de molde para otros equipos.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
