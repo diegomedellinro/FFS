@@ -157,7 +157,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   Programado en Instagram y Facebook para el 4 ene 2027 a las 19:20.
 - `nomas.py`: reel **"Ya no voy a comprar más jerseys / La jersey:"** (Barcelona visitante 26/27, 29 dic 2026), **edición mínima, sin Frenzy, sin voz y sin cierre**: el
   video casi intacto, tres letreros tipo app y música trap propia con el golpe en el corte. Molde para otra jersey: cambiar el video, `CORTE` y `B` (pulso que cae en los
-  cortes). `python3 nomas.py video.mp4` (el video vino de TikTok y no se sube al repo). Falta que el dueño lo apruebe.
+  cortes). `python3 nomas.py video.mp4` (el video vino de TikTok y no se sube al repo). El dueño confirmó que el video es suyo. Programado en Instagram y Facebook para el 30 dic 2026 a las 11:00.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
