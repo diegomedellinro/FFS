@@ -155,6 +155,9 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   (`carta()`), copa (`copa()`), marcador y fondo de París de noche con confeti (`paris()`), todo dibujo propio; música house a la francesa. En la voz,
   "fueron campeones" sale mal: decir "ganaron la Champions". Sirve de molde para otros equipos.
   Programado en Instagram y Facebook para el 4 ene 2027 a las 19:20.
+- `nomas.py`: reel **"Ya no voy a comprar más jerseys / La jersey:"** (Barcelona visitante 26/27, 29 dic 2026), **edición mínima, sin Frenzy, sin voz y sin cierre**: el
+  video casi intacto, tres letreros tipo app y música trap propia con el golpe en el corte. Molde para otra jersey: cambiar el video, `CORTE` y `B` (pulso que cae en los
+  cortes). `python3 nomas.py video.mp4` (el video vino de TikTok y no se sube al repo). Falta que el dueño lo apruebe.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
