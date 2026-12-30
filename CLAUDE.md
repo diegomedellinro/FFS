@@ -167,6 +167,10 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - **Links de pago para mensajes** (29 dic 2026): `https://footballfrenzyshop.store/es-mx/cart/ID_VARIANTE:1,ID_VARIANTE:1` abre el pago con la jersey, la talla y el
   descuento ya puestos. Siempre con `/es-mx/`: sin eso abre en dólares y con Estados Unidos. El ID sale de `/es-mx/products/<jersey>.js`. Los mensajes con nombres
   de clientes no se suben al repo. No hacer cientos de consultas seguidas al carrito: la tienda las bloquea un rato.
+- `dragon.py`: reel de Año Nuevo **"No estrenes calzones, ¡estrena dragón!"** (30 dic 2026): Real Madrid tercera 14/15 manga larga Ronaldo, con Frenzy Madrid.
+  Calzón rojo = amor, amarillo = dinero, y para el futbol, dragón. `bestia()` enciende el dibujo de la tela como brasa, `cuello()` acerca la firma de Yohji Yamamoto
+  (dato comprobado), `calzon()` y `noche()` (fuegos artificiales y tendedero) son dibujo propio; música propia: cumbia que se vuelve tambores. En la voz, "En Año Nuevo:"
+  y "o dragón" salen mal: decir "Ya viene el Año Nuevo" y "o el dragón". Final con cierre: `out/dragon/estrena-dragon-final.mp4`. Falta la aprobación del dueño.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
