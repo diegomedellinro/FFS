@@ -508,7 +508,7 @@ def cena2():
     sc.append((3.0, s5, [], "Y tu abuela te sirve doble pozole."))
 
     cap6 = caption("Moraleja: siempre trae una de repuesto", "repuesto")
-    tag = pill("3X2 HASTA EL 31 DIC · LINK EN EL PERFIL", 44)
+    tag = pill("3X2 HASTA EL 25 ENE · LINK EN EL PERFIL", 44)
     trio = [cutout(f, 300) for f in ("america110.png", "nuevas_dic/chivas4.png", "chivas_away26.png")]
 
     def s6(lt, dur):
