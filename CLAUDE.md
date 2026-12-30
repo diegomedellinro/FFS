@@ -10,6 +10,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   estimen 6.
 - Mandar las piezas para aprobación antes de programar. Cuando dice "7:20" en un reel, se refiere a las **19:20**.
 - Horarios habituales: posts a las 13:30, reels a las 19:20, historias a las 12:00, 13:35 o 18:00.
+- **Mismo tema en todos los reels** (el dueño lo pidió el 30 dic 2026): el texto de cada reel lleva la línea "⚽ Jerseys de futbol y playeras de futbol" y empieza
+  sus hashtags con `#JerseysDeFutbol #PlayerasDeFutbol` (máximo 5 en total). La API no puede poner los "temas" propios de Instagram: los agrega él en la app.
 - Estilo de marca: fondo negro con brillo rojo, fuentes Anton, MontB y Playfair, logo FF.
 - Variar equipos y temporadas en cada pieza: "usar más jerseys y diferentes para crear diversidad".
 
