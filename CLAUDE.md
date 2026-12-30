@@ -172,6 +172,9 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   (dato comprobado), `calzon()` y `noche()` (fuegos artificiales y tendedero) son dibujo propio; música propia: cumbia que se vuelve tambores. En la voz, "En Año Nuevo:"
   y "o dragón" salen mal: decir "Ya viene el Año Nuevo" y "o el dragón". Final con cierre: `out/dragon/estrena-dragon-final.mp4`.
   Programado en Instagram y Facebook para el 31 dic 2026 a las 14:00.
+- `reyes.py`: reel de Día de Reyes **"Nunca puse mi equipo ni mi talla"** con Frenzy (30 dic 2026): pide "una jersey" y le traen calcetines, talla de bebé y la del
+  rival; cierre "comenta tu equipo y tu talla" y 3x2. `noche()` (Reyes en camello), `carta()`, `regalo()` y `corona()` son dibujo propio; música bolero-cha propia. En la voz,
+  "una jersey" sola sale mal: decir "una jersey de futbol". Final con cierre: `out/reyes/carta-a-los-reyes-final.mp4`.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
