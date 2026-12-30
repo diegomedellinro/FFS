@@ -19,8 +19,8 @@ from tipos import dur
 import frenzy as fz
 
 V = tipos.V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + "reyes/"
-P = [dict(jer=1.3, rey=2.0, mira=3.2), dict(calc=1.2), dict(jer=1.0, bebe=2.0), dict(jer=1.0, mad=2.6), dict(culpa=1.2, mia=2.0, eq=3.4, ta=4.2),
-     dict(tres=1.0, lleva=1.7, paga=3.2), dict(carta=1.0, eq=2.0, ta=2.8, link=3.8)]
+P = [dict(mira=3.5), dict(calc=1.02), dict(jer=1.2, bebe=2.64), dict(jer=1.26, mad=3.2), dict(mia=1.75, eq=3.04, ta=3.74),
+     dict(tres=.9, lleva=1.66, paga=3.08), dict(eq=1.8, link=3.0)]
 ORO, ROJO, TINTA = (255, 208, 60), (222, 24, 38), (62, 34, 20)
 
 
@@ -32,7 +32,7 @@ def BL(txt, size, w=960, **k):
     return fit(BLA(txt, size, **k), w)
 
 
-def carta(ren, w=640, falta=False):
+def carta(ren, w=640, y0=190):
     """Carta en pergamino. ren = [(texto, tamaño, color)]."""
     im = Image.new("RGBA", (1000, 1000), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -41,7 +41,7 @@ def carta(ren, w=640, falta=False):
     d.polygon(pts, fill=(250, 234, 200, 255), outline=(150, 104, 56), width=10)
     for y in (50, 950):
         d.rounded_rectangle([14, y - 36, 986, y + 36], 36, fill=(226, 192, 138, 255), outline=(150, 104, 56), width=9)
-    y = 190
+    y = y0
     for txt, s, c in ren:
         f = F("KaushanScript-Regular.ttf", s) if c == TINTA else F("Anton.ttf", s)
         d.text((500, y), txt, font=f, fill=c, anchor="mm")
@@ -139,7 +139,7 @@ def musica(total, sr=24000):
     n = int(total * sr) + 3 * sr
     rng = np.random.default_rng(106)
     lin = escenas()[1]
-    pz, vu = lin[4][0] + P[4]["culpa"] - .1, lin[5][0] - .1
+    pz, vu = lin[4][0] + P[4]["mia"] - .75, lin[5][0] - .1
     o = np.zeros(n)
 
     def add(t0, x, g):
@@ -222,13 +222,13 @@ def escenas():
     sale = dict(frm=(0, 260), s0=.3, dur=.4, depth=0)                              # sale de la caja
     izq, der = dict(frm=(-800, 0), rot0=20, dur=.4, depth=0), dict(frm=(800, 0), rot0=-20, dur=.4, depth=0)
     ch = dict(ver="barcelona", bg=noche, fs=.70, dy=430, cam=[(0, 1, 540, 960)])
-    c1 = carta([("Queridos Reyes:", 112, TINTA), ("me porté muy bien.", 92, TINTA), ("Quiero una", 120, TINTA), ("JERSEY", 210, ROJO), ("— Frenzy", 80, TINTA)], 680)
-    c2 = lambda w: carta([("Queridos Reyes:", 110, TINTA), ("quiero una jersey", 104, TINTA), ("EQUIPO: ______", 118, ROJO), ("TALLA: ______", 118, ROJO)], w)
+    c1 = carta([("Queridos Reyes:", 108, TINTA), ("me porté muy bien.", 86, TINTA), ("Quiero una", 108, TINTA), ("JERSEY", 200, ROJO), ("— Frenzy", 80, TINTA)], 680, 160)
+    c2 = lambda w: carta([("Queridos Reyes:", 110, TINTA), ("quiero una jersey", 110, TINTA), ("EQUIPO: ______", 136, ROJO), ("TALLA: ______", 136, ROJO)], w, 230)
     c3 = carta([("Queridos Reyes:", 110, TINTA), ("quiero una jersey", 104, TINTA), ("EQUIPO:  BARÇA", 118, ROJO), ("TALLA:  M", 118, ROJO), ("¡ahora sí!", 96, TINTA)], 650)
     bal = lambda n, w: cutout(n + ".png", w)
 
     def anio(edad, t):
-        return [El(badge("A LOS", 210, 92, 66), 300, 200, t, **top), El(BIG(f"{edad} AÑOS", 210, 520, gold=True, sy=1.0), 670, 205, t + .1, **top)]
+        return [El(badge("A LOS", 210, 92, 66), 235, 205, t, **top), El(BIG(f"{edad} AÑOS", 210, 500, gold=True, sy=1.0), 650, 205, t + .1, **top)]
     shots = [
         dict(t0=0, t1=p(0, "mira") - .15, pose="saluda", **ch, els=[
             El(BL("LO QUE LE PIDO A LOS REYES", 190, sy=1.0), 540, 175, -1, depth=0), El(c1, 540, 640, -1, rot=-3, float_=6, depth=0)]),
@@ -237,34 +237,34 @@ def escenas():
             El(regalo(330, (40, 110, 200)), 220, 860, p(0, "mira"), **izq, float_=5), El(regalo(330, (30, 140, 80)), 860, 860, p(0, "mira") + .12, **der, float_=5),
             El(regalo(430), 540, 760, p(0, "mira") + .2, frm=(0, -700), dur=.45, depth=0, float_=6)]),
         dict(t0=B - .12, t1=C - .12, pose="sorpresa", **ch, els=[
-            *anio(8, B - .05), El(regalo(330), 540, 960, -1, depth=0),
-            El(bal("calcetines", 430), 540, 580, p(1, "calc") - .1, **sale, float_=7), El(BIG("¡CALCETINES!", 270, gold=False, sy=1.0), 540, 960, p(1, "calc") + .05, **sello)]),
+            *anio(8, B - .05), El(regalo(330), 540, 960, -1, t1=p(1, "calc") + .15, depth=0),
+            El(bal("calcetines", 430), 540, 580, p(1, "calc") - .1, **sale, float_=7), El(BL("¡CALCETINES!", 270, sy=1.0), 540, 960, p(1, "calc") + .05, **sello)]),
         dict(t0=C - .12, t1=D - .12, pose="piensa", **ch, els=[
-            *anio(15, C - .05), El(regalo(330, (40, 110, 200)), 540, 960, -1, depth=0),
-            El(BL("¡UNA JERSEY!", 250, sy=1.0), 540, 420, p(2, "jer") - .1, t1=p(2, "bebe") - .1, **sello),
-            El(bal("cl_fcb_home26", 640), 540, 680, p(2, "jer"), t1=p(2, "bebe") - .1, **sale),
-            El(bal("cl_fcb_home26", 170), 540, 610, p(2, "bebe") - .15, s0=3.4, dur=.45, depth=0, float_=8),
-            El(BIG("TALLA BEBÉ", 270, sy=1.0), 540, 900, p(2, "bebe"), **sello)]),
+            *anio(15, C - .05), El(regalo(330, (40, 110, 200)), 540, 980, -1, t1=p(2, "bebe"), depth=0),
+            El(BL("¡UNA JERSEY!", 205, sy=1.0), 540, 415, p(2, "jer") - .1, t1=p(2, "bebe") - .1, **sello),
+            El(bal("cl_fcb_home26", 500), 540, 745, p(2, "jer"), t1=p(2, "bebe") - .1, **sale),
+            El(bal("cl_fcb_home26", 210), 540, 600, p(2, "bebe") - .15, s0=3.4, dur=.45, depth=0, float_=8),
+            El(BL("TALLA BEBÉ", 290, sy=1.0), 540, 900, p(2, "bebe"), **sello)]),
         dict(t0=D - .12, t1=E - .12, pose="sorpresa", **ch, els=[
             *anio(20, D - .05), El(regalo(330, (30, 140, 80)), 540, 960, -1, t1=p(3, "mad"), depth=0),
             El(BL("¡OTRA JERSEY!", 250, sy=1.0), 540, 480, p(3, "jer") - .1, t1=p(3, "mad") - .1, **sello),
             El(bal("rm_home26_v2", 620), 540, 640, p(3, "mad") - .15, **sale, float_=6),
-            El(BIG("¡LA DEL RIVAL!", 270, sy=1.0), 540, 1010, p(3, "mad") + .1, **sello)]),
+            El(BL("¡LA DEL RIVAL!", 270, sy=1.0), 540, 1010, p(3, "mad") + .1, **sello)]),
         dict(t0=E - .12, t1=p(4, "eq") - .5, pose="piensa", **ch, els=[
             El(BL("¿QUIÉN TUVO", 270, sy=1.0), 540, 290, E, **top), El(BL("LA CULPA?", 300, sy=1.0), 540, 580, E + .2, **top),
             El(BIG("¡YO!", 420, gold=True, sy=1.0), 540, 930, p(4, "mia") - .05, **sello)]),
         dict(t0=p(4, "eq") - .5, t1=G - .12, pose="sorpresa", **ch, els=[
             El(cinta("mi carta de todos los años", 76), 540, 170, p(4, "eq") - .45, **top), El(c2(760), 540, 640, p(4, "eq") - .45, **low, rot=-2, float_=4),
-            El(badge("¡FALTA!", 250, 104, 80), 730, 655, p(4, "eq") + .1, rot=8, **sello), El(badge("¡FALTA!", 250, 104, 80), 730, 785, p(4, "ta") + .1, rot=8, **sello)]),
+            El(badge("¡FALTA!", 250, 104, 80), 745, 672, p(4, "eq") + .1, rot=8, **sello), El(badge("¡FALTA!", 250, 104, 80), 745, 815, p(4, "ta") + .1, rot=8, **sello)]),
         dict(t0=G - .12, t1=I - .12, pose="guino", **ch, els=[
-            El(cinta("los Reyes son tres, y las jerseys también", 62), 540, 165, G, **top),
+            El(cinta("3 Reyes = 3 jerseys", 92), 540, 165, G, **top),
             *[x for i, (n, xx, c) in enumerate((("america110", 195, ROJO), ("cl_fcb_home26", 540, (40, 110, 220)), ("juve", 885, (30, 150, 80)))) for x in (
                 El(bal(n, 350), xx, 640, p(5, "tres") - .2 + .22 * i, frm=(0, -700), dur=.45, depth=0, float_=6),
                 El(corona(190, c), xx, 385, p(5, "tres") + .15 + .22 * i, frm=(0, -400), dur=.35, depth=0, float_=6))],
-            El(BL("LLEVA 3", 270, 460, sy=1.0), 285, 950, p(5, "lleva"), **low), El(BIG("PAGA 2", 280, 460, gold=True, sy=1.0), 795, 950, p(5, "paga") - .05, **low),
+            El(BL("LLEVA 3", 270, 430, sy=1.0), 280, 950, p(5, "lleva"), **low), El(BIG("PAGA 2", 280, 430, gold=True, sy=1.0), 800, 950, p(5, "paga") - .05, **low),
             El(badge("3x2 HASTA EL 25 DE ENERO", 680, 92, 58), 540, 1115, p(5, "paga") + .3, **low)]),
         dict(t0=I - .12, t1=fin, pose="saluda", **ch, els=[
-            El(BL("HAZ BIEN TU CARTA", 220, sy=1.0), 540, 175, I, **top), El(c3, 540, 580, I + .05, **low, rot=-2, float_=4),
+            El(BL("HAZ BIEN TU CARTA", 220, sy=1.0), 540, 175, I, **top), El(c3, 540, 605, I + .05, **low, rot=-2, float_=4),
             El(badge("COMENTA: EQUIPO + TALLA", 880, 132, 88), 540, 1000, p(6, "eq") - .1, **sello),
             El(badge("footballfrenzyshop.store", 700, 96, 58), 540, 1135, p(6, "link") - .1, **low)]),
     ]
