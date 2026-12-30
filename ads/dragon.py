@@ -20,12 +20,8 @@ from tipos import dur
 import frenzy as fz
 
 V = tipos.V = os.environ.get("FRENZY_VOZ", "/tmp/claude-0/s/663685939626/scratchpad/fz/datos/") + "dragon/"
-P = [dict(rojo=1.0, amor=1.9, ama=2.6, din=3.7), dict(fut=1.2), dict(dra=1.0), dict(anio=1.3, sec=3.3, cue=4.0),
-     dict(firma=1.0, jap=2.6), dict(siete=.8), dict(cal=2.0, dra=3.0), dict(ama=.6, dra=1.2, leo=2.2)]
-P_ = os.path.join(V, "tiempos.json")
-if os.path.exists(P_):
-    import json
-    P = json.load(open(P_))
+P = [dict(rojo=1.24, amor=2.2, ama=2.62, din=3.64), dict(fut=1.16), dict(dra=.94), dict(anio=1.46, sec=3.2, cue=3.94),
+     dict(firma=1.1, jap=2.44), dict(siete=.98), dict(no=1.36, cal=2.14, dra=2.8), dict(rojo=1.0, ama=1.6, dra=2.3, leo=2.86)]
 ORO, ROJO, AMA, BRASA = (255, 208, 60), (222, 24, 38), (250, 196, 24), (255, 120, 30)
 
 
@@ -197,7 +193,7 @@ def cuello(t0, tz, t1):
         if u > .95:                                                          # trazo que rodea la firma
             e = ease((t - tz - .9) / .45)
             cv2.ellipse(c, (545, 640), (425, 165), -4, -100, -100 + 360 * float(e), (226, 26, 40), 13, cv2.LINE_AA)
-        c = c * np.clip(1.02 - np.clip((np.arange(H) - 1000) / 900, 0, .75), 0, 1)[:, None, None]
+        c = c * np.clip(1 - np.clip((np.arange(H) - 800) / 260, 0, .82), 0, 1)[:, None, None]
         return np.clip(c, 0, 255)
     return f
 
@@ -315,17 +311,17 @@ def escenas():
     x_ama = p(0, "ama") - .1
     shots = [
         dict(t0=0, t1=x_ama, pose="saluda", bg=ten, **ch, els=[
-            El(BL("EN AÑO NUEVO", 210, sy=1.0), 540, 215, -1, depth=0),
+            El(BL("AÑO NUEVO 2027", 210, sy=1.0), 540, 215, -1, depth=0),
             El(cr, 285, 560, -1, float_=7, depth=0), El(calzon(AMA, "$"), 795, 560, -1, float_=-7, depth=0),
             El(calzon(ROJO, "c", 500), 300, 600, p(0, "rojo") - .05, s0=.8, dur=.25, rot=-3, float_=6, depth=0),
             El(BIG("AMOR", 300, 480), 300, 930, p(0, "amor") - .1, **low)]),
         dict(t0=x_ama, t1=B - .15, pose="guino", bg=ten, **ch, els=[
-            El(BL("EN AÑO NUEVO", 210, sy=1.0), 540, 215, -1, depth=0),
+            El(BL("AÑO NUEVO 2027", 210, sy=1.0), 540, 215, -1, depth=0),
             El(cr, 270, 560, -1, float_=7, depth=0), El(calzon(AMA, "$", 500), 780, 600, x_ama, s0=.8, dur=.25, rot=3, float_=6, depth=0),
             El(BIG("AMOR", 200, 330), 270, 860, -1, depth=0),
             El(BIG("DINERO", 300, 480, gold=True), 780, 930, p(0, "din") - .1, **low)]),
         dict(t0=B - .15, t1=C - .12, pose="piensa", bg=ten, **ch, els=[
-            El(cinta("¿y para los que amamos", 84), 540, 190, B - .1, **top),
+            El(cinta("¿y para los que amamos", 68), 540, 190, B - .1, **top),
             El(calzon(ROJO, "c", 230), 135, 500, -1, float_=5, depth=0), El(calzon(AMA, "$", 230), 945, 500, -1, float_=-5, depth=0),
             El(mi, 540, 565, B, frm=(0, -500), dur=.4, float_=6, depth=0),
             El(BIG("EL FUTBOL?", 290, sy=1.0), 540, 905, p(1, "fut") - .1, **low)]),
@@ -339,26 +335,26 @@ def escenas():
         dict(t0=p(3, "sec") - .3, t1=G - .15, bg=cuello(p(3, "sec") - .3, p(3, "cue") - .1, G), **solo, els=[
             El(BL("ESCONDE UN", 220, sy=1.0), 540, 1130, p(3, "sec") - .25, t1=E - .1, **low), El(BIG("SECRETO", 330, gold=True, sy=1.0), 540, 1370, p(3, "sec") - .05, t1=E - .1, **low),
             El(BL("¡ES LA FIRMA", 230, sy=1.0), 540, 1080, p(4, "firma") - .1, **low), El(BIG("DEL DISEÑADOR!", 250, gold=True, sy=1.0), 540, 1300, p(4, "firma") + .15, **low),
-            El(cinta("Yohji Yamamoto, japonés", 80), 540, 1480, p(4, "jap") - .1, **low)]),
+            El(cinta("Yohji Yamamoto, japonés", 68), 540, 1480, p(4, "jap") - .1, **low)]),
         dict(t0=G - .15, t1=I - .15, pose="sorpresa", bg=noche(brasas=True), **ch, els=[
             El(cutout("cr7_1415.png", 780, glow=BRASA, sharp=.5), 540, 640, G - .1, **der, float_=6),
             El(BIG("EL 7 DE RONALDO", 260, gold=True, sy=1.0), 540, 1090, p(5, "siete") - .05, **low)]),
         dict(t0=I - .15, t1=p(6, "dra") - .15, pose="piensa", bg=noche(), **ch, els=[
             El(BIG("2027", 380, gold=True, sy=1.0), 540, 300, I - .1, **top),
-            El(BL("NO ESTRENES", 220, sy=1.0), 540, 560, p(6, "cal") - .75, **low),
+            El(BL("NO ESTRENES", 220, sy=1.0), 540, 560, p(6, "no") - .1, **low),
             El(calzon(ROJO, "c", 380), 300, 850, p(6, "cal") - .2, **izq, rot=-7, float_=6), El(calzon(AMA, "$", 380), 780, 850, p(6, "cal"), **der, rot=7, float_=6)]),
-        dict(t0=p(6, "dra") - .15, t1=J - .12, bg=bestia(p(6, "dra") - .15, J, 940, 1060, 860, apaga=True), **solo, els=[
-            El(BL("¡ESTRENA", 300, sy=1.0), 540, 250, p(6, "dra") - .1, **top), El(BIG("DRAGÓN!", 420, gold=True, sy=1.0), 540, 1500, p(6, "dra") + .3, **sello)]),
+        dict(t0=p(6, "dra") - .15, t1=J - .12, bg=bestia(p(6, "dra") - .15, J, 900, 1010, 880, apaga=True), **solo, els=[
+            El(BL("¡ESTRENA", 260, sy=1.0), 540, 215, p(6, "dra") - .1, **top), El(BIG("DRAGÓN!", 420, gold=True, sy=1.0), 540, 1500, p(6, "dra") + .3, **sello)]),
         dict(t0=J - .12, t1=fin, pose="guino", bg=ten, **ch, els=[
             El(BL("¿CUÁL VAS A USAR?", 190, sy=1.0), 540, 215, J - .05, **top),
-            El(calzon(ROJO, "c", 290), 170, 530, J, frm=(0, -400), dur=.35, float_=5, depth=0), El(calzon(AMA, "$", 290), 910, 530, p(7, "ama") - .1, frm=(0, -400), dur=.35, float_=-5, depth=0),
+            El(calzon(ROJO, "c", 290), 170, 530, p(7, "rojo") - .1, frm=(0, -400), dur=.35, float_=5, depth=0), El(calzon(AMA, "$", 290), 910, 530, p(7, "ama") - .1, frm=(0, -400), dur=.35, float_=-5, depth=0),
             El(cutout("rm1415_third_ls.png", 420, glow=BRASA, sharp=.5), 540, 610, p(7, "dra") - .1, frm=(0, -500), dur=.4, float_=6, depth=0),
-            El(badge("1", 96, 96, 74), 170, 725, J + .15, **sello), El(badge("2", 96, 96, 74), 910, 725, p(7, "ama") + .05, **sello), El(badge("3", 96, 96, 74), 540, 890, p(7, "dra") + .15, **sello),
-            El(badge("COMENTA TU NÚMERO", 800, 130, 88), 540, 1040, p(7, "leo"), **low),
-            El(badge("footballfrenzyshop.store", 740, 104, 62), 540, 1660, p(7, "leo") + .4, **low)]),
+            El(badge("1", 96, 96, 74), 170, 725, p(7, "rojo") + .05, **sello), El(badge("2", 96, 96, 74), 910, 725, p(7, "ama") + .05, **sello), El(badge("3", 96, 96, 74), 540, 890, p(7, "dra") + .15, **sello),
+            El(badge("COMENTA TU NÚMERO", 800, 130, 88), 540, 1020, p(7, "leo"), **low),
+            El(badge("footballfrenzyshop.store", 700, 96, 58), 540, 1150, p(7, "leo") + .4, **low)]),
     ]
     cues = [(x["t0"] - .1, "whoosh") for x in shots[1:]]
-    cues += [(t, "pop") for t in (p(0, "rojo"), x_ama + .05, J, p(7, "ama"), p(7, "dra"))]
+    cues += [(t, "pop") for t in (p(0, "rojo"), x_ama + .05, p(7, "rojo"), p(7, "ama"), p(7, "dra"))]
     cues += [(t, "hit") for t in (p(2, "dra") - .05, p(3, "anio"), p(5, "siete"), p(6, "dra"), p(7, "leo"))]
     return shots, list(zip(ST, wavs)), cues, fin, env
 
