@@ -27,6 +27,7 @@ FRENZY = {
           "retro": ("retro/jerseys-retro-frenzy.mp4", 0, 0),
           "francia": ("francia/francia-zidane-frenzy.mp4", 0, 0),
           "dragon": ("dragon/estrena-dragon.mp4", 0, 0),
+          "reyes": ("reyes/carta-a-los-reyes.mp4", 0, 0),
           "psg": ("psg/estrellas-o-equipo.mp4", 0, 0),
           "ciegas": ("ciegas/ranking-a-ciegas-frenzy.mp4", 0, 0),
           "poster3x2": ("poster/poster-3x2.mp4", 100, -2),
