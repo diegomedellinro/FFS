@@ -160,6 +160,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   cortes). `python3 nomas.py video.mp4` (el video vino de TikTok y no se sube al repo). El dueño confirmó que el video es suyo. Programado en Instagram y Facebook para el 30 dic 2026 a las 11:00.
 - `historias_precio.py`: historias de **jerseys con precio** (4 numeradas por tema, "responde con el número y te mando el link", $800 y 3 por $1,600) y de
   **reseñas de Loox** tal cual (30 dic 2026). Las fotos y nombres de clientes van fuera del repo. No usar reseñas cuya foto muestre la cuenta de otra persona.
+  Las 6 de precio, programadas en Instagram y Facebook del 2 al 7 ene 2027 a las 12:00. Las fotos de clientes las sube el dueño con el link de Hermoso (`getUploadUrl`).
   Otra ronda de precio: cambiar `PRECIO`. Ninguna reseña de Loox trae la marca de compra verificada: no ponerlo en las historias.
 - **Links de pago para mensajes** (29 dic 2026): `https://footballfrenzyshop.store/es-mx/cart/ID_VARIANTE:1,ID_VARIANTE:1` abre el pago con la jersey, la talla y el
   descuento ya puestos. Siempre con `/es-mx/`: sin eso abre en dólares y con Estados Unidos. El ID sale de `/es-mx/products/<jersey>.js`. Los mensajes con nombres
