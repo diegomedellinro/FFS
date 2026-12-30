@@ -175,6 +175,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `reyes.py`: reel de Día de Reyes **"Nunca puse mi equipo ni mi talla"** con Frenzy (30 dic 2026): pide "una jersey" y le traen calcetines, talla de bebé y la del
   rival; cierre "comenta tu equipo y tu talla" y 3x2. `noche()` (Reyes en camello), `carta()`, `regalo()` y `corona()` son dibujo propio; música bolero-cha propia. En la voz,
   "una jersey" sola sale mal: decir "una jersey de futbol". Final con cierre: `out/reyes/carta-a-los-reyes-final.mp4`.
+  Programado en Instagram y Facebook para el 5 ene 2027 a las 19:20.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
