@@ -114,7 +114,7 @@ def pagos():
     for i, (ico, a, b) in enumerate((("💳", "TARJETA", "Visa y Mastercard, en la página"),
                                      ("📱", "APPLE PAY Y GOOGLE PAY", "En segundos desde tu celular"),
                                      ("💸", "MERCADO PAGO", "Con tu cuenta, en la página"),
-                                     ("🏦", "TRANSFERENCIA", "Te mandamos los datos por WhatsApp"),
+                                     ("🏦", "TRANSFERENCIA", "Te mandamos los datos por mensaje"),
                                      ("🏪", "DEPÓSITO EN OXXO", "En efectivo; mándanos tu comprobante"))):
         y = 790 + i * 152
         caja(c, 60, y - 69, W - 60, y + 69)
@@ -123,8 +123,8 @@ def pagos():
         n, s = text(a, "Anton.ttf", 56, WHITE, 0.01), text(b, MB, 32, (205, 205, 210), 0)
         c.alpha_composite(n, (240, int(y - 24 - n.height / 2)))
         c.alpha_composite(s, (240, int(y + 40 - s.height / 2)))
-    put(c, white("SOLO MANDAMOS DATOS DE PAGO", 38, 0.02, MB), MID, 1510)
-    put(c, white("DESDE NUESTRO WHATSAPP: 55 1294 1852", 38, 0.02, MB), MID, 1562)
+    put(c, white("SOLO MANDAMOS DATOS DE PAGO DESDE", 36, 0.02, MB), MID, 1506)
+    put(c, white("WHATSAPP 55 1294 1852 O INSTAGRAM @FOOTFSHOP", 31, 0.01, MB), MID, 1560)
     put(c, pill("FOOTBALLFRENZYSHOP.STORE", 56), MID, 1665)
     return c
 
