@@ -151,7 +151,7 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
   cambio sin costo si llega dañada o equivocada, y cambio de talla con envío de regreso a cargo del cliente. Con nombre y número, solo por defecto o error.
   El dueño la mandó publicar en Instagram y Facebook el 30 dic 2026.
 - `historia_anio_nuevo.py`: historia **"¡Feliz Año Nuevo 2027!"** (31 dic 2026) con Frenzy guiñando y `fuegos()` artificiales propios. La pose `saluda` trae el brazo cortado
-  a la izquierda: en láminas usar `guino`. Falta que el dueño la apruebe.
+  a la izquierda: en láminas usar `guino`. Programada en Instagram y Facebook para el 1 ene 2027 a las 00:00.
 - `portada_destacada.py`: portadas de las destacadas (ícono blanco y rojo sobre brillo rojo): clientes, envíos, promos, tallas, versiones, tacos y pagos.
 - `felices.py`: reel **"Éramos felices y no lo sabíamos"** (29 dic 2026), Milan 06/07, **sin Frenzy y sin voz**: textos al ritmo de música propia (100 bpm),
   jersey recortada tipo calcomanía, tarjetas con detalles ("En 2007: sin renta, sin deudas, sin juntas, solo futbol y Kaká"), pausa en blanco y negro y cierre
