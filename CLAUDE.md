@@ -184,7 +184,8 @@ Tienda de jerseys de fútbol en México: footballfrenzyshop.store. Instagram y F
 - `elevador.py`: reel **"¿Qué pasó en este elevador?"** con Frenzy y la Manchester United 98/99 (2 ene 2027): final de Champions 1999; el presidente de la UEFA bajó al 90 con el
   Bayern ganando y se perdió los dos goles. `mono()` (señor, llora, baila, patea), `puerta()`, `tiro()` y `cancha()` son dibujo propio; música: bossa de elevador que se corta con
   tambores en los goles. La jersey de la tienda es la de liga: decir "de esa temporada", nunca "la de la final". Los dos goles fueron con el pie. En la voz, "Esta es la jersey" y
-  "en la espalda" salen mal: decir "Y así es la jersey de futbol" y "atrás, el número siete". Final con cierre: `out/elevador/el-elevador-1999-final.mp4`. Falta aprobación.
+  "en la espalda" salen mal: decir "Y así es la jersey de futbol" y "atrás, el número siete". Final con cierre: `out/elevador/el-elevador-1999-final.mp4`.
+  Programado en Instagram y Facebook para el 3 ene 2027 a las 16:00.
 - `kaka.py`: reel "La jersey del Balón de Oro".
 - La voz clonada del dueño (Chatterbox) corre en el entorno temporal de la sesión. Siempre verificar con Whisper que
   se entienda; si una frase sale mal, cambiar la redacción, porque la voz siempre sale igual.
